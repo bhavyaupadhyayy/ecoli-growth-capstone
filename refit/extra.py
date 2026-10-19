@@ -1,11 +1,11 @@
 import sys, numpy as np, pandas as pd
-import os; HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); os.chdir(HERE)
+import os; HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 from model import load, BilinearALS, metrics
 from sklearn.model_selection import GroupKFold
-P = sys.argv[1]  # path to Merged_Data_5.csv
+P = os.path.abspath(sys.argv[1])  # path to Merged_Data_5.csv
 # 1) within-study correlation under study holdout
 for tag in ['all','mg1655']:
-    d,X,Y,y=load(P, tag=='mg1655'); o=pd.read_csv(f'oof_{tag}.csv')
+    d,X,Y,y=load(P, tag=='mg1655'); o=pd.read_csv(os.path.join(HERE, f'oof_{tag}.csv'))
     s=d['GEO.accession'].astype(str).values
     for col in ['study|Ran bilinear, k=1 (ALS)','study|genes only (ridge)']:
         rs=[];ws=[]
