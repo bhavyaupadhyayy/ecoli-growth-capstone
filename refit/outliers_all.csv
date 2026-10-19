@@ -1,0 +1,590 @@
+row,experiment,study,strain,medium,treatment,time,gene_perturbed,pert_type,actual,pred,ratio,over,label_shared_in_study,non_exponential,suspect_shift,zone,outlier
+98,37,GSE8706,BW25113,LB,biofilm,900,wt,,0.1,0.811,8.11,True,True,True,False,low (<0.3),True
+211,77,GSE8706,MG1655,LB,,900,yncC,D,0.1,0.648,6.48,True,True,True,False,low (<0.3),True
+540,212,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,crp,crp,0.1,0.462,4.62,True,False,False,True,low (<0.3),True
+382,160,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,fecI,pheS,0.09,0.394,4.38,True,False,False,False,low (<0.3),True
+384,160,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,fecI,pheS,0.09,0.395,4.38,True,False,False,False,low (<0.3),True
+383,160,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,fecI,pheS,0.09,0.387,4.3,True,False,False,False,low (<0.3),True
+539,212,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,crp,crp,0.1,0.38,3.8,True,False,False,True,low (<0.3),True
+538,212,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,crp,crp,0.1,0.372,3.72,True,False,False,True,low (<0.3),True
+222,85,GSE12006,W3110,LB,glucose,15,,,0.1,0.361,3.61,True,False,True,False,low (<0.3),True
+387,161,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,hns,pheS,0.11,0.395,3.59,True,False,False,False,low (<0.3),True
+386,161,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,hns,pheS,0.11,0.39,3.55,True,False,False,False,low (<0.3),True
+97,36,GSE3514,BW25113,LB,biofilm,0,ydgG,D,1.67,0.509,3.28,False,False,True,False,high (>0.8),True
+385,161,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,hns,pheS,0.11,0.359,3.26,True,False,False,False,low (<0.3),True
+101,39,GSE9755,BW13711,M9+MOPS+tannic acid,glu L-cysteine-HCl Na2S-9H2O,0,,,0.14,0.445,3.18,True,False,True,False,low (<0.3),True
+100,39,GSE9755,BW13711,M9+MOPS+tannic acid,glu L-cysteine-HCl Na2S-9H2O,0,,,0.14,0.445,3.18,True,False,True,False,low (<0.3),True
+225,85,GSE12006,W3110,LB,glucose,75,,,0.1,0.311,3.11,True,False,True,False,low (<0.3),True
+223,85,GSE12006,W3110,LB,glucose,15,,,0.1,0.262,2.62,True,False,True,False,low (<0.3),True
+407,168,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,fliA,flhD,0.19,0.495,2.61,True,False,False,False,low (<0.3),True
+226,86,GSE12750,BW25113,LB,biofilm DMF,420,,,1.66,0.647,2.57,False,False,True,False,high (>0.8),True
+99,38,GSE8706,BW25113,LB,biofilm,900,yncC,D,0.25,0.633,2.53,True,True,True,False,low (<0.3),True
+94,33,GSE5904,BW25113,LB,biofilm,900,WT,,1.44,0.578,2.49,False,False,True,False,high (>0.8),True
+224,85,GSE12006,W3110,LB,glucose,45,,,0.1,0.249,2.49,True,False,True,False,low (<0.3),True
+191,69,GSE33147,MG1655,M9,glycerol,WT,,,0.22,0.536,2.44,True,False,False,True,low (<0.3),True
+406,168,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,fliA,flhD,0.19,0.461,2.43,True,False,False,False,low (<0.3),True
+193,69,GSE33147,MG1655,M9,glycerol,WT,,,0.22,0.526,2.39,True,False,False,True,low (<0.3),True
+95,34,GSE5904,BW25113,LB,biofilm,900,ycfR,D,1.42,0.599,2.37,False,False,True,False,high (>0.8),True
+194,69,GSE33147,MG1655,M9,glycerol,WT,,,0.22,0.52,2.37,True,False,False,True,low (<0.3),True
+474,190,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,flhDC,rpsA,0.17,0.398,2.34,True,False,False,False,low (<0.3),True
+192,69,GSE33147,MG1655,M9,glycerol,WT,,,0.22,0.514,2.34,True,False,False,True,low (<0.3),True
+195,69,GSE33147,MG1655,M9,glycerol,WT,,,0.22,0.512,2.33,True,False,False,True,low (<0.3),True
+96,35,GSE3514,BW25113,LB,biofilm,0,wt,,1.49,0.642,2.32,False,False,True,False,high (>0.8),True
+473,190,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,flhDC,rpsA,0.17,0.389,2.29,True,False,False,False,low (<0.3),True
+150,54,GSE33147,MG1655,M9,lactate,WT,,,0.23,0.517,2.25,True,False,False,True,low (<0.3),True
+145,54,GSE33147,MG1655,M9,lactate,WT,,,0.23,0.515,2.24,True,False,False,True,low (<0.3),True
+476,191,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,lrp,rpsA,0.22,0.489,2.22,True,False,False,False,low (<0.3),True
+514,204,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,rpoD,rpoH,0.2,0.442,2.21,True,False,False,False,low (<0.3),True
+207,74,GSE5552,O157:H7,LB,biofilm glucose DMF,420,,,1.35,0.613,2.2,False,False,True,False,high (>0.8),True
+63,19,GSE4562,BW25113,LB,biofilm,1440,WT,,0.45,0.986,2.19,True,True,True,False,middle (0.3-0.8),True
+147,54,GSE33147,MG1655,M9,lactate,WT,,,0.23,0.497,2.16,True,False,False,True,low (<0.3),True
+502,200,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,rpoE,rpoS,0.53,0.248,2.14,False,True,False,False,middle (0.3-0.8),True
+516,204,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,rpoD,rpoH,0.2,0.427,2.13,True,False,False,False,low (<0.3),True
+149,54,GSE33147,MG1655,M9,lactate,WT,,,0.23,0.488,2.12,True,False,False,True,low (<0.3),True
+475,191,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,lrp,rpsA,0.22,0.462,2.1,True,False,False,False,low (<0.3),True
+472,190,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,flhDC,rpsA,0.17,0.353,2.08,True,False,False,False,low (<0.3),True
+408,168,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,fliA,flhD,0.19,0.393,2.07,True,False,False,False,low (<0.3),True
+209,75,GSE6195,EHEC,LB,biofilm DMF,420,,,1.43,0.705,2.03,False,False,True,False,high (>0.8),True
+208,75,GSE6195,EHEC,LB,biofilm DMF,420,,,1.43,0.709,2.02,False,False,True,False,high (>0.8),True
+55,17,GSE4556,W3110,LB+HOMOPIPES,KCl anaerobic pH7,0,,,1.248,0.622,2.0,False,False,True,False,high (>0.8),True
+146,54,GSE33147,MG1655,M9,lactate,WT,,,0.23,0.46,2.0,True,False,False,True,low (<0.3),True
+515,204,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,rpoD,rpoH,0.2,0.386,1.93,True,False,False,False,low (<0.3),True
+148,54,GSE33147,MG1655,M9,lactate,WT,,,0.23,0.442,1.92,True,False,False,True,low (<0.3),True
+227,86,GSE12750,BW25113,LB,biofilm DMF,420,,,1.66,0.869,1.91,False,False,True,False,high (>0.8),True
+565,221,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,flhDC,araC,0.25,0.457,1.83,True,True,False,False,low (<0.3),True
+247,97,GSE23359,BW25113,LB,,90,WT,,1.46,0.808,1.81,False,False,True,False,high (>0.8),True
+437,178,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,GFP,araC,0.27,0.488,1.81,True,True,False,False,low (<0.3),True
+583,227,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,ihfB,fhlA,0.25,0.442,1.77,True,True,False,False,low (<0.3),True
+239,91,GSE15500,MG1655,M9,glycerol,mid-log phase,WT,,0.23,0.405,1.76,True,False,False,False,low (<0.3),True
+57,17,GSE4556,W3110,LB+HOMOPIPES,KCl anaerobic pH7,0,,,1.248,0.709,1.76,False,False,True,False,high (>0.8),True
+54,17,GSE4556,W3110,LB+HOMOPIPES,KCl anaerobic pH7,0,,,1.248,0.711,1.76,False,False,True,False,high (>0.8),True
+568,222,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,appY,araC,0.59,0.335,1.76,False,True,False,False,middle (0.3-0.8),True
+241,91,GSE15500,MG1655,M9,glycerol,mid-log phase,WT,,0.23,0.401,1.74,True,False,False,False,low (<0.3),True
+392,163,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,ihfAB,rpsA,0.47,0.271,1.74,False,True,False,False,middle (0.3-0.8),True
+216,80,GSE9923,BW25113,LB,,180,luxS,D,1.46,0.845,1.73,False,True,True,False,high (>0.8),True
+409,169,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,crp,flhD,0.51,0.296,1.72,False,False,False,False,middle (0.3-0.8),True
+240,91,GSE15500,MG1655,M9,glycerol,mid-log phase,WT,,0.23,0.397,1.72,True,False,False,False,low (<0.3),True
+340,146,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,fis,lrp,0.54,0.316,1.71,False,True,False,False,middle (0.3-0.8),True
+477,191,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,lrp,rpsA,0.22,0.375,1.7,True,False,False,False,low (<0.3),True
+510,202,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,appY,nlpD,0.54,0.317,1.7,False,True,False,False,middle (0.3-0.8),True
+218,81,GSE9923,BW25113,LB,temperature biofilm DMF,420,tnaA,D,1.46,0.859,1.7,False,True,True,False,high (>0.8),True
+467,188,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,rpoE,pheS,0.26,0.44,1.69,True,False,False,False,low (<0.3),True
+254,104,GSE29440,DH51,LB,,360,WT,,0.3,0.504,1.68,True,True,True,False,middle (0.3-0.8),True
+584,227,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,ihfB,fhlA,0.25,0.414,1.66,True,True,False,False,low (<0.3),True
+569,222,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,appY,araC,0.59,0.355,1.66,False,True,False,False,middle (0.3-0.8),True
+53,17,GSE4556,W3110,LB+HOMOPIPES,KCl anaerobic pH7,0,,,1.248,0.757,1.65,False,False,True,False,high (>0.8),True
+366,154,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,fliA,rpoE,0.52,0.318,1.64,False,True,False,False,middle (0.3-0.8),True
+13,5,GSE1121,MG1655,M9,glu anaerobic,exponential,arcA fnr,D,0.301,0.493,1.64,True,False,False,False,middle (0.3-0.8),True
+570,222,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,appY,araC,0.59,0.361,1.64,False,True,False,False,middle (0.3-0.8),True
+585,227,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,ihfB,fhlA,0.25,0.407,1.63,True,True,False,False,low (<0.3),True
+466,188,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,rpoE,pheS,0.26,0.421,1.62,True,False,False,False,low (<0.3),True
+485,194,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,fis,hypA,0.58,0.357,1.62,False,True,False,False,middle (0.3-0.8),True
+400,166,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,fecI,flhD,0.5,0.31,1.61,False,True,False,False,middle (0.3-0.8),True
+429,175,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,fliA,appY,0.47,0.292,1.61,False,True,False,False,middle (0.3-0.8),True
+68,24,GSE4562,BW25113,LB,biofilm,1440,yceP,D,0.45,0.719,1.6,True,True,True,False,middle (0.3-0.8),True
+504,200,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,rpoE,rpoS,0.53,0.332,1.6,False,True,False,False,middle (0.3-0.8),True
+556,218,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,fnr,malT,0.54,0.338,1.6,False,True,False,False,middle (0.3-0.8),True
+577,225,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,rpoH,csgD,0.27,0.432,1.6,True,True,False,False,low (<0.3),True
+391,163,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,ihfAB,rpsA,0.47,0.295,1.59,False,True,False,False,middle (0.3-0.8),True
+14,5,GSE1121,MG1655,M9,glu anaerobic,exponential,arcA fnr,D,0.301,0.478,1.59,True,False,False,False,middle (0.3-0.8),True
+486,194,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,fis,hypA,0.58,0.365,1.59,False,True,False,False,middle (0.3-0.8),True
+210,76,GSE8706,MG1655,LB,,900,WT,,0.25,0.396,1.58,True,True,True,False,low (<0.3),True
+56,17,GSE4556,W3110,LB+HOMOPIPES,KCl anaerobic pH7,0,,,1.248,0.795,1.57,False,False,True,False,high (>0.8),True
+412,170,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,glnG,flhD,0.59,0.379,1.56,False,True,False,False,middle (0.3-0.8),True
+341,146,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,fis,lrp,0.54,0.351,1.54,False,True,False,False,middle (0.3-0.8),True
+229,87,GSE14472,BW25113,LB,glucose biofilm,exponential,CP4,D,1.4,0.907,1.54,False,False,False,False,high (>0.8),True
+558,218,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,fnr,malT,0.54,0.353,1.53,False,True,False,False,middle (0.3-0.8),True
+260,110,GSE29440,DH51,LB,,120,vhb ribB ,U D ,0.6,0.395,1.52,False,True,True,False,middle (0.3-0.8),True
+43,15,ASAP-AffyData1,EMG2,M9+MOPS,glu aerobic,0,,,0.68,0.446,1.52,False,False,True,False,middle (0.3-0.8),True
+530,209,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,fnr,hns,0.3,0.453,1.51,True,False,False,False,middle (0.3-0.8),True
+566,221,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,flhDC,araC,0.25,0.376,1.51,True,True,False,False,low (<0.3),True
+261,111,GSE29440,DH51,LB,,240,vhb ribB ,U D ,0.6,0.396,1.51,False,True,True,False,middle (0.3-0.8),True
+12,5,GSE1121,MG1655,M9,glu anaerobic,exponential,arcA fnr,D,0.301,0.451,1.5,True,False,False,False,middle (0.3-0.8),False
+217,80,GSE9923,BW25113,LB,,180,luxS,D,1.46,0.974,1.5,False,True,True,False,high (>0.8),False
+579,225,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,rpoH,csgD,0.27,0.404,1.5,True,True,False,False,low (<0.3),False
+411,169,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,crp,flhD,0.51,0.343,1.49,False,False,False,False,middle (0.3-0.8),False
+578,225,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,rpoH,csgD,0.27,0.402,1.49,True,True,False,False,low (<0.3),False
+368,155,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,ompR,rpoE,0.32,0.476,1.49,True,False,False,False,middle (0.3-0.8),False
+364,154,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,fliA,rpoE,0.52,0.352,1.48,False,True,False,False,middle (0.3-0.8),False
+228,87,GSE14472,BW25113,LB,glucose biofilm,exponential,WT,,1.67,1.126,1.48,False,False,False,False,high (>0.8),False
+348,148,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,crp,lrp,0.49,0.334,1.47,False,False,False,False,middle (0.3-0.8),False
+365,154,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,fliA,rpoE,0.52,0.354,1.47,False,True,False,False,middle (0.3-0.8),False
+84,29,GSE7398,MG1655,LB,,90,fis,D,1.483,1.006,1.47,False,True,True,False,high (>0.8),False
+253,103,GSE29440,DH51,LB,,240,WT,,0.3,0.442,1.47,True,True,True,False,middle (0.3-0.8),False
+395,164,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,GFP,flhD,0.5,0.341,1.47,False,True,False,False,middle (0.3-0.8),False
+373,157,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,fis,crp,0.47,0.322,1.46,False,True,False,False,middle (0.3-0.8),False
+401,166,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,fecI,flhD,0.5,0.342,1.46,False,True,False,False,middle (0.3-0.8),False
+469,189,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,arcA,pheS,0.31,0.449,1.45,True,False,False,False,middle (0.3-0.8),False
+446,181,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,hns,araC,0.54,0.374,1.44,False,True,False,False,middle (0.3-0.8),False
+428,175,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,fliA,appY,0.47,0.327,1.44,False,True,False,False,middle (0.3-0.8),False
+127,48,GSE33147,MG1655,M9,lactate,20days,,,0.56,0.388,1.44,False,True,True,False,middle (0.3-0.8),False
+7,3,GSE1121,MG1655,M9,glu anaerobic,exponential,arcA,D,0.377,0.538,1.43,True,False,False,False,middle (0.3-0.8),False
+413,170,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,glnG,flhD,0.59,0.413,1.43,False,True,False,False,middle (0.3-0.8),False
+582,226,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,rpoN,csgD,0.45,0.314,1.43,False,True,False,False,middle (0.3-0.8),False
+410,169,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,crp,flhD,0.51,0.359,1.42,False,False,False,False,middle (0.3-0.8),False
+263,113,GSE29486,MG1655,LB,IPTG,0,ansB,U,0.5,0.353,1.42,False,True,True,False,middle (0.3-0.8),False
+484,194,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,fis,hypA,0.58,0.409,1.42,False,True,False,False,middle (0.3-0.8),False
+22,8,GSE1121,MG1655,M9,glu anaerobic,exponential,WT,,0.485,0.341,1.42,False,False,False,False,middle (0.3-0.8),False
+212,78,GSE9923,BW25113,LB,,exponential,WT,,1.05,0.74,1.42,False,True,False,False,high (>0.8),False
+371,156,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,ihfAB,fliA,0.34,0.483,1.42,True,False,False,False,middle (0.3-0.8),False
+532,210,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,fliA,fliA,0.58,0.41,1.42,False,True,False,True,middle (0.3-0.8),False
+534,210,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,fliA,fliA,0.58,0.407,1.42,False,True,False,True,middle (0.3-0.8),False
+451,183,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,crp,araC,0.33,0.469,1.42,True,True,False,False,middle (0.3-0.8),False
+586,228,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,csgD,fhlA,0.42,0.295,1.42,False,True,False,False,middle (0.3-0.8),False
+219,82,GSE9923,BW25113,LB,temperature biofilm indole,420,tnaA,D,1.38,0.977,1.41,False,False,True,False,high (>0.8),False
+262,112,GSE29440,DH51,LB,,360,vhb ribB ,U D ,0.6,0.426,1.41,False,True,True,False,middle (0.3-0.8),False
+9,4,GSE1121,MG1655,M9,glu anaerobic,exponential,fnr,D,0.41,0.574,1.4,True,False,False,False,middle (0.3-0.8),False
+436,178,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,GFP,araC,0.27,0.379,1.4,True,True,False,False,low (<0.3),False
+21,8,GSE1121,MG1655,M9,glu anaerobic,exponential,WT,,0.485,0.346,1.4,False,False,False,False,middle (0.3-0.8),False
+376,158,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,GFP,pheS,0.5,0.357,1.4,False,True,False,False,middle (0.3-0.8),False
+567,221,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,flhDC,araC,0.25,0.35,1.4,True,True,False,False,low (<0.3),False
+367,155,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,ompR,rpoE,0.32,0.445,1.39,True,False,False,False,middle (0.3-0.8),False
+82,29,GSE7398,MG1655,LB,,90,fis,D,1.483,1.07,1.39,False,True,True,False,high (>0.8),False
+520,206,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,rpoE,fecI,0.42,0.303,1.39,False,True,False,False,middle (0.3-0.8),False
+518,205,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,malT,rpoH,0.38,0.274,1.39,False,True,False,False,middle (0.3-0.8),False
+259,109,GSE29440,DH51,LB,,0,vhb ribB ,U D ,0.6,0.432,1.39,False,True,True,False,middle (0.3-0.8),False
+402,166,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,fecI,flhD,0.5,0.363,1.38,False,True,False,False,middle (0.3-0.8),False
+52,16,GSE4556,W3110,LB+HOMOPIPES,KCl anaerobic pH5,0,,,0.901,0.651,1.38,False,True,True,False,high (>0.8),False
+531,209,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,fnr,hns,0.3,0.414,1.38,True,False,False,False,middle (0.3-0.8),False
+92,32,GSE7398,MG1655,LB,,360,fis,D,1.483,1.078,1.38,False,True,True,False,high (>0.8),False
+178,64,GSE33147,MG1655,M9,glycerol,44days,,,0.46,0.637,1.38,True,True,True,False,middle (0.3-0.8),False
+435,177,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,ompR,appY,0.45,0.328,1.37,False,True,False,False,middle (0.3-0.8),False
+547,215,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,csgD,ihfB,0.43,0.314,1.37,False,True,False,False,middle (0.3-0.8),False
+548,215,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,csgD,ihfB,0.43,0.315,1.37,False,True,False,False,middle (0.3-0.8),False
+557,218,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,fnr,malT,0.54,0.398,1.36,False,True,False,False,middle (0.3-0.8),False
+398,165,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,fis,flhD,0.33,0.448,1.36,True,True,False,False,middle (0.3-0.8),False
+415,171,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,ompR,flhD,0.48,0.355,1.35,False,True,False,False,middle (0.3-0.8),False
+378,158,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,GFP,pheS,0.5,0.372,1.35,False,True,False,False,middle (0.3-0.8),False
+533,210,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,fliA,fliA,0.58,0.431,1.35,False,True,False,True,middle (0.3-0.8),False
+129,48,GSE33147,MG1655,M9,lactate,20days,,,0.56,0.415,1.35,False,True,True,False,middle (0.3-0.8),False
+104,40,GSE33147,MG1655,M9,lactate,20days,,,0.56,0.415,1.35,False,True,True,False,middle (0.3-0.8),False
+479,192,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,arcA,malT,0.43,0.318,1.35,False,True,False,False,middle (0.3-0.8),False
+405,167,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,hns,flhD,0.47,0.348,1.35,False,True,False,False,middle (0.3-0.8),False
+414,170,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,glnG,flhD,0.59,0.437,1.35,False,True,False,False,middle (0.3-0.8),False
+377,158,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,GFP,pheS,0.5,0.371,1.35,False,True,False,False,middle (0.3-0.8),False
+264,114,GSE29486,MG1655,LB,IPTG,360,ansB,U,0.5,0.371,1.35,False,True,True,False,middle (0.3-0.8),False
+468,188,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,rpoE,pheS,0.26,0.349,1.34,True,False,False,False,low (<0.3),False
+517,205,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,malT,rpoH,0.38,0.284,1.34,False,True,False,False,middle (0.3-0.8),False
+69,24,GSE4562,BW25113,LB,biofilm,1440,yceP,D,0.45,0.596,1.33,True,True,True,False,middle (0.3-0.8),False
+491,196,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,hns,hypA,0.47,0.353,1.33,False,True,False,False,middle (0.3-0.8),False
+372,156,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,ihfAB,fliA,0.34,0.453,1.33,True,False,False,False,middle (0.3-0.8),False
+80,28,GSE7398,MG1655,LB,,360,WT,,1.345,1.015,1.33,False,True,True,False,high (>0.8),False
+393,163,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,ihfAB,rpsA,0.47,0.353,1.33,False,True,False,False,middle (0.3-0.8),False
+339,145,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,GFP,lrp,0.58,0.44,1.32,False,True,False,False,middle (0.3-0.8),False
+588,228,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,csgD,fhlA,0.42,0.317,1.32,False,True,False,False,middle (0.3-0.8),False
+27,9,GSE1121,MG1655,M9,glu aerobic,exponential,appY,D,0.636,0.482,1.32,False,False,False,False,middle (0.3-0.8),False
+375,157,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,fis,crp,0.47,0.355,1.32,False,True,False,False,middle (0.3-0.8),False
+529,209,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,fnr,hns,0.3,0.396,1.32,True,False,False,False,middle (0.3-0.8),False
+170,61,GSE33147,MG1655,M9,glycerol,20days,,,0.58,0.439,1.32,False,True,True,False,middle (0.3-0.8),False
+549,215,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,csgD,ihfB,0.43,0.329,1.31,False,True,False,False,middle (0.3-0.8),False
+542,213,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,rpoS,pheS,0.52,0.396,1.31,False,True,False,False,middle (0.3-0.8),False
+0,1,GSE1121,MG1655,M9,glu aerobic,exponential,WT,,0.71,0.542,1.31,False,False,False,False,middle (0.3-0.8),False
+139,52,GSE33147,MG1655,M9,lactate,20days,,,0.59,0.449,1.31,False,True,True,False,middle (0.3-0.8),False
+346,148,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,crp,lrp,0.49,0.375,1.31,False,False,False,False,middle (0.3-0.8),False
+554,217,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,rpoH,araC,0.59,0.452,1.31,False,True,False,False,middle (0.3-0.8),False
+425,174,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,fecI,appY,0.5,0.383,1.31,False,True,False,False,middle (0.3-0.8),False
+434,177,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,ompR,appY,0.45,0.343,1.31,False,True,False,False,middle (0.3-0.8),False
+495,197,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,fliA,hypA,0.48,0.365,1.31,False,True,False,False,middle (0.3-0.8),False
+464,187,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,GFP,hypA,0.46,0.352,1.31,False,True,False,False,middle (0.3-0.8),False
+511,203,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,fis,rpoH,0.42,0.552,1.31,True,True,False,False,middle (0.3-0.8),False
+456,184,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,glnG,araC,0.46,0.351,1.31,False,True,False,False,middle (0.3-0.8),False
+460,186,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,fecI,malT,0.43,0.332,1.3,False,True,False,False,middle (0.3-0.8),False
+44,15,ASAP-AffyData1,EMG2,M9+MOPS,glu aerobic,0,,,0.68,0.524,1.3,False,False,True,False,middle (0.3-0.8),False
+347,148,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,crp,lrp,0.49,0.376,1.3,False,False,False,False,middle (0.3-0.8),False
+543,213,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,rpoS,pheS,0.52,0.401,1.3,False,True,False,False,middle (0.3-0.8),False
+374,157,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,fis,crp,0.47,0.364,1.29,False,True,False,False,middle (0.3-0.8),False
+587,228,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,csgD,fhlA,0.42,0.325,1.29,False,True,False,False,middle (0.3-0.8),False
+564,220,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,ihfAB,araC,0.45,0.348,1.29,False,True,False,False,middle (0.3-0.8),False
+445,181,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,hns,araC,0.54,0.418,1.29,False,True,False,False,middle (0.3-0.8),False
+509,202,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,appY,nlpD,0.54,0.417,1.29,False,True,False,False,middle (0.3-0.8),False
+427,175,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,fliA,appY,0.47,0.368,1.28,False,True,False,False,middle (0.3-0.8),False
+470,189,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,arcA,pheS,0.31,0.397,1.28,True,False,False,False,middle (0.3-0.8),False
+525,207,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,fecI,fecI,0.53,0.413,1.28,False,True,False,True,middle (0.3-0.8),False
+47,15,ASAP-AffyData1,EMG2,M9+MOPS,glu aerobic,0,,,0.68,0.532,1.28,False,False,True,False,middle (0.3-0.8),False
+581,226,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,rpoN,csgD,0.45,0.352,1.28,False,True,False,False,middle (0.3-0.8),False
+256,106,GSE29440,DH51,LB,,120,vhb ribB ,U D ,0.3,0.384,1.28,True,True,True,False,middle (0.3-0.8),False
+337,145,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,GFP,lrp,0.58,0.452,1.28,False,True,False,False,middle (0.3-0.8),False
+188,68,GSE33147,MG1655,M9,glycerol,44days,,,0.5,0.642,1.28,True,True,True,False,middle (0.3-0.8),False
+394,164,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,GFP,flhD,0.5,0.39,1.28,False,True,False,False,middle (0.3-0.8),False
+492,196,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,hns,hypA,0.47,0.366,1.28,False,True,False,False,middle (0.3-0.8),False
+397,165,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,fis,flhD,0.33,0.419,1.27,True,True,False,False,middle (0.3-0.8),False
+143,53,GSE33147,MG1655,M9,lactate,60days,,,0.5,0.636,1.27,True,True,True,False,middle (0.3-0.8),False
+553,217,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,rpoH,araC,0.59,0.464,1.27,False,True,False,False,middle (0.3-0.8),False
+344,147,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,arcA,lrp,0.52,0.409,1.27,False,True,False,False,middle (0.3-0.8),False
+358,152,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,fecI,rpoE,0.46,0.362,1.27,False,True,False,False,middle (0.3-0.8),False
+1,1,GSE1121,MG1655,M9,glu aerobic,exponential,WT,,0.71,0.557,1.27,False,False,False,False,middle (0.3-0.8),False
+544,214,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,lrp,ihfB,0.47,0.371,1.27,False,True,False,False,middle (0.3-0.8),False
+141,52,GSE33147,MG1655,M9,lactate,20days,,,0.5,0.393,1.27,False,True,True,False,middle (0.3-0.8),False
+503,200,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,rpoE,rpoS,0.53,0.42,1.26,False,True,False,False,middle (0.3-0.8),False
+46,15,ASAP-AffyData1,EMG2,M9+MOPS,glu aerobic,0,,,0.68,0.539,1.26,False,False,True,False,middle (0.3-0.8),False
+144,53,GSE33147,MG1655,M9,lactate,60days,,,0.5,0.63,1.26,True,True,True,False,middle (0.3-0.8),False
+424,174,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,fecI,appY,0.5,0.397,1.26,False,True,False,False,middle (0.3-0.8),False
+42,14,GSE1121,MG1655,M9,glu aerobic,exponential,soxS,D,0.724,0.575,1.26,False,False,False,False,middle (0.3-0.8),False
+359,152,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,fecI,rpoE,0.46,0.365,1.26,False,True,False,False,middle (0.3-0.8),False
+338,145,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,GFP,lrp,0.58,0.459,1.26,False,True,False,False,middle (0.3-0.8),False
+512,203,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,fis,rpoH,0.42,0.527,1.25,True,True,False,False,middle (0.3-0.8),False
+555,217,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,rpoH,araC,0.59,0.472,1.25,False,True,False,False,middle (0.3-0.8),False
+342,146,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,fis,lrp,0.54,0.432,1.25,False,True,False,False,middle (0.3-0.8),False
+354,150,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,GFP,rpoE,0.54,0.43,1.25,False,True,False,False,middle (0.3-0.8),False
+177,64,GSE33147,MG1655,M9,glycerol,44days,,,0.46,0.573,1.25,True,True,True,False,middle (0.3-0.8),False
+103,40,GSE33147,MG1655,M9,lactate,20days,,,0.56,0.448,1.25,False,True,True,False,middle (0.3-0.8),False
+128,48,GSE33147,MG1655,M9,lactate,20days,,,0.56,0.448,1.25,False,True,True,False,middle (0.3-0.8),False
+45,15,ASAP-AffyData1,EMG2,M9+MOPS,glu aerobic,0,,,0.68,0.543,1.25,False,False,True,False,middle (0.3-0.8),False
+423,173,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,fis,appY,0.33,0.412,1.25,True,True,False,False,middle (0.3-0.8),False
+471,189,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,arcA,pheS,0.31,0.386,1.24,True,False,False,False,middle (0.3-0.8),False
+465,187,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,GFP,hypA,0.46,0.37,1.24,False,True,False,False,middle (0.3-0.8),False
+462,186,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,fecI,malT,0.43,0.346,1.24,False,True,False,False,middle (0.3-0.8),False
+480,192,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,arcA,malT,0.43,0.347,1.24,False,True,False,False,middle (0.3-0.8),False
+369,155,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,ompR,rpoE,0.32,0.397,1.24,True,False,False,False,middle (0.3-0.8),False
+370,156,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,ihfAB,fliA,0.34,0.421,1.24,True,False,False,False,middle (0.3-0.8),False
+266,116,GSE29486,MG1655,LB,IPTG,600,ansB,U,0.5,0.405,1.24,False,True,True,False,middle (0.3-0.8),False
+255,105,GSE29440,DH51,LB,,0,vhb ribB ,U D ,0.3,0.371,1.24,True,True,True,False,middle (0.3-0.8),False
+2,1,GSE1121,MG1655,M9,glu aerobic,exponential,WT,,0.71,0.579,1.23,False,False,False,False,middle (0.3-0.8),False
+102,40,GSE33147,MG1655,M9 ,lactate,20days,,,0.56,0.456,1.23,False,True,True,False,middle (0.3-0.8),False
+257,107,GSE29440,DH51,LB,,240,vhb ribB ,U D ,0.3,0.37,1.23,True,True,True,False,middle (0.3-0.8),False
+87,30,GSE7398,MG1655,LB,,150,fis,D,1.483,1.21,1.23,False,True,True,False,high (>0.8),False
+461,186,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,fecI,malT,0.43,0.351,1.23,False,True,False,False,middle (0.3-0.8),False
+251,101,GSE29440,DH51,LB,,0,WT,,0.3,0.37,1.23,True,True,True,False,middle (0.3-0.8),False
+353,150,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,GFP,rpoE,0.54,0.44,1.23,False,True,False,False,middle (0.3-0.8),False
+356,151,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,fis,rpoE,0.52,0.423,1.23,False,True,False,False,middle (0.3-0.8),False
+67,23,GSE4562,BW25113,LB,biofilm,1440,yceP,D,0.45,0.554,1.23,True,True,True,False,middle (0.3-0.8),False
+513,203,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,fis,rpoH,0.42,0.516,1.23,True,True,False,False,middle (0.3-0.8),False
+458,185,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,GFP,malT,0.41,0.336,1.22,False,True,False,False,middle (0.3-0.8),False
+363,153,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,hns,rpoE,0.47,0.384,1.22,False,True,False,False,middle (0.3-0.8),False
+454,184,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,glnG,araC,0.46,0.379,1.22,False,True,False,False,middle (0.3-0.8),False
+77,27,GSE7398,MG1655,LB,,240,WT,,1.345,1.647,1.22,True,True,True,False,high (>0.8),False
+536,211,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,arcA,arcA,0.46,0.377,1.22,False,True,False,True,middle (0.3-0.8),False
+334,144,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,hns,yhdG,0.53,0.436,1.22,False,True,False,False,middle (0.3-0.8),False
+403,167,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,hns,flhD,0.47,0.386,1.22,False,True,False,False,middle (0.3-0.8),False
+422,173,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,fis,appY,0.33,0.402,1.22,True,True,False,False,middle (0.3-0.8),False
+360,152,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,fecI,rpoE,0.46,0.376,1.22,False,True,False,False,middle (0.3-0.8),False
+16,6,GSE1121,MG1655,M9,glu anaerobic,exponential,oxyR,D,0.481,0.396,1.22,False,False,False,False,middle (0.3-0.8),False
+443,180,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,fecI,araC,0.42,0.507,1.21,True,True,False,False,middle (0.3-0.8),False
+355,151,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,fis,rpoE,0.52,0.428,1.21,False,True,False,False,middle (0.3-0.8),False
+233,89,GSE15500,MG1655,M9,glycerol,mid-log phase,rpoC,D,0.37,0.305,1.21,False,True,False,False,middle (0.3-0.8),False
+455,184,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,glnG,araC,0.46,0.381,1.21,False,True,False,False,middle (0.3-0.8),False
+563,220,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,ihfAB,araC,0.45,0.372,1.21,False,True,False,False,middle (0.3-0.8),False
+204,73,GSE4724,P4XB2,M9,glucose L-methionine arginine,mid-exponential phase,,,0.65,0.535,1.21,False,True,True,False,middle (0.3-0.8),False
+433,177,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,ompR,appY,0.45,0.373,1.21,False,True,False,False,middle (0.3-0.8),False
+419,172,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,GFP,appY,0.36,0.433,1.2,True,True,False,False,middle (0.3-0.8),False
+343,147,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,arcA,lrp,0.52,0.435,1.2,False,True,False,False,middle (0.3-0.8),False
+268,118,GSE29486,MG1655,LB,IPTG,1200,ansB,U,0.5,0.601,1.2,True,True,True,False,middle (0.3-0.8),False
+85,30,GSE7398,MG1655,LB,,150,fis,D,1.483,1.237,1.2,False,True,True,False,high (>0.8),False
+463,187,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,GFP,hypA,0.46,0.384,1.2,False,True,False,False,middle (0.3-0.8),False
+551,216,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,flhDC,flhD,0.37,0.443,1.2,True,True,False,False,middle (0.3-0.8),False
+499,199,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,rpoS,rpoS,0.39,0.468,1.2,True,True,False,True,middle (0.3-0.8),False
+15,6,GSE1121,MG1655,M9,glu anaerobic,exponential,oxyR,D,0.481,0.401,1.2,False,False,False,False,middle (0.3-0.8),False
+527,208,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,rpoD,hns,0.46,0.384,1.2,False,True,False,False,middle (0.3-0.8),False
+152,55,GSE33147,MG1655,M9,glycerol,20days,,,0.54,0.45,1.2,False,True,True,False,middle (0.3-0.8),False
+389,162,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,ompR,pheS,0.36,0.303,1.19,False,True,False,False,middle (0.3-0.8),False
+526,208,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,rpoD,hns,0.46,0.388,1.19,False,True,False,False,middle (0.3-0.8),False
+181,65,GSE33147,MG1655,M9,glycerol,20days,,,0.58,0.488,1.19,False,True,True,False,middle (0.3-0.8),False
+426,174,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,fecI,appY,0.5,0.42,1.19,False,True,False,False,middle (0.3-0.8),False
+421,173,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,fis,appY,0.33,0.391,1.19,True,True,False,False,middle (0.3-0.8),False
+176,64,GSE33147,MG1655,M9,glycerol,44days,,,0.46,0.549,1.19,True,True,True,False,middle (0.3-0.8),False
+453,183,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,crp,araC,0.33,0.391,1.19,True,True,False,False,middle (0.3-0.8),False
+550,216,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,flhDC,flhD,0.37,0.439,1.19,True,True,False,False,middle (0.3-0.8),False
+88,31,GSE7398,MG1655,LB,,240,fis,D,1.483,1.247,1.19,False,True,True,False,high (>0.8),False
+537,211,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,arcA,arcA,0.46,0.387,1.19,False,True,False,True,middle (0.3-0.8),False
+41,14,GSE1121,MG1655,M9,glu aerobic,exponential,soxS,D,0.724,0.614,1.18,False,False,False,False,middle (0.3-0.8),False
+483,193,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,fliA,rpoD,0.36,0.423,1.18,True,True,False,False,middle (0.3-0.8),False
+457,185,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,GFP,malT,0.41,0.349,1.18,False,True,False,False,middle (0.3-0.8),False
+248,98,GSE29439,MG1655,TB,IPTG,120,xylanase,U,0.3,0.353,1.18,True,True,True,False,middle (0.3-0.8),False
+93,32,GSE7398,MG1655,LB,,360,fis,D,1.483,1.261,1.18,False,True,True,False,high (>0.8),False
+62,18,GSE4556,W3110,LB+HOMOPIPES,KCl anaerobic pH8,0,,,0.762,0.896,1.18,True,False,True,False,middle (0.3-0.8),False
+142,53,GSE33147,MG1655,M9,lactate,60days,,,0.5,0.591,1.18,True,True,True,False,middle (0.3-0.8),False
+352,150,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,GFP,rpoE,0.54,0.456,1.18,False,True,False,False,middle (0.3-0.8),False
+118,45,GSE33147,MG1655,M9,lactate,60days,,,0.54,0.629,1.17,True,True,True,False,middle (0.3-0.8),False
+186,67,GSE33147,MG1655,M9,glycerol,20days,,,0.5,0.587,1.17,True,True,True,False,middle (0.3-0.8),False
+40,14,GSE1121,MG1655,M9,glu aerobic,exponential,soxS,D,0.724,0.617,1.17,False,False,False,False,middle (0.3-0.8),False
+244,94,GSE22285,EDL933,LB,,60,WT,,0.7,0.818,1.17,True,True,True,False,middle (0.3-0.8),False
+573,223,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,araC,araC,0.47,0.403,1.17,False,True,False,True,middle (0.3-0.8),False
+396,164,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,GFP,flhD,0.5,0.426,1.17,False,True,False,False,middle (0.3-0.8),False
+399,165,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,fis,flhD,0.33,0.385,1.17,True,True,False,False,middle (0.3-0.8),False
+91,32,GSE7398,MG1655,LB,,360,fis,D,1.483,1.268,1.17,False,True,True,False,high (>0.8),False
+541,213,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,rpoS,pheS,0.52,0.443,1.17,False,True,False,False,middle (0.3-0.8),False
+8,3,GSE1121,MG1655,M9,glu anaerobic,exponential,arcA,D,0.377,0.442,1.17,True,False,False,False,middle (0.3-0.8),False
+493,197,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,fliA,hypA,0.48,0.411,1.17,False,True,False,False,middle (0.3-0.8),False
+249,99,GSE29439,MG1655,TB,IPTG,240,xylanase,U,0.3,0.352,1.17,True,True,True,False,middle (0.3-0.8),False
+490,196,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,hns,hypA,0.47,0.402,1.17,False,True,False,False,middle (0.3-0.8),False
+416,171,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,ompR,flhD,0.48,0.411,1.17,False,True,False,False,middle (0.3-0.8),False
+357,151,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,fis,rpoE,0.52,0.445,1.17,False,True,False,False,middle (0.3-0.8),False
+508,202,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,appY,nlpD,0.54,0.467,1.16,False,True,False,False,middle (0.3-0.8),False
+64,20,GSE4562,BW25113,LB,biofilm,1440,tnaA,D,0.45,0.524,1.16,True,True,True,False,middle (0.3-0.8),False
+35,12,GSE1121,MG1655,M9,glu aerobic,exponential,arcA fnr,D,0.648,0.558,1.16,False,False,False,False,middle (0.3-0.8),False
+501,199,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,rpoS,rpoS,0.39,0.453,1.16,True,True,False,True,middle (0.3-0.8),False
+576,224,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,rpoS,csgD,0.38,0.44,1.16,True,True,False,False,middle (0.3-0.8),False
+6,3,GSE1121,MG1655,M9,glu anaerobic,exponential,arcA,D,0.377,0.437,1.16,True,False,False,False,middle (0.3-0.8),False
+29,10,GSE1121,MG1655,M9,glu aerobic,exponential,arcA,D,0.686,0.589,1.16,False,False,False,False,middle (0.3-0.8),False
+447,181,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,hns,araC,0.54,0.465,1.16,False,True,False,False,middle (0.3-0.8),False
+159,57,GSE33147,MG1655,M9,glycerol,20days,,,0.55,0.638,1.16,True,True,True,False,middle (0.3-0.8),False
+362,153,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,hns,rpoE,0.47,0.405,1.16,False,True,False,False,middle (0.3-0.8),False
+206,73,GSE4724,P4XB2,M9,glucose L-methionine arginine,mid-exponential phase,,,0.65,0.562,1.16,False,True,True,False,middle (0.3-0.8),False
+522,206,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,rpoE,fecI,0.42,0.363,1.16,False,True,False,False,middle (0.3-0.8),False
+235,89,GSE15500,MG1655,M9,glycerol,mid-log phase,rpoC,D,0.37,0.319,1.16,False,True,False,False,middle (0.3-0.8),False
+10,4,GSE1121,MG1655,M9,glu anaerobic,exponential,fnr,D,0.41,0.47,1.15,True,False,False,False,middle (0.3-0.8),False
+258,108,GSE29440,DH51,LB,,360,vhb ribB ,U D ,0.3,0.345,1.15,True,True,True,False,middle (0.3-0.8),False
+30,10,GSE1121,MG1655,M9,glu aerobic,exponential,arcA,D,0.686,0.597,1.15,False,False,False,False,middle (0.3-0.8),False
+552,216,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,flhDC,flhD,0.37,0.321,1.15,False,True,False,False,middle (0.3-0.8),False
+246,96,GSE22285,EDL933,LB,,180,WT,,0.7,0.805,1.15,True,True,True,False,middle (0.3-0.8),False
+560,219,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,arcA,araC,0.4,0.458,1.15,True,False,False,False,middle (0.3-0.8),False
+519,205,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,malT,rpoH,0.37,0.322,1.15,False,True,False,False,middle (0.3-0.8),False
+234,89,GSE15500,MG1655,M9,glycerol,mid-log phase,rpoC,D,0.37,0.322,1.15,False,True,False,False,middle (0.3-0.8),False
+169,61,GSE33147,MG1655,M9,glycerol,20days,,,0.58,0.503,1.15,False,True,True,False,middle (0.3-0.8),False
+417,171,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,ompR,flhD,0.48,0.42,1.14,False,True,False,False,middle (0.3-0.8),False
+506,201,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,rpoN,rpoS,0.48,0.422,1.14,False,True,False,False,middle (0.3-0.8),False
+175,63,GSE33147,MG1655,M9,glycerol,20days,,,0.46,0.405,1.14,False,True,True,False,middle (0.3-0.8),False
+205,73,GSE4724,P4XB2,M9,glucose L-methionine arginine,mid-exponential phase,,,0.65,0.571,1.14,False,True,True,False,middle (0.3-0.8),False
+34,12,GSE1121,MG1655,M9,glu aerobic,exponential,arcA fnr,D,0.648,0.569,1.14,False,False,False,False,middle (0.3-0.8),False
+273,123,GSE29486,MG1655,LB,IPTG indole,960,ansB,U,0.5,0.569,1.14,True,True,True,False,middle (0.3-0.8),False
+83,29,GSE7398,MG1655,LB,,90,fis,D,1.483,1.306,1.14,False,True,True,False,high (>0.8),False
+106,41,GSE33147,MG1655,M9,lactate,60days,,,0.56,0.491,1.14,False,True,True,False,middle (0.3-0.8),False
+17,6,GSE1121,MG1655,M9,glu anaerobic,exponential,oxyR,D,0.481,0.423,1.14,False,False,False,False,middle (0.3-0.8),False
+109,42,GSE33147,MG1655,M9,lactate,20days,,,0.53,0.464,1.14,False,True,True,False,middle (0.3-0.8),False
+135,50,GSE33147,MG1655,M9,lactate,20days,,,0.59,0.515,1.14,False,True,True,False,middle (0.3-0.8),False
+335,144,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,hns,yhdG,0.53,0.464,1.14,False,True,False,False,middle (0.3-0.8),False
+70,25,GSE7398,MG1655,LB,,90,WT,,1.345,1.532,1.14,True,True,True,False,high (>0.8),False
+572,223,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,araC,araC,0.47,0.412,1.14,False,True,False,True,middle (0.3-0.8),False
+505,201,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,rpoN,rpoS,0.48,0.422,1.14,False,True,False,False,middle (0.3-0.8),False
+28,10,GSE1121,MG1655,M9,glu aerobic,exponential,arcA,D,0.686,0.608,1.13,False,False,False,False,middle (0.3-0.8),False
+336,144,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,hns,yhdG,0.53,0.471,1.13,False,True,False,False,middle (0.3-0.8),False
+478,192,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,arcA,malT,0.43,0.38,1.13,False,True,False,False,middle (0.3-0.8),False
+546,214,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,lrp,ihfB,0.47,0.418,1.13,False,True,False,False,middle (0.3-0.8),False
+75,26,GSE7398,MG1655,LB,,150,WT,,1.345,1.192,1.13,False,True,True,False,high (>0.8),False
+49,16,GSE4556,W3110,LB+HOMOPIPES,KCl anaerobic pH5,0,,,0.901,0.796,1.13,False,True,True,False,high (>0.8),False
+350,149,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,araC,lrp,0.45,0.509,1.13,True,True,False,False,middle (0.3-0.8),False
+132,49,GSE33147,MG1655,M9,lactate,60days,,,0.56,0.499,1.12,False,True,True,False,middle (0.3-0.8),False
+250,100,GSE29439,MG1655,TB,IPTG,360,xylanase,U,0.3,0.336,1.12,True,True,True,False,middle (0.3-0.8),False
+11,4,GSE1121,MG1655,M9,glu anaerobic,exponential,fnr,D,0.41,0.46,1.12,True,False,False,False,middle (0.3-0.8),False
+116,44,GSE33147,MG1655,M9,lactate,20days,,,0.54,0.484,1.12,False,True,True,False,middle (0.3-0.8),False
+76,27,GSE7398,MG1655,LB,,240,WT,,1.345,1.202,1.12,False,True,True,False,high (>0.8),False
+580,226,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,rpoN,csgD,0.45,0.4,1.12,False,True,False,False,middle (0.3-0.8),False
+559,219,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,arcA,araC,0.4,0.444,1.11,True,False,False,False,middle (0.3-0.8),False
+66,22,GSE4562,BW25113,LB,biofilm,1440,trpE,D,0.45,0.501,1.11,True,True,True,False,middle (0.3-0.8),False
+221,84,GSE9923,BW25113,LB,temperature DMF biofilm,420,sdiA,D,1.05,1.17,1.11,True,True,True,False,high (>0.8),False
+220,83,GSE9923,BW25113,LB,temperature indole biofilm,420,sdiA,D,1.03,1.145,1.11,True,False,True,False,high (>0.8),False
+438,178,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,GFP,araC,0.27,0.299,1.11,True,True,False,False,low (<0.3),False
+126,47,GSE33147,MG1655,M9,lactate,60days,,,0.55,0.495,1.11,False,True,True,False,middle (0.3-0.8),False
+481,193,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,fliA,rpoD,0.36,0.4,1.11,True,True,False,False,middle (0.3-0.8),False
+488,195,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,fecI,hypA,0.39,0.431,1.11,True,True,False,False,middle (0.3-0.8),False
+90,31,GSE7398,MG1655,LB,,240,fis,D,1.483,1.338,1.11,False,True,True,False,high (>0.8),False
+81,28,GSE7398,MG1655,LB,,360,WT,,1.345,1.209,1.11,False,True,True,False,high (>0.8),False
+112,43,GSE33147,MG1655,M9,lactate,60days,,,0.53,0.586,1.11,True,True,True,False,middle (0.3-0.8),False
+452,183,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,crp,araC,0.33,0.365,1.11,True,True,False,False,middle (0.3-0.8),False
+271,121,GSE29486,MG1655,LB,IPTG indole,480,ansB,U,0.5,0.454,1.1,False,True,True,False,middle (0.3-0.8),False
+571,223,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,araC,araC,0.47,0.426,1.1,False,True,False,True,middle (0.3-0.8),False
+136,51,GSE33147,MG1655,M9,lactate,60days,,,0.59,0.539,1.1,False,True,True,False,middle (0.3-0.8),False
+523,207,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,fecI,fecI,0.53,0.481,1.1,False,True,False,True,middle (0.3-0.8),False
+574,224,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,rpoS,csgD,0.38,0.346,1.1,False,True,False,False,middle (0.3-0.8),False
+134,50,GSE33147,MG1655,M9,lactate,20days,,,0.59,0.535,1.1,False,True,True,False,middle (0.3-0.8),False
+78,27,GSE7398,MG1655,LB,,240,WT,,1.345,1.481,1.1,True,True,True,False,high (>0.8),False
+36,12,GSE1121,MG1655,M9,glu aerobic,exponential,arcA fnr,D,0.648,0.593,1.09,False,False,False,False,middle (0.3-0.8),False
+59,18,GSE4556,W3110,LB+HOMOPIPES,KCl anaerobic pH8,0,,,0.762,0.697,1.09,False,False,True,False,middle (0.3-0.8),False
+267,117,GSE29486,MG1655,LB,IPTG,960,ansB,U,0.5,0.459,1.09,False,True,True,False,middle (0.3-0.8),False
+269,119,GSE29486,MG1655,LB,IPTG indole,0,ansB,U,0.5,0.46,1.09,False,True,True,False,middle (0.3-0.8),False
+494,197,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,fliA,hypA,0.48,0.439,1.09,False,True,False,False,middle (0.3-0.8),False
+86,30,GSE7398,MG1655,LB,,150,fis,D,1.483,1.623,1.09,True,True,True,False,high (>0.8),False
+115,44,GSE33147,MG1655,M9,lactate,20days,,,0.54,0.496,1.09,False,True,True,False,middle (0.3-0.8),False
+60,18,GSE4556,W3110,LB+HOMOPIPES,KCl anaerobic pH8,0,,,0.762,0.831,1.09,True,False,True,False,middle (0.3-0.8),False
+242,92,GSE21652,MG1655,MOPS,glucose,exponential,,,0.617,0.671,1.09,True,False,False,False,middle (0.3-0.8),False
+561,219,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,arcA,araC,0.4,0.434,1.09,True,False,False,False,middle (0.3-0.8),False
+390,162,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,ompR,pheS,0.36,0.331,1.09,False,True,False,False,middle (0.3-0.8),False
+183,66,GSE33147,MG1655,M9,glycerol,44days,,,0.58,0.533,1.09,False,True,True,False,middle (0.3-0.8),False
+137,51,GSE33147,MG1655,M9,lactate,60days,,,0.59,0.541,1.09,False,True,True,False,middle (0.3-0.8),False
+380,159,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,fis,pheS,0.37,0.343,1.08,False,True,False,False,middle (0.3-0.8),False
+200,71,GSE4724,P4X,M9,glucose L-methionine,mid-exponential phase,,,0.65,0.704,1.08,True,True,True,False,middle (0.3-0.8),False
+39,13,GSE1121,MG1655,M9,glu aerobic,exponential,oxyR,D,0.637,0.591,1.08,False,False,False,False,middle (0.3-0.8),False
+243,93,GSE22285,EDL933,LB,,60,WT,,0.7,0.648,1.08,False,True,True,False,middle (0.3-0.8),False
+65,21,GSE4562,BW25113,LB,biofilm,1440,WT,,0.45,0.416,1.08,False,True,True,False,middle (0.3-0.8),False
+379,159,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,fis,pheS,0.37,0.343,1.08,False,True,False,False,middle (0.3-0.8),False
+331,143,GSE35371,MG1655,glucose-limited minimal media,response control - H2O2,exponential,WT,,0.4,0.433,1.08,True,True,False,False,middle (0.3-0.8),False
+187,67,GSE33147,MG1655,M9,glycerol,20days,,,0.5,0.54,1.08,True,True,True,False,middle (0.3-0.8),False
+114,44,GSE33147,MG1655,M9,lactate,20days,,,0.54,0.499,1.08,False,True,True,False,middle (0.3-0.8),False
+497,198,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,crp,hypA,0.42,0.389,1.08,False,True,False,False,middle (0.3-0.8),False
+24,8,GSE1121,MG1655,M9,glu anaerobic,exponential,WT,,0.485,0.447,1.08,False,False,False,False,middle (0.3-0.8),False
+252,102,GSE29440,DH51,LB,,120,WT,,0.3,0.323,1.08,True,True,True,False,middle (0.3-0.8),False
+23,8,GSE1121,MG1655,M9,glu anaerobic,exponential,WT,,0.485,0.451,1.08,False,False,False,False,middle (0.3-0.8),False
+121,46,GSE33147,MG1655,M9,lactate,20days,,,0.55,0.511,1.08,False,True,True,False,middle (0.3-0.8),False
+450,182,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,fnr,araC,0.42,0.39,1.08,False,True,False,False,middle (0.3-0.8),False
+113,43,GSE33147,MG1655,M9,lactate,60days,,,0.53,0.574,1.08,True,True,True,False,middle (0.3-0.8),False
+130,49,GSE33147,MG1655,M9,lactate,60days,,,0.56,0.522,1.07,False,True,True,False,middle (0.3-0.8),False
+439,179,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,fis,araC,0.43,0.403,1.07,False,True,False,False,middle (0.3-0.8),False
+108,42,GSE33147,MG1655,M9,lactate,20days,,,0.53,0.495,1.07,False,True,True,False,middle (0.3-0.8),False
+110,42,GSE33147,MG1655,M9,lactate,20days,,,0.53,0.493,1.07,False,True,True,False,middle (0.3-0.8),False
+117,45,GSE33147,MG1655,M9,lactate,60days,,,0.54,0.576,1.07,True,True,True,False,middle (0.3-0.8),False
+123,46,GSE33147,MG1655,M9,lactate,20days,,,0.55,0.514,1.07,False,True,True,False,middle (0.3-0.8),False
+122,46,GSE33147,MG1655,M9,lactate,20days,,,0.55,0.516,1.07,False,True,True,False,middle (0.3-0.8),False
+25,9,GSE1121,MG1655,M9,glu aerobic,exponential,appY,D,0.636,0.596,1.07,False,False,False,False,middle (0.3-0.8),False
+153,55,GSE33147,MG1655,M9,glycerol,20days,,,0.54,0.577,1.07,True,True,True,False,middle (0.3-0.8),False
+156,56,GSE33147,MG1655,M9,glycerol,44days,,,0.54,0.506,1.07,False,True,True,False,middle (0.3-0.8),False
+203,72,GSE4724,P4X,M9,glucose L-methionine arginine,mid-exponential phase,,,0.65,0.697,1.07,True,True,True,False,middle (0.3-0.8),False
+404,167,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,hns,flhD,0.47,0.44,1.07,False,True,False,False,middle (0.3-0.8),False
+5,2,GSE1121,MG1655,M9,glu anaerobic,exponential,appY,D,0.476,0.446,1.07,False,False,False,False,middle (0.3-0.8),False
+125,47,GSE33147,MG1655,M9,lactate,60days,,,0.55,0.582,1.06,True,True,True,False,middle (0.3-0.8),False
+487,195,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,fecI,hypA,0.39,0.415,1.06,True,True,False,False,middle (0.3-0.8),False
+432,176,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,crp,appY,0.41,0.435,1.06,True,True,False,False,middle (0.3-0.8),False
+440,179,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,fis,araC,0.43,0.405,1.06,False,True,False,False,middle (0.3-0.8),False
+496,198,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,crp,hypA,0.42,0.395,1.06,False,True,False,False,middle (0.3-0.8),False
+20,7,GSE1121,MG1655,M9,glu anaerobic,exponential,soxS,D,0.465,0.492,1.06,True,False,False,False,middle (0.3-0.8),False
+449,182,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,fnr,araC,0.42,0.397,1.06,False,True,False,False,middle (0.3-0.8),False
+3,2,GSE1121,MG1655,M9,glu anaerobic,exponential,appY,D,0.476,0.448,1.06,False,False,False,False,middle (0.3-0.8),False
+180,65,GSE33147,MG1655,M9,glycerol,20days,,,0.58,0.55,1.06,False,True,True,False,middle (0.3-0.8),False
+154,56,GSE33147,MG1655,M9,glycerol,44days,,,0.54,0.508,1.06,False,True,True,False,middle (0.3-0.8),False
+420,172,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,GFP,appY,0.36,0.34,1.06,False,True,False,False,middle (0.3-0.8),False
+161,58,GSE33147,MG1655,M9,glycerol,44days,,,0.55,0.519,1.06,False,True,True,False,middle (0.3-0.8),False
+418,172,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,GFP,appY,0.36,0.381,1.06,True,True,False,False,middle (0.3-0.8),False
+164,59,GSE33147,MG1655,M9,glycerol,20days,,,0.56,0.595,1.06,True,True,True,False,middle (0.3-0.8),False
+431,176,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,crp,appY,0.41,0.388,1.06,False,True,False,False,middle (0.3-0.8),False
+332,143,GSE35371,MG1655,glucose-limited minimal media,response control - H2O2,exponential,WT,,0.4,0.423,1.06,True,True,False,False,middle (0.3-0.8),False
+71,25,GSE7398,MG1655,LB,,90,WT,,1.345,1.429,1.06,True,True,True,False,high (>0.8),False
+575,224,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,rpoS,csgD,0.38,0.357,1.06,False,True,False,False,middle (0.3-0.8),False
+507,201,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,rpoN,rpoS,0.48,0.508,1.06,True,True,False,False,middle (0.3-0.8),False
+32,11,GSE1121,MG1655,M9,glu aerobic,exponential,fnr,D,0.635,0.601,1.06,False,False,False,False,middle (0.3-0.8),False
+245,95,GSE22285,EDL933,LB,,180,WT,,0.7,0.74,1.06,True,True,True,False,middle (0.3-0.8),False
+562,220,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,ihfAB,araC,0.45,0.425,1.06,False,True,False,False,middle (0.3-0.8),False
+345,147,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,arcA,lrp,0.52,0.49,1.06,False,True,False,False,middle (0.3-0.8),False
+184,66,GSE33147,MG1655,M9,glycerol,44days,,,0.58,0.55,1.06,False,True,True,False,middle (0.3-0.8),False
+528,208,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,rpoD,hns,0.46,0.439,1.05,False,True,False,False,middle (0.3-0.8),False
+38,13,GSE1121,MG1655,M9,glu aerobic,exponential,oxyR,D,0.637,0.607,1.05,False,False,False,False,middle (0.3-0.8),False
+172,62,GSE33147,MG1655,M9,glycerol,44days,,,0.58,0.554,1.05,False,True,True,False,middle (0.3-0.8),False
+272,122,GSE29486,MG1655,LB,IPTG indole,600,ansB,U,0.5,0.478,1.05,False,True,True,False,middle (0.3-0.8),False
+19,7,GSE1121,MG1655,M9,glu anaerobic,exponential,soxS,D,0.465,0.444,1.05,False,False,False,False,middle (0.3-0.8),False
+190,68,GSE33147,MG1655,M9,glycerol,44days,,,0.5,0.525,1.05,True,True,True,False,middle (0.3-0.8),False
+160,58,GSE33147,MG1655,M9,glycerol,44days,,,0.55,0.521,1.05,False,True,True,False,middle (0.3-0.8),False
+179,65,GSE33147,MG1655,M9,glycerol,20days,,,0.58,0.555,1.05,False,True,True,False,middle (0.3-0.8),False
+182,66,GSE33147,MG1655,M9,glycerol,44days,,,0.58,0.553,1.05,False,True,True,False,middle (0.3-0.8),False
+189,68,GSE33147,MG1655,M9,glycerol,44days,,,0.5,0.526,1.05,True,True,True,False,middle (0.3-0.8),False
+330,142,GSE35371,MG1655,glucose-limited minimal media,response control - water added,exponential,WT,,0.4,0.418,1.05,True,True,False,False,middle (0.3-0.8),False
+361,153,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,hns,rpoE,0.47,0.446,1.05,False,True,False,False,middle (0.3-0.8),False
+231,88,GSE15500,MG1655,M9,glycerol,mid-log phase,rpoC,D,0.37,0.352,1.05,False,True,False,False,middle (0.3-0.8),False
+381,159,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,fis,pheS,0.37,0.351,1.05,False,True,False,False,middle (0.3-0.8),False
+155,56,GSE33147,MG1655,M9,glycerol,44days,,,0.54,0.515,1.05,False,True,True,False,middle (0.3-0.8),False
+524,207,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,fecI,fecI,0.53,0.503,1.05,False,True,False,True,middle (0.3-0.8),False
+500,199,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,rpoS,rpoS,0.39,0.37,1.05,False,True,False,True,middle (0.3-0.8),False
+430,176,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,crp,appY,0.41,0.431,1.05,True,True,False,False,middle (0.3-0.8),False
+165,59,GSE33147,MG1655,M9,glycerol,20days,,,0.56,0.534,1.05,False,True,True,False,middle (0.3-0.8),False
+162,58,GSE33147,MG1655,M9,glycerol,44days,,,0.55,0.525,1.05,False,True,True,False,middle (0.3-0.8),False
+306,134,GSE35371,MG1655,glucose-limited minimal media,magnetic field - powerline intermittent,8,WT,,0.4,0.419,1.05,True,True,True,False,middle (0.3-0.8),False
+89,31,GSE7398,MG1655,LB,,240,fis,D,1.483,1.409,1.05,False,True,True,False,high (>0.8),False
+489,195,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,fecI,hypA,0.39,0.373,1.05,False,True,False,False,middle (0.3-0.8),False
+4,2,GSE1121,MG1655,M9,glu anaerobic,exponential,appY,D,0.476,0.454,1.05,False,False,False,False,middle (0.3-0.8),False
+26,9,GSE1121,MG1655,M9,glu aerobic,exponential,appY,D,0.636,0.605,1.05,False,False,False,False,middle (0.3-0.8),False
+288,128,GSE35371,MG1655,glucose-limited minimal media,magnetic field - sinusoidal continuous,900,WT,,0.4,0.419,1.05,True,True,True,False,middle (0.3-0.8),False
+545,214,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,lrp,ihfB,0.47,0.447,1.05,False,True,False,False,middle (0.3-0.8),False
+388,162,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,ompR,pheS,0.36,0.345,1.04,False,True,False,False,middle (0.3-0.8),False
+201,72,GSE4724,P4X,M9,glucose L-methionine arginine,mid-exponential phase,,,0.65,0.624,1.04,False,True,True,False,middle (0.3-0.8),False
+174,62,GSE33147,MG1655,M9,glycerol,44days,,,0.58,0.557,1.04,False,True,True,False,middle (0.3-0.8),False
+173,62,GSE33147,MG1655,M9,glycerol,44days,,,0.58,0.558,1.04,False,True,True,False,middle (0.3-0.8),False
+196,70,GSE33147,MG1655,M9,glycerol,20days,,,0.46,0.478,1.04,True,True,True,False,middle (0.3-0.8),False
+133,50,GSE33147,MG1655,M9,lactate,20days,,,0.59,0.569,1.04,False,True,True,False,middle (0.3-0.8),False
+131,49,GSE33147,MG1655,M9,lactate,60days,,,0.56,0.54,1.04,False,True,True,False,middle (0.3-0.8),False
+286,128,GSE35371,MG1655,glucose-limited minimal media,magnetic field - sinusoidal continuous,900,WT,,0.4,0.418,1.04,True,True,True,False,middle (0.3-0.8),False
+270,120,GSE29486,MG1655,LB,IPTG indole,360,ansB,U,0.5,0.521,1.04,True,True,True,False,middle (0.3-0.8),False
+281,126,GSE35371,MG1655,glucose-limited minimal media,magnetic field - sinusoidal continuous,150,WT,,0.4,0.384,1.04,False,True,True,False,middle (0.3-0.8),False
+521,206,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,rpoE,fecI,0.42,0.403,1.04,False,True,False,False,middle (0.3-0.8),False
+333,143,GSE35371,MG1655,glucose-limited minimal media,response control - H2O2,exponential,WT,,0.4,0.417,1.04,True,True,False,False,middle (0.3-0.8),False
+158,57,GSE33147,MG1655,M9,glycerol,20days,,,0.55,0.572,1.04,True,True,True,False,middle (0.3-0.8),False
+105,41,GSE33147,MG1655,M9,lactate,60days,,,0.56,0.581,1.04,True,True,True,False,middle (0.3-0.8),False
+442,180,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,fecI,araC,0.42,0.439,1.04,True,True,False,False,middle (0.3-0.8),False
+167,60,GSE33147,MG1655,M9,glycerol,44days,,,0.56,0.539,1.04,False,True,True,False,middle (0.3-0.8),False
+166,60,GSE33147,MG1655,M9,glycerol,44days,,,0.56,0.582,1.04,True,True,True,False,middle (0.3-0.8),False
+448,182,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,fnr,araC,0.42,0.403,1.04,False,True,False,False,middle (0.3-0.8),False
+119,45,GSE33147,MG1655,M9,lactate,60days,,,0.54,0.517,1.04,False,True,True,False,middle (0.3-0.8),False
+313,137,GSE35371,MG1655,glucose-limited minimal media,control,150,WT,,0.4,0.386,1.04,False,True,True,False,middle (0.3-0.8),False
+111,43,GSE33147,MG1655,M9,lactate,60days,,,0.53,0.553,1.04,True,True,True,False,middle (0.3-0.8),False
+151,55,GSE33147,MG1655,M9,glycerol,20days,,,0.54,0.562,1.04,True,True,True,False,middle (0.3-0.8),False
+58,17,GSE4556,W3110,LB+HOMOPIPES,KCl anaerobic pH7,0,,,0.901,0.867,1.04,False,True,True,False,high (>0.8),False
+236,90,GSE15500,MG1655,M9,glycerol,mid-log phase,rpoC,D,0.37,0.38,1.03,True,True,False,False,middle (0.3-0.8),False
+237,90,GSE15500,MG1655,M9,glycerol,mid-log phase,rpoC,D,0.37,0.381,1.03,True,True,False,False,middle (0.3-0.8),False
+50,16,GSE4556,W3110,LB+HOMOPIPES,KCl anaerobic pH5,0,,,0.901,0.875,1.03,False,True,True,False,high (>0.8),False
+307,135,GSE35371,MG1655,glucose-limited minimal media,control,8,WT,,0.4,0.389,1.03,False,True,True,False,middle (0.3-0.8),False
+291,129,GSE35371,MG1655,glucose-limited minimal media,control,900,WT,,0.4,0.411,1.03,True,True,True,False,middle (0.3-0.8),False
+120,45,GSE33147,MG1655,M9,lactate,60days,,,0.54,0.555,1.03,True,True,True,False,middle (0.3-0.8),False
+79,28,GSE7398,MG1655,LB,,360,WT,,1.345,1.302,1.03,False,True,True,False,high (>0.8),False
+18,7,GSE1121,MG1655,M9,glu anaerobic,exponential,soxS,D,0.465,0.451,1.03,False,False,False,False,middle (0.3-0.8),False
+265,115,GSE29486,MG1655,LB,IPTG,480,ansB,U,0.5,0.486,1.03,False,True,True,False,middle (0.3-0.8),False
+72,25,GSE7398,MG1655,LB,,90,WT,,1.345,1.382,1.03,True,True,True,False,high (>0.8),False
+303,133,GSE35371,MG1655,glucose-limited minimal media,control,900,WT,,0.4,0.389,1.03,False,True,True,False,middle (0.3-0.8),False
+214,80,GSE9923,BW25113,LB,,180,luxS,D,1.05,1.086,1.03,True,True,True,False,high (>0.8),False
+327,141,GSE35371,MG1655,glucose-limited minimal media,negative control,exponential,WT,,0.4,0.411,1.03,True,True,False,False,middle (0.3-0.8),False
+168,60,GSE33147,MG1655,M9,glycerol,44days,,,0.56,0.543,1.03,False,True,True,False,middle (0.3-0.8),False
+185,67,GSE33147,MG1655,M9,glycerol,20days,,,0.5,0.514,1.03,True,True,True,False,middle (0.3-0.8),False
+171,61,GSE33147,MG1655,M9,glycerol,20days,,,0.58,0.6,1.03,True,True,True,False,middle (0.3-0.8),False
+232,88,GSE15500,MG1655,M9,glycerol,mid-log phase,rpoC,D,0.37,0.361,1.02,False,True,False,False,middle (0.3-0.8),False
+238,90,GSE15500,MG1655,M9,glycerol,mid-log phase,rpoC,D,0.37,0.377,1.02,True,True,False,False,middle (0.3-0.8),False
+202,72,GSE4724,P4X,M9,glucose L-methionine arginine,mid-exponential phase,,,0.65,0.637,1.02,False,True,True,False,middle (0.3-0.8),False
+197,70,GSE33147,MG1655,M9,glycerol,20days,,,0.46,0.467,1.02,True,True,True,False,middle (0.3-0.8),False
+37,13,GSE1121,MG1655,M9,glu aerobic,exponential,oxyR,D,0.637,0.625,1.02,False,False,False,False,middle (0.3-0.8),False
+33,11,GSE1121,MG1655,M9,glu aerobic,exponential,fnr,D,0.635,0.621,1.02,False,False,False,False,middle (0.3-0.8),False
+48,16,GSE4556,W3110,LB+HOMOPIPES,KCl anaerobic pH5,0,,,0.901,0.886,1.02,False,True,True,False,high (>0.8),False
+230,88,GSE15500,MG1655,M9,glycerol,mid-log phase,rpoC,D,0.37,0.364,1.02,False,True,False,False,middle (0.3-0.8),False
+328,142,GSE35371,MG1655,glucose-limited minimal media,response control - water added,exponential,WT,,0.4,0.406,1.02,True,True,False,False,middle (0.3-0.8),False
+535,211,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,arcA,arcA,0.46,0.469,1.02,True,True,False,True,middle (0.3-0.8),False
+198,71,GSE4724,P4X,M9,glucose L-methionine,mid-exponential phase,,,0.65,0.639,1.02,False,True,True,False,middle (0.3-0.8),False
+349,149,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,araC,lrp,0.45,0.459,1.02,True,True,False,False,middle (0.3-0.8),False
+325,141,GSE35371,MG1655,glucose-limited minimal media,negative control,exponential,WT,,0.4,0.391,1.02,False,True,False,False,middle (0.3-0.8),False
+199,71,GSE4724,P4X,M9,glucose L-methionine,mid-exponential phase,,,0.65,0.664,1.02,True,True,True,False,middle (0.3-0.8),False
+73,26,GSE7398,MG1655,LB,,150,WT,,1.345,1.321,1.02,False,True,True,False,high (>0.8),False
+279,125,GSE35371,MG1655,glucose-limited minimal media,control,8,WT,,0.4,0.409,1.02,True,True,True,False,middle (0.3-0.8),False
+107,41,GSE33147,MG1655,M9,lactate,60days,,,0.56,0.57,1.02,True,True,True,False,middle (0.3-0.8),False
+317,138,GSE35371,MG1655,glucose-limited minimal media,magnetic field - powerline intermittent,900,WT,,0.4,0.393,1.02,False,True,True,False,middle (0.3-0.8),False
+310,136,GSE35371,MG1655,glucose-limited minimal media,magnetic field - powerline intermittent,150,WT,,0.4,0.392,1.02,False,True,True,False,middle (0.3-0.8),False
+311,136,GSE35371,MG1655,glucose-limited minimal media,magnetic field - powerline intermittent,150,WT,,0.4,0.391,1.02,False,True,True,False,middle (0.3-0.8),False
+304,134,GSE35371,MG1655,glucose-limited minimal media,magnetic field - powerline intermittent,8,WT,,0.4,0.406,1.02,True,True,True,False,middle (0.3-0.8),False
+274,124,GSE35371,MG1655,glucose-limited minimal media,magnetic field - sinusoidal continuous,8,WT,,0.4,0.393,1.02,False,True,True,False,middle (0.3-0.8),False
+280,126,GSE35371,MG1655,glucose-limited minimal media,magnetic field - sinusoidal continuous,150,WT,,0.4,0.409,1.02,True,True,True,False,middle (0.3-0.8),False
+124,47,GSE33147,MG1655,M9,lactate,60days,,,0.55,0.564,1.02,True,True,True,False,middle (0.3-0.8),False
+459,185,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,GFP,malT,0.41,0.403,1.02,False,True,False,False,middle (0.3-0.8),False
+351,149,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,araC,lrp,0.45,0.453,1.01,True,True,False,False,middle (0.3-0.8),False
+61,18,GSE4556,W3110,LB+HOMOPIPES,KCl anaerobic pH8,0,,,0.762,0.757,1.01,False,False,True,False,middle (0.3-0.8),False
+51,16,GSE4556,W3110,LB+HOMOPIPES,KCl anaerobic pH5,0,,,0.901,0.889,1.01,False,True,True,False,high (>0.8),False
+138,51,GSE33147,MG1655,M9,lactate,60days,,,0.59,0.584,1.01,False,True,True,False,middle (0.3-0.8),False
+213,79,GSE9923,BW25113,LB,,exponential,sdiA,D,1.05,1.062,1.01,True,True,False,False,high (>0.8),False
+298,132,GSE35371,MG1655,glucose-limited minimal media,magnetic field - sinusoidal intermittent,900,WT,,0.4,0.397,1.01,False,True,True,False,middle (0.3-0.8),False
+300,132,GSE35371,MG1655,glucose-limited minimal media,magnetic field - sinusoidal intermittent,900,WT,,0.4,0.397,1.01,False,True,True,False,middle (0.3-0.8),False
+278,125,GSE35371,MG1655,glucose-limited minimal media,control,8,WT,,0.4,0.403,1.01,True,True,True,False,middle (0.3-0.8),False
+74,26,GSE7398,MG1655,LB,,150,WT,,1.345,1.353,1.01,True,True,True,False,high (>0.8),False
+31,11,GSE1121,MG1655,M9,glu aerobic,exponential,fnr,D,0.635,0.628,1.01,False,False,False,False,middle (0.3-0.8),False
+140,52,GSE33147,MG1655,M9,lactate,20days,,,0.5,0.503,1.01,True,True,True,False,middle (0.3-0.8),False
+329,142,GSE35371,MG1655,glucose-limited minimal media,response control - water added,exponential,WT,,0.4,0.402,1.01,True,True,False,False,middle (0.3-0.8),False
+157,57,GSE33147,MG1655,M9,glycerol,20days,,,0.55,0.546,1.01,False,True,True,False,middle (0.3-0.8),False
+308,135,GSE35371,MG1655,glucose-limited minimal media,control,8,WT,,0.4,0.398,1.01,False,True,True,False,middle (0.3-0.8),False
+321,139,GSE35371,MG1655,glucose-limited minimal media,control,900,WT,,0.4,0.396,1.01,False,True,True,False,middle (0.3-0.8),False
+297,131,GSE35371,MG1655,glucose-limited minimal media,control,150,WT,,0.4,0.395,1.01,False,True,True,False,middle (0.3-0.8),False
+441,179,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,fis,araC,0.43,0.425,1.01,False,True,False,False,middle (0.3-0.8),False
+294,130,GSE35371,MG1655,glucose-limited minimal media,magnetic field - sinusoidal intermittent,150,WT,,0.4,0.403,1.01,True,True,True,False,middle (0.3-0.8),False
+444,180,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,fecI,araC,0.42,0.424,1.01,True,True,False,False,middle (0.3-0.8),False
+290,129,GSE35371,MG1655,glucose-limited minimal media,control,900,WT,,0.4,0.405,1.01,True,True,True,False,middle (0.3-0.8),False
+292,130,GSE35371,MG1655,glucose-limited minimal media,magnetic field - sinusoidal intermittent,150,WT,,0.4,0.395,1.01,False,True,True,False,middle (0.3-0.8),False
+316,138,GSE35371,MG1655,glucose-limited minimal media,magnetic field - powerline intermittent,900,WT,,0.4,0.394,1.01,False,True,True,False,middle (0.3-0.8),False
+320,139,GSE35371,MG1655,glucose-limited minimal media,control,900,WT,,0.4,0.397,1.01,False,True,True,False,middle (0.3-0.8),False
+302,133,GSE35371,MG1655,glucose-limited minimal media,control,900,WT,,0.4,0.395,1.01,False,True,True,False,middle (0.3-0.8),False
+315,137,GSE35371,MG1655,glucose-limited minimal media,control,150,WT,,0.4,0.397,1.01,False,True,True,False,middle (0.3-0.8),False
+318,138,GSE35371,MG1655,glucose-limited minimal media,magnetic field - powerline intermittent,900,WT,,0.4,0.405,1.01,True,True,True,False,middle (0.3-0.8),False
+498,198,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,crp,hypA,0.42,0.415,1.01,False,True,False,False,middle (0.3-0.8),False
+282,126,GSE35371,MG1655,glucose-limited minimal media,magnetic field - sinusoidal continuous,150,WT,,0.4,0.398,1.01,False,True,True,False,middle (0.3-0.8),False
+284,127,GSE35371,MG1655,glucose-limited minimal media,control,150,WT,,0.4,0.405,1.01,True,True,True,False,middle (0.3-0.8),False
+319,139,GSE35371,MG1655,glucose-limited minimal media,control,900,WT,,0.4,0.403,1.01,True,True,True,False,middle (0.3-0.8),False
+326,141,GSE35371,MG1655,glucose-limited minimal media,negative control,exponential,WT,,0.4,0.402,1.0,True,True,False,False,middle (0.3-0.8),False
+324,140,GSE35371,MG1655,glucose-limited minimal media,negative control,exponential,WT,,0.4,0.4,1.0,False,True,False,False,middle (0.3-0.8),False
+323,140,GSE35371,MG1655,glucose-limited minimal media,negative control,exponential,WT,,0.4,0.4,1.0,False,True,False,False,middle (0.3-0.8),False
+322,140,GSE35371,MG1655,glucose-limited minimal media,negative control,exponential,WT,,0.4,0.401,1.0,True,True,False,False,middle (0.3-0.8),False
+215,80,GSE9923,BW25113,LB,,180,luxS,D,1.05,1.048,1.0,False,True,True,False,high (>0.8),False
+296,131,GSE35371,MG1655,glucose-limited minimal media,control,150,WT,,0.4,0.399,1.0,False,True,True,False,middle (0.3-0.8),False
+163,59,GSE33147,MG1655,M9,glycerol,20days,,,0.56,0.558,1.0,False,True,True,False,middle (0.3-0.8),False
+305,134,GSE35371,MG1655,glucose-limited minimal media,magnetic field - powerline intermittent,8,WT,,0.4,0.4,1.0,False,True,True,False,middle (0.3-0.8),False
+309,135,GSE35371,MG1655,glucose-limited minimal media,control,8,WT,,0.4,0.401,1.0,True,True,True,False,middle (0.3-0.8),False
+312,136,GSE35371,MG1655,glucose-limited minimal media,magnetic field - powerline intermittent,150,WT,,0.4,0.401,1.0,True,True,True,False,middle (0.3-0.8),False
+301,133,GSE35371,MG1655,glucose-limited minimal media,control,900,WT,,0.4,0.401,1.0,True,True,True,False,middle (0.3-0.8),False
+314,137,GSE35371,MG1655,glucose-limited minimal media,control,150,WT,,0.4,0.399,1.0,False,True,True,False,middle (0.3-0.8),False
+295,131,GSE35371,MG1655,glucose-limited minimal media,control,150,WT,,0.4,0.401,1.0,True,True,True,False,middle (0.3-0.8),False
+293,130,GSE35371,MG1655,glucose-limited minimal media,magnetic field - sinusoidal intermittent,150,WT,,0.4,0.4,1.0,False,True,True,False,middle (0.3-0.8),False
+299,132,GSE35371,MG1655,glucose-limited minimal media,magnetic field - sinusoidal intermittent,900,WT,,0.4,0.4,1.0,False,True,True,False,middle (0.3-0.8),False
+287,128,GSE35371,MG1655,glucose-limited minimal media,magnetic field - sinusoidal continuous,900,WT,,0.4,0.401,1.0,True,True,True,False,middle (0.3-0.8),False
+285,127,GSE35371,MG1655,glucose-limited minimal media,control,150,WT,,0.4,0.402,1.0,True,True,True,False,middle (0.3-0.8),False
+283,127,GSE35371,MG1655,glucose-limited minimal media,control,150,WT,,0.4,0.4,1.0,False,True,True,False,middle (0.3-0.8),False
+276,124,GSE35371,MG1655,glucose-limited minimal media,magnetic field - sinusoidal continuous,8,WT,,0.4,0.399,1.0,False,True,True,False,middle (0.3-0.8),False
+277,125,GSE35371,MG1655,glucose-limited minimal media,control,8,WT,,0.4,0.401,1.0,True,True,True,False,middle (0.3-0.8),False
+275,124,GSE35371,MG1655,glucose-limited minimal media,magnetic field - sinusoidal continuous,8,WT,,0.4,0.398,1.0,False,True,True,False,middle (0.3-0.8),False
+482,193,"Baumstark et al., 2013 â in submission",MG1655,LB,,exponential,fliA,rpoD,0.36,0.359,1.0,False,True,False,False,middle (0.3-0.8),False
+289,129,GSE35371,MG1655,glucose-limited minimal media,control,900,WT,,0.4,0.4,1.0,False,True,True,False,middle (0.3-0.8),False

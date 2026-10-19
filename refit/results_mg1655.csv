@@ -1,0 +1,15 @@
+split,model,R2,r,geo_ratio_err,within_1_5x
+experiment,mean only,-0.032,-0.054,1.316,0.832
+experiment,environment only (ridge),-0.004,0.16,1.273,0.844
+experiment,genes only (ridge),0.649,0.818,1.289,0.805
+experiment,genes + environment additive (ridge),0.653,0.82,1.288,0.803
+experiment,"Ran bilinear, k=1 (ALS)",0.727,0.856,1.252,0.87
+experiment,"Ran bilinear, k=2 (ALS)",0.754,0.877,1.242,0.884
+experiment,"Ran bilinear, k=3 (ALS)",0.741,0.867,1.245,0.85
+study,mean only,-0.142,-0.43,1.353,0.797
+study,environment only (ridge),-5.388,-0.308,2.368,0.32
+study,genes only (ridge),-1.287,-0.136,1.648,0.507
+study,genes + environment additive (ridge),-2499.335,0.004,1.804,0.513
+study,"Ran bilinear, k=1 (ALS)",-0.406,-0.41,1.434,0.673
+study,"Ran bilinear, k=2 (ALS)",-0.129,-0.087,1.37,0.781
+study,"Ran bilinear, k=3 (ALS)",-0.192,-0.236,1.38,0.779
