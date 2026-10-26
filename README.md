@@ -15,7 +15,7 @@ We predict E. coli growth rate from gene expression and growth conditions, build
 ## Getting started
 
 1. Get `Merged_Data_5.csv` from Ran's repo: https://github.com/RanWei1987/E_coli_Evolution and place it in `data/`.
-2. Install: `pip install numpy pandas scikit-learn scipy matplotlib`
+2. Install: `pip install -r requirements.txt`
 3. Run: `python3 refit/evaluate.py data/Merged_Data_5.csv` (add `mg1655` for MG1655 only). About 20 minutes per run.
 
 See `refit/README.md` for every script.
