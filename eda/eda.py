@@ -16,11 +16,15 @@ import pandas as pd
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+# Set default font sizes globally
+plt.rcParams["axes.titlesize"] = 18
+plt.rcParams["figure.titlesize"] = 24
+plt.rcParams["font.size"] = 12
 
 
 GROWTH_CANDIDATES = ["Growth.rate..1.h.", "Growth_rate", "growth_rate", "growth"]
-# To see lab instead of author, move "Author" to the end position in this list.
-LAB_CANDIDATES = ["Author", "GEO.accession"]
+# To see author instead of lab, move "Author" to the start position in this list.
+LAB_CANDIDATES = ["GEO.accession", "Author"]
 STRAIN_CANDIDATES = ["Strain", "strain"]
 META_PREFIXES = (
     "Strain_", "Medium_", "Treatment_",
@@ -50,6 +54,14 @@ def safe_name(text):
 def save_table(df, path):
     df.to_csv(path, index=True if df.index.name else False)
 
+def lab_name(text):
+    text = str(text)
+    if "et al" in text:
+        stop = text.find("et al")
+        return text[:stop]
+    if len(text) > 20:
+        return text[:20]
+    return text
 
 def numeric_gene_columns(df):
     """Prefer the explicit Gene_Start/Gene_End boundary markers."""
@@ -269,7 +281,7 @@ def main():
                 )
 
         ax.set_xticks(range(1, len(lab_order) + 1))
-        ax.set_xticklabels([str(lab) for lab in lab_order])
+        ax.set_xticklabels([lab_name(lab) for lab in lab_order])
         ax.set_title("Growth-rate distributions by lab/author")
         ax.set_xlabel("Lab / Author")
         ax.set_ylabel("Growth rate (h⁻¹)")
@@ -282,7 +294,7 @@ def main():
 
         # Keep the original boxplot as a separate output.
         fig, ax = plt.subplots(figsize=(fig_width, 6))
-        ax.boxplot(groups, tick_labels=[str(lab) for lab in lab_order])
+        ax.boxplot(groups, tick_labels=[lab_name(lab) for lab in lab_order])
         ax.set_title("Growth rates by lab/author")
         ax.set_xlabel("Lab / Author")
         ax.set_ylabel("Growth rate (h⁻¹)")
@@ -444,10 +456,9 @@ def main():
             log(f"Median={gene_long.median():.5g}; 1st/99th percentiles="
                 f"{gene_long.quantile(.01):.5g}/{gene_long.quantile(.99):.5g}")
             fig, ax = plt.subplots(figsize=(9, 5))
-            sample_vals = gene_long.sample(min(200000, len(gene_long)), random_state=42)
-            ax.hist(sample_vals, bins=60, edgecolor="black")
-            ax.set_title("Distribution of gene-column values (sampled if large)")
-            ax.set_xlabel("Gene-column value")
+            ax.hist(gene_long, bins=60, edgecolor="black")
+            ax.set_title("Distribution of Gene Expressions")
+            ax.set_xlabel("Gene expression value")
             ax.set_ylabel("Cells")
             fig.tight_layout()
             fig.savefig(outdir / "gene_value_distribution.png", dpi=160)
