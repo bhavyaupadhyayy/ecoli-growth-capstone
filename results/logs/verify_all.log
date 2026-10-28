@@ -1,0 +1,12 @@
+{'split': 'experiment', 'model': 'environment only', 'r': 0.374, 'r_log': 0.278, 'R2': 0.11, 'R2_log': 0.073, 'within_1_5x': 0.806}
+{'split': 'experiment', 'model': 'genes only', 'r': 0.787, 'r_log': 0.637, 'R2': 0.611, 'R2_log': 0.403, 'within_1_5x': 0.834}
+{'split': 'experiment', 'model': 'genes + environment', 'r': 0.791, 'r_log': 0.639, 'R2': 0.618, 'R2_log': 0.406, 'within_1_5x': 0.83}
+{'split': 'experiment', 'model': 'Ran model (traits chosen in CV)', 'r': 0.799, 'r_log': 0.619, 'R2': 0.63, 'R2_log': 0.377, 'within_1_5x': 0.829}
+{'split': 'study', 'model': 'environment only', 'r': -0.255, 'r_log': -0.131, 'R2': -0.897, 'R2_log': -4.021, 'within_1_5x': 0.357}
+{'split': 'study', 'model': 'genes only', 'r': -0.016, 'r_log': -0.027, 'R2': -0.839, 'R2_log': -0.959, 'within_1_5x': 0.462}
+{'split': 'study', 'model': 'genes + environment', 'r': -0.036, 'r_log': -0.03, 'R2': -0.834, 'R2_log': -3.684, 'within_1_5x': 0.455}
+{'split': 'study', 'model': 'Ran model (traits chosen in CV)', 'r': 0.162, 'r_log': 0.11, 'R2': -0.56, 'R2_log': -0.495, 'within_1_5x': 0.487}
+{'split': 'study_centered', 'model': 'environment only', 'r': -0.255, 'r_log': -0.131, 'R2': -0.897, 'R2_log': -4.021, 'within_1_5x': 0.357}
+{'split': 'study_centered', 'model': 'genes only', 'r': -0.314, 'r_log': -0.308, 'R2': -0.151, 'R2_log': -0.181, 'within_1_5x': 0.718}
+{'split': 'study_centered', 'model': 'genes + environment', 'r': -0.194, 'r_log': -0.066, 'R2': -0.19, 'R2_log': -1.841, 'within_1_5x': 0.689}
+{'split': 'study_centered', 'model': 'Ran model (traits chosen in CV)', 'r': -0.297, 'r_log': -0.28, 'R2': -3.061, 'R2_log': -2.201, 'within_1_5x': 0.295}

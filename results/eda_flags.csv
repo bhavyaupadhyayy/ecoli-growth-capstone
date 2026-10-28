@@ -1,0 +1,590 @@
+flag_shifted,flag_non_exponential,study
+False,False,GSE1121
+False,False,GSE1121
+False,False,GSE1121
+False,False,GSE1121
+False,False,GSE1121
+False,False,GSE1121
+False,False,GSE1121
+False,False,GSE1121
+False,False,GSE1121
+False,False,GSE1121
+False,False,GSE1121
+False,False,GSE1121
+False,False,GSE1121
+False,False,GSE1121
+False,False,GSE1121
+False,False,GSE1121
+False,False,GSE1121
+False,False,GSE1121
+False,False,GSE1121
+False,False,GSE1121
+False,False,GSE1121
+False,False,GSE1121
+False,False,GSE1121
+False,False,GSE1121
+False,False,GSE1121
+False,False,GSE1121
+False,False,GSE1121
+False,False,GSE1121
+False,False,GSE1121
+False,False,GSE1121
+False,False,GSE1121
+False,False,GSE1121
+False,False,GSE1121
+False,False,GSE1121
+False,False,GSE1121
+False,False,GSE1121
+False,False,GSE1121
+False,False,GSE1121
+False,False,GSE1121
+False,False,GSE1121
+False,False,GSE1121
+False,False,GSE1121
+False,False,GSE1121
+False,True,ASAP-AffyData1
+False,True,ASAP-AffyData1
+False,True,ASAP-AffyData1
+False,True,ASAP-AffyData1
+False,True,ASAP-AffyData1
+False,True,GSE4556
+False,True,GSE4556
+False,True,GSE4556
+False,True,GSE4556
+False,True,GSE4556
+False,True,GSE4556
+False,True,GSE4556
+False,True,GSE4556
+False,True,GSE4556
+False,True,GSE4556
+False,True,GSE4556
+False,True,GSE4556
+False,True,GSE4556
+False,True,GSE4556
+False,True,GSE4556
+False,True,GSE4562
+False,True,GSE4562
+False,True,GSE4562
+False,True,GSE4562
+False,True,GSE4562
+False,True,GSE4562
+False,True,GSE4562
+False,True,GSE7398
+False,True,GSE7398
+False,True,GSE7398
+False,True,GSE7398
+False,True,GSE7398
+False,True,GSE7398
+False,True,GSE7398
+False,True,GSE7398
+False,True,GSE7398
+False,True,GSE7398
+False,True,GSE7398
+False,True,GSE7398
+False,True,GSE7398
+False,True,GSE7398
+False,True,GSE7398
+False,True,GSE7398
+False,True,GSE7398
+False,True,GSE7398
+False,True,GSE7398
+False,True,GSE7398
+False,True,GSE7398
+False,True,GSE7398
+False,True,GSE7398
+False,True,GSE7398
+False,True,GSE5904
+False,True,GSE5904
+False,True,GSE3514
+False,True,GSE3514
+False,True,GSE8706
+False,True,GSE8706
+False,True,GSE9755
+False,True,GSE9755
+False,True,GSE33147
+False,True,GSE33147
+False,True,GSE33147
+False,True,GSE33147
+False,True,GSE33147
+False,True,GSE33147
+False,True,GSE33147
+False,True,GSE33147
+False,True,GSE33147
+False,True,GSE33147
+False,True,GSE33147
+False,True,GSE33147
+False,True,GSE33147
+False,True,GSE33147
+False,True,GSE33147
+False,True,GSE33147
+False,True,GSE33147
+False,True,GSE33147
+False,True,GSE33147
+False,True,GSE33147
+False,True,GSE33147
+False,True,GSE33147
+False,True,GSE33147
+False,True,GSE33147
+False,True,GSE33147
+False,True,GSE33147
+False,True,GSE33147
+False,True,GSE33147
+False,True,GSE33147
+False,True,GSE33147
+False,True,GSE33147
+False,True,GSE33147
+False,True,GSE33147
+False,True,GSE33147
+False,True,GSE33147
+False,True,GSE33147
+False,True,GSE33147
+False,True,GSE33147
+False,True,GSE33147
+False,True,GSE33147
+False,True,GSE33147
+False,True,GSE33147
+False,True,GSE33147
+True,False,GSE33147
+True,False,GSE33147
+True,False,GSE33147
+True,False,GSE33147
+True,False,GSE33147
+True,False,GSE33147
+False,True,GSE33147
+False,True,GSE33147
+False,True,GSE33147
+False,True,GSE33147
+False,True,GSE33147
+False,True,GSE33147
+False,True,GSE33147
+False,True,GSE33147
+False,True,GSE33147
+False,True,GSE33147
+False,True,GSE33147
+False,True,GSE33147
+False,True,GSE33147
+False,True,GSE33147
+False,True,GSE33147
+False,True,GSE33147
+False,True,GSE33147
+False,True,GSE33147
+False,True,GSE33147
+False,True,GSE33147
+False,True,GSE33147
+False,True,GSE33147
+False,True,GSE33147
+False,True,GSE33147
+False,True,GSE33147
+False,True,GSE33147
+False,True,GSE33147
+False,True,GSE33147
+False,True,GSE33147
+False,True,GSE33147
+False,True,GSE33147
+False,True,GSE33147
+False,True,GSE33147
+False,True,GSE33147
+False,True,GSE33147
+False,True,GSE33147
+False,True,GSE33147
+False,True,GSE33147
+False,True,GSE33147
+False,True,GSE33147
+True,False,GSE33147
+True,False,GSE33147
+True,False,GSE33147
+True,False,GSE33147
+True,False,GSE33147
+False,True,GSE33147
+False,True,GSE33147
+False,True,GSE4724
+False,True,GSE4724
+False,True,GSE4724
+False,True,GSE4724
+False,True,GSE4724
+False,True,GSE4724
+False,True,GSE4724
+False,True,GSE4724
+False,True,GSE4724
+False,True,GSE5552
+False,True,GSE6195
+False,True,GSE6195
+False,True,GSE8706
+False,True,GSE8706
+False,False,GSE9923
+False,False,GSE9923
+False,True,GSE9923
+False,True,GSE9923
+False,True,GSE9923
+False,True,GSE9923
+False,True,GSE9923
+False,True,GSE9923
+False,True,GSE9923
+False,True,GSE9923
+False,True,GSE12006
+False,True,GSE12006
+False,True,GSE12006
+False,True,GSE12006
+False,True,GSE12750
+False,True,GSE12750
+False,False,GSE14472
+False,False,GSE14472
+False,False,GSE15500
+False,False,GSE15500
+False,False,GSE15500
+False,False,GSE15500
+False,False,GSE15500
+False,False,GSE15500
+False,False,GSE15500
+False,False,GSE15500
+False,False,GSE15500
+False,False,GSE15500
+False,False,GSE15500
+False,False,GSE15500
+False,False,GSE21652
+False,True,GSE22285
+False,True,GSE22285
+False,True,GSE22285
+False,True,GSE22285
+False,True,GSE23359
+False,True,GSE29439
+False,True,GSE29439
+False,True,GSE29439
+False,True,GSE29440
+False,True,GSE29440
+False,True,GSE29440
+False,True,GSE29440
+False,True,GSE29440
+False,True,GSE29440
+False,True,GSE29440
+False,True,GSE29440
+False,True,GSE29440
+False,True,GSE29440
+False,True,GSE29440
+False,True,GSE29440
+False,True,GSE29486
+False,True,GSE29486
+False,True,GSE29486
+False,True,GSE29486
+False,True,GSE29486
+False,True,GSE29486
+False,True,GSE29486
+False,True,GSE29486
+False,True,GSE29486
+False,True,GSE29486
+False,True,GSE29486
+False,True,GSE35371
+False,True,GSE35371
+False,True,GSE35371
+False,True,GSE35371
+False,True,GSE35371
+False,True,GSE35371
+False,True,GSE35371
+False,True,GSE35371
+False,True,GSE35371
+False,True,GSE35371
+False,True,GSE35371
+False,True,GSE35371
+False,True,GSE35371
+False,True,GSE35371
+False,True,GSE35371
+False,True,GSE35371
+False,True,GSE35371
+False,True,GSE35371
+False,True,GSE35371
+False,True,GSE35371
+False,True,GSE35371
+False,True,GSE35371
+False,True,GSE35371
+False,True,GSE35371
+False,True,GSE35371
+False,True,GSE35371
+False,True,GSE35371
+False,True,GSE35371
+False,True,GSE35371
+False,True,GSE35371
+False,True,GSE35371
+False,True,GSE35371
+False,True,GSE35371
+False,True,GSE35371
+False,True,GSE35371
+False,True,GSE35371
+False,True,GSE35371
+False,True,GSE35371
+False,True,GSE35371
+False,True,GSE35371
+False,True,GSE35371
+False,True,GSE35371
+False,True,GSE35371
+False,True,GSE35371
+False,True,GSE35371
+False,True,GSE35371
+False,True,GSE35371
+False,True,GSE35371
+False,False,GSE35371
+False,False,GSE35371
+False,False,GSE35371
+False,False,GSE35371
+False,False,GSE35371
+False,False,GSE35371
+False,False,GSE35371
+False,False,GSE35371
+False,False,GSE35371
+False,False,GSE35371
+False,False,GSE35371
+False,False,GSE35371
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+True,False,Baumstark 2013
+True,False,Baumstark 2013
+True,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+True,False,Baumstark 2013
+True,False,Baumstark 2013
+True,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+True,False,Baumstark 2013
+True,False,Baumstark 2013
+True,False,Baumstark 2013
+True,False,Baumstark 2013
+True,False,Baumstark 2013
+True,False,Baumstark 2013
+True,False,Baumstark 2013
+True,False,Baumstark 2013
+True,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+True,False,Baumstark 2013
+True,False,Baumstark 2013
+True,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013
+False,False,Baumstark 2013

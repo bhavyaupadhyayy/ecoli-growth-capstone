@@ -1,0 +1,33 @@
+mg1655_no_baumstark: 252 samples, 4189 genes, 60 conditions (no constant, as in Ran's par pipeline), 10 folds
+fold 0 done
+fold 1 done
+fold 2 done
+fold 3 done
+fold 4 done
+fold 5 done
+fold 6 done
+fold 7 done
+fold 8 done
+fold 9 done
+{
+ "folds_reporting": 10,
+ "stages": [
+  "final"
+ ],
+ "test": {
+  "n": 252,
+  "r": 0.781,
+  "outliers": 52,
+  "negative_predictions": 0,
+  "pred_min": 0.233,
+  "pred_max": 1.363
+ },
+ "train": {
+  "n": 2268,
+  "r": 0.791,
+  "outliers": 462,
+  "negative_predictions": 0,
+  "pred_min": 0.229,
+  "pred_max": 1.375
+ }
+}

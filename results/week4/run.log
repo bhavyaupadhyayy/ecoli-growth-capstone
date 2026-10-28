@@ -1,0 +1,440 @@
+1 done
+2 done
+{
+ "no_baumstark": {
+  "Lab average (no genes)": {
+   "r": 0.944,
+   "outliers": 18,
+   "n": 252,
+   "pred_min": 0.215,
+   "pred_max": 1.352
+  },
+  "Conditions only (no genes)": {
+   "r": 0.868,
+   "outliers": 19,
+   "n": 252,
+   "pred_min": 0.364,
+   "pred_max": 1.207
+  },
+  "Genes only": {
+   "r": 0.934,
+   "outliers": 18,
+   "n": 252,
+   "pred_min": 0.164,
+   "pred_max": 1.907
+  },
+  "Ran's model": {
+   "r": 0.94,
+   "outliers": 14,
+   "n": 252,
+   "pred_min": 0.187,
+   "pred_max": 1.564
+  },
+  "Ran's model + lab": {
+   "r": 0.94,
+   "outliers": 15,
+   "n": 252,
+   "pred_min": 0.12,
+   "pred_max": 1.513
+  }
+ },
+ "no_baumstark_within_lab": {
+  "Lab average (no genes)": {
+   "GSE1121": -0.76,
+   "GSE7398": -0.99,
+   "GSE33147": -0.59,
+   "GSE15500": -1.0,
+   "GSE35371": -0.0
+  },
+  "Conditions only (no genes)": {
+   "GSE1121": 0.88,
+   "GSE7398": -0.02,
+   "GSE33147": -0.44,
+   "GSE15500": -1.0,
+   "GSE35371": 0.0
+  },
+  "Genes only": {
+   "GSE1121": 0.89,
+   "GSE7398": 0.1,
+   "GSE33147": 0.25,
+   "GSE15500": 0.58,
+   "GSE35371": -0.0
+  },
+  "Ran's model": {
+   "GSE1121": 0.95,
+   "GSE7398": -0.16,
+   "GSE33147": -0.04,
+   "GSE15500": 0.84,
+   "GSE35371": 0.0
+  },
+  "Ran's model + lab": {
+   "GSE1121": 0.95,
+   "GSE7398": -0.29,
+   "GSE33147": -0.04,
+   "GSE15500": 0.34,
+   "GSE35371": -0.0
+  }
+ },
+ "no_baumstark_labs": [
+  {
+   "lab": "GSE33147",
+   "n": 96,
+   "distinct": 10,
+   "lo": 0.22,
+   "hi": 0.59
+  },
+  {
+   "lab": "GSE35371",
+   "n": 60,
+   "distinct": 1,
+   "lo": 0.4,
+   "hi": 0.4
+  },
+  {
+   "lab": "GSE1121",
+   "n": 43,
+   "distinct": 14,
+   "lo": 0.301,
+   "hi": 0.724
+  },
+  {
+   "lab": "GSE7398",
+   "n": 24,
+   "distinct": 2,
+   "lo": 1.345,
+   "hi": 1.483
+  },
+  {
+   "lab": "GSE15500",
+   "n": 12,
+   "distinct": 2,
+   "lo": 0.23,
+   "hi": 0.37
+  },
+  {
+   "lab": "GSE29486",
+   "n": 11,
+   "distinct": 1,
+   "lo": 0.5,
+   "hi": 0.5
+  },
+  {
+   "lab": "GSE29439",
+   "n": 3,
+   "distinct": 1,
+   "lo": 0.3,
+   "hi": 0.3
+  },
+  {
+   "lab": "GSE8706",
+   "n": 2,
+   "distinct": 2,
+   "lo": 0.1,
+   "hi": 0.25
+  },
+  {
+   "lab": "GSE21652",
+   "n": 1,
+   "distinct": 1,
+   "lo": 0.617,
+   "hi": 0.617
+  }
+ ],
+ "gse1121": {
+  "Oxygen only (no genes)": {
+   "r": 0.881,
+   "outliers": 3,
+   "n": 43,
+   "pred_min": 0.423,
+   "pred_max": 0.657
+  },
+  "Oxygen + which knockout (no genes)": {
+   "r": 0.793,
+   "outliers": 3,
+   "n": 43,
+   "pred_min": 0.415,
+   "pred_max": 0.721
+  },
+  "Genes only": {
+   "r": 0.926,
+   "outliers": 0,
+   "n": 43,
+   "pred_min": 0.375,
+   "pred_max": 0.699
+  },
+  "Ran's model (genes x oxygen)": {
+   "r": 0.885,
+   "outliers": 2,
+   "n": 43,
+   "pred_min": 0.409,
+   "pred_max": 0.638
+  }
+ },
+ "gse1121_within_oxygen": {
+  "Oxygen only (no genes)": {
+   "oxygen": -1.0,
+   "no oxygen": -1.0
+  },
+  "Oxygen + which knockout (no genes)": {
+   "oxygen": 0.17,
+   "no oxygen": -0.28
+  },
+  "Genes only": {
+   "oxygen": 0.09,
+   "no oxygen": 0.77
+  },
+  "Ran's model (genes x oxygen)": {
+   "oxygen": 0.11,
+   "no oxygen": 0.19
+  }
+ },
+ "gse1121_design": {
+  "no oxygen": {
+   "WT": 0.485,
+   "appY": 0.476,
+   "arcA": 0.377,
+   "arcA fnr": 0.301,
+   "fnr": 0.41,
+   "oxyR": 0.481,
+   "soxS": 0.465
+  },
+  "oxygen": {
+   "WT": 0.71,
+   "appY": 0.636,
+   "arcA": 0.686,
+   "arcA fnr": 0.648,
+   "fnr": 0.635,
+   "oxyR": 0.637,
+   "soxS": 0.724
+  }
+ },
+ "gse1121_deleted_gene_z": [
+  [
+   "appY",
+   -1.47
+  ],
+  [
+   "arcA",
+   -1.52
+  ],
+  [
+   "arcA (in arcA fnr)",
+   -1.61
+  ],
+  [
+   "fnr (in arcA fnr)",
+   -1.42
+  ],
+  [
+   "fnr",
+   -1.59
+  ],
+  [
+   "oxyR",
+   -2.35
+  ],
+  [
+   "soxS",
+   -1.7
+  ]
+ ],
+ "gse33147_evolution": {
+  "populations": {
+   "lactate": 14,
+   "glycerol": 15
+  },
+  "start_experiments": {
+   "lactate": 1,
+   "glycerol": 1
+  },
+  "changed_2x": {
+   "lactate": 55,
+   "glycerol": 140
+  },
+  "shared_down_2x": [
+   [
+    "gadB",
+    -3.7,
+    -4.2,
+    0.87
+   ],
+   [
+    "gadA",
+    -3.3,
+    -2.0,
+    0.73
+   ],
+   [
+    "hdeB",
+    -2.3,
+    -2.1,
+    0.6
+   ],
+   [
+    "csgF",
+    -2.1,
+    -2.0,
+    0.93
+   ],
+   [
+    "hdeA",
+    -2.1,
+    -2.5,
+    0.73
+   ],
+   [
+    "csgD",
+    -2.0,
+    -1.7,
+    1.0
+   ],
+   [
+    "yahO",
+    -1.8,
+    -3.5,
+    0.87
+   ],
+   [
+    "csgE",
+    -1.8,
+    -1.5,
+    0.93
+   ],
+   [
+    "yegP",
+    -1.5,
+    -1.9,
+    0.87
+   ],
+   [
+    "yebV",
+    -1.4,
+    -1.5,
+    0.87
+   ],
+   [
+    "dps",
+    -1.4,
+    -1.5,
+    0.87
+   ],
+   [
+    "hchA",
+    -1.4,
+    -1.3,
+    0.87
+   ],
+   [
+    "ygaU",
+    -1.2,
+    -1.7,
+    0.87
+   ],
+   [
+    "yciG",
+    -1.1,
+    -1.1,
+    0.87
+   ],
+   [
+    "ygaM",
+    -1.1,
+    -1.4,
+    0.87
+   ],
+   [
+    "sra",
+    -1.1,
+    -1.7,
+    0.87
+   ],
+   [
+    "aldB",
+    -1.0,
+    -1.1,
+    0.79
+   ],
+   [
+    "yeaG",
+    -1.0,
+    -2.6,
+    0.86
+   ],
+   [
+    "elaB",
+    -1.0,
+    -1.5,
+    0.87
+   ]
+  ],
+  "shared_up_2x": [
+   [
+    "hha",
+    1.1,
+    1.5,
+    0.86
+   ]
+  ],
+  "lactate_only_up": [
+   [
+    "cspA",
+    1.6
+   ],
+   [
+    "cyoD",
+    1.2
+   ],
+   [
+    "lldR",
+    1.1
+   ],
+   [
+    "lldP",
+    1.1
+   ],
+   [
+    "cspB",
+    1.1
+   ],
+   [
+    "ppsA",
+    1.0
+   ]
+  ],
+  "glycerol_only_up": [
+   [
+    "mqsR",
+    2.1
+   ],
+   [
+    "ftnA",
+    1.9
+   ],
+   [
+    "mqsA",
+    1.8
+   ],
+   [
+    "ykgM",
+    1.7
+   ],
+   [
+    "sbp",
+    1.6
+   ],
+   [
+    "yifE",
+    1.5
+   ],
+   [
+    "pheM",
+    1.5
+   ],
+   [
+    "thrL",
+    1.4
+   ]
+  ],
+  "fc_correlation": 0.32
+ }
+}

@@ -1,0 +1,11 @@
+{
+ "subset": "mg1655_no_baumstark",
+ "traits": 1,
+ "iter": 10000000,
+ "seed": 5,
+ "folds": "10",
+ "samples": 252,
+ "genes": 4189,
+ "conditions": 60,
+ "started": "2026-10-27 15:59"
+}

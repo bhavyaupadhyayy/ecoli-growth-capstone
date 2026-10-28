@@ -1,0 +1,12 @@
+{'variant': "Ran's model, refit (current)", 'r': 0.799, 'R2': 0.63, 'slow': 54, 'middle': 31, 'fast': 16, 'total': 101}
+
+Outliers predicted closer to lab's usual rate than to real rate: 94 of 101 (middle: 30 of 31); middle outliers from Baumstark: 19; non-MG1655 share of middle outliers: 0.35 vs all middle 0.09
+
+check, refit with saved settings matches saved predictions: True
+{'variant': "+ Ran's rarity weighting", 'r': 0.54, 'R2': -2.722, 'slow': 33, 'middle': 227, 'fast': 21, 'total': 281}
+{'variant': '+ half-strength weighting', 'r': 0.767, 'R2': 0.462, 'slow': 45, 'middle': 134, 'fast': 19, 'total': 198}
+{'variant': 'Train without the 29 suspect rows', 'r': 0.792, 'R2': 0.611, 'slow': 53, 'middle': 32, 'fast': 23, 'total': 108}
+{'variant': "Lab's usual rate only, no genes", 'r': 0.816, 'R2': 0.656, 'slow': 54, 'middle': 10, 'fast': 8, 'total': 72}
+{'variant': "Lab's usual rate + Ran's model for the difference", 'r': 0.815, 'R2': 0.654, 'slow': 53, 'middle': 8, 'fast': 8, 'total': 69}
+
+saved results/outlier_fixes/outlier_fixes_all.csv  (122 s)

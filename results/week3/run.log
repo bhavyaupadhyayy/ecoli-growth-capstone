@@ -1,0 +1,301 @@
+baumstark done 75
+sanity done
+gse33147 done 84
+lab input done 221
+{
+ "baumstark": {
+  "Average only": {
+   "r": -0.215,
+   "R2": -0.056,
+   "outliers": 33,
+   "n": 255,
+   "pred_min": 0.39,
+   "pred_max": 0.403
+  },
+  "Genes only (ridge)": {
+   "r": 0.033,
+   "R2": -0.256,
+   "outliers": 45,
+   "n": 255,
+   "pred_min": 0.18,
+   "pred_max": 0.697
+  },
+  "Ran's model, genes only (no varying conditions)": {
+   "r": -0.047,
+   "R2": -0.063,
+   "outliers": 33,
+   "n": 255,
+   "pred_min": 0.342,
+   "pred_max": 0.434
+  },
+  "Construct only: promoter + gene, no expression": {
+   "r": -0.081,
+   "R2": -0.224,
+   "outliers": 45,
+   "n": 255,
+   "pred_min": 0.298,
+   "pred_max": 0.494
+  },
+  "Ran's model, construct as environment": {
+   "r": -0.109,
+   "R2": -0.244,
+   "outliers": 48,
+   "n": 255,
+   "pred_min": 0.276,
+   "pred_max": 0.521
+  },
+  "Ran's model, construct + top 100 genes": {
+   "r": -0.138,
+   "R2": -0.259,
+   "outliers": 44,
+   "n": 255,
+   "pred_min": 0.251,
+   "pred_max": 0.536
+  }
+ },
+ "baumstark_info": {
+  "samples": 255,
+  "strains": 85,
+  "promoters": 22,
+  "genes": 23,
+  "distinct_growth": 35,
+  "picks_construct": [
+   [
+    1,
+    100,
+    0.1
+   ],
+   [
+    1,
+    100,
+    0.1
+   ],
+   [
+    3,
+    100,
+    1
+   ],
+   [
+    3,
+    100,
+    1
+   ],
+   [
+    3,
+    100,
+    1
+   ],
+   [
+    3,
+    100,
+    1
+   ],
+   [
+    3,
+    10,
+    10
+   ],
+   [
+    1,
+    1000,
+    10
+   ],
+   [
+    1,
+    1000,
+    10
+   ],
+   [
+    2,
+    10,
+    10
+   ]
+  ]
+ },
+ "baumstark_single_gene": {
+  "best_abs_r": 0.328,
+  "chance_95pct": 0.412,
+  "chance_median": 0.309,
+  "best_gene": "pheM"
+ },
+ "baumstark_driven_gene_z": [
+  [
+   "appY",
+   3.21
+  ],
+  [
+   "araC",
+   6.39
+  ],
+  [
+   "arcA",
+   2.81
+  ],
+  [
+   "crp",
+   3.06
+  ],
+  [
+   "csgD",
+   3.87
+  ],
+  [
+   "fecI",
+   2.91
+  ],
+  [
+   "fis",
+   2.59
+  ],
+  [
+   "fliA",
+   3.38
+  ],
+  [
+   "fnr",
+   3.46
+  ],
+  [
+   "glnG",
+   5.67
+  ],
+  [
+   "hns",
+   1.89
+  ],
+  [
+   "ihfB",
+   -1.17
+  ],
+  [
+   "lrp",
+   4.67
+  ],
+  [
+   "malT",
+   5.39
+  ],
+  [
+   "ompR",
+   3.78
+  ],
+  [
+   "rpoD",
+   3.5
+  ],
+  [
+   "rpoE",
+   2.61
+  ],
+  [
+   "rpoH",
+   3.04
+  ],
+  [
+   "rpoN",
+   4.75
+  ],
+  [
+   "rpoS",
+   3.52
+  ]
+ ],
+ "gse33147": {
+  "Average only": {
+   "r": -0.609,
+   "R2": -0.161,
+   "outliers": 11,
+   "n": 96,
+   "pred_min": 0.484,
+   "pred_max": 0.515
+  },
+  "Carbon source only (no genes)": {
+   "r": -0.619,
+   "R2": -0.214,
+   "outliers": 11,
+   "n": 96,
+   "pred_min": 0.484,
+   "pred_max": 0.534
+  },
+  "Genes only (ridge)": {
+   "r": 0.061,
+   "R2": -0.135,
+   "outliers": 11,
+   "n": 96,
+   "pred_min": 0.355,
+   "pred_max": 0.628
+  },
+  "Ran's model (genes x carbon source)": {
+   "r": -0.525,
+   "R2": -0.224,
+   "outliers": 11,
+   "n": 96,
+   "pred_min": 0.457,
+   "pred_max": 0.543
+  }
+ },
+ "gse33147_info": {
+  "samples": 96,
+  "experiments": 31,
+  "stages": {
+   "20days evolved": 42,
+   "60days evolved": 22,
+   "44days evolved": 21,
+   "ancestor (WT)": 11
+  },
+  "growth_by_stage": {
+   "20days evolved": 0.545,
+   "44days evolved": 0.539,
+   "60days evolved": 0.547,
+   "ancestor (WT)": 0.225
+  }
+ },
+ "lab_input": {
+  "Ran's model (current)": {
+   "r": 0.883,
+   "R2": 0.774,
+   "outliers": 58,
+   "n": 507,
+   "pred_min": 0.287,
+   "pred_max": 1.585
+  },
+  "Lab lookup (no genes)": {
+   "r": 0.891,
+   "R2": 0.785,
+   "outliers": 51,
+   "n": 507,
+   "pred_min": 0.212,
+   "pred_max": 1.35
+  },
+  "Ran's model + lab as an input": {
+   "r": 0.891,
+   "R2": 0.79,
+   "outliers": 55,
+   "n": 507,
+   "pred_min": 0.139,
+   "pred_max": 1.466
+  }
+ },
+ "lab_input_within_lab_r": {
+  "Ran's model (current)": 0.006,
+  "Lab lookup (no genes)": -0.386,
+  "Ran's model + lab as an input": -0.071
+ },
+ "train_baumstark_test_others": {
+  "genes_only": {
+   "r": -0.296,
+   "R2": -0.826,
+   "outliers": 131,
+   "n": 252,
+   "pred_min": 0.242,
+   "pred_max": 0.418
+  },
+  "alpha": 10000.0,
+  "test_labs": 9,
+  "actual_range": [
+   0.1,
+   1.48
+  ]
+ }
+}
+total 222 s
