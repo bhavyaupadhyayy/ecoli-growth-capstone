@@ -136,7 +136,7 @@ a.axhline(allg, color=Q, ls="--", lw=1.5, label=f"all 4,189 genes  ({allg:.2f})"
 a.axhline(lab, color=OR, ls=":", lw=2, label=f"lab average, no genes  ({lab:.2f})")
 a.set_xscale("log"); a.xaxis.set_minor_locator(NullLocator()); a.set_xticks(K_LIST); a.set_xticklabels(K_LIST)
 a.set_ylim(0.3, 0.95); a.set_xlabel("number of gene components"); a.set_ylabel("agreement on unseen experiments (r)")
-a.set_title("Prediction from compressed genes", loc="left", fontsize=15, color=INK)
+a.set_title("Plain linear model on compressed genes", loc="left", fontsize=15, color=INK)
 a.legend(frameon=False, loc="lower right", fontsize=12)
 share, var, x = info["lab_share_of_component"][:5], info["variance_explained"][:5], np.arange(1, 6)
 b.bar(x, [v * 100 for v in share], color=[OR, OR] + ["#C9D6D3"] * 3, width=0.6)
