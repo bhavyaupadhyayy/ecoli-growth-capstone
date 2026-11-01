@@ -113,3 +113,12 @@ Deck and script: `presentations/wayne_meeting/week5/`.
 Grouped 10-fold cross-validation: a tenth of the experiments is hidden, the model trains on the rest and predicts the
 hidden ones; replicates of one experiment are never split. Every setting (penalties, number of traits) is chosen by an
 inner 3-fold grouped CV on training data only. "Outlier" = prediction off by more than 1.5×.
+
+## Class presentation 2 (11/6)
+
+| Command | Time | What it does |
+|---|---|---|
+| `python scripts/pca_components.py` | ~10-15 min | Ravi's PCA idea: genes compressed to 2-50 components, same 10-fold test; writes `results/pca/` and `figures/pca_components.png` |
+| `python scripts/penalty_check.py` | seconds | Baumstark: weaker penalty fits training up to r 1.00, unseen strains stay ~0.05 (`results/week5/penalty_check.json`) |
+
+Deck figures are in `figures/class2/`.
