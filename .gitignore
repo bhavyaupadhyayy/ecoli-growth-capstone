@@ -1,6 +1,7 @@
 # Data: never commit. Get Merged_Data_5.csv from github.com/RanWei1987/E_coli_Evolution
 data/*
 !data/README.md
+eda/output/
 __pycache__/
 .ipynb_checkpoints/
 *.pyc
