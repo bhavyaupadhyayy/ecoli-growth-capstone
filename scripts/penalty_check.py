@@ -1,7 +1,7 @@
 """Does Ran's model underfit Baumstark? Weaken the penalty and compare training fit vs held-out fit.
 Baumstark only (255 samples, 85 experiments), our refit (BilinearALS, 1 trait), same 10 held-out-experiment folds as weeks 3-5.
 For each penalty setting: train r = fit on the samples it learned from (pooled over the 10 folds),
-held-out r = fit on experiments it never saw.  Usage: python scripts/penalty_check.py   (~1-2 min)
+held-out r = fit on experiments it never saw.  Usage: python scripts/penalty_check.py   (a few seconds)
 """
 import os, sys, json
 os.environ.setdefault("OMP_NUM_THREADS", "1")

@@ -122,3 +122,5 @@ inner 3-fold grouped CV on training data only. "Outlier" = prediction off by mor
 | `python scripts/penalty_check.py` | seconds | Baumstark: weaker penalty fits training up to r 1.00, unseen strains stay ~0.05 (`results/week5/penalty_check.json`) |
 
 Deck figures are in `figures/class2/`.
+
+Numbers in `results/` were produced with the versions pinned in `requirements.txt`. Other library versions or machines can shift them slightly (mostly in the second decimal); the conclusions don't change.
