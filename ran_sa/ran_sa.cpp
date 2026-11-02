@@ -2,9 +2,15 @@
 // written so it runs without R. Same model, objective, moves, temperature warm-up and two-cycle schedule.
 //   prediction_i = sum_k (G X)_ki * (E Y)_ki / 1500
 //   objective    = exp( mean_i  w_i * log( min(max(pred,gr)/min(pred,gr), 100) ) )   (w = Ran's rarity weights)
-// Usage: ran_sa <fold.bin> <traits> <iter_per_cycle> <seed> <out_prefix> [status_every] [checkpoint_every]
+// Usage: ran_sa <fold.bin> <traits> <iter_per_cycle> <seed> <out_prefix> [status_every] [checkpoint_every] [options]
+//   options:  --init <file>       start from these weights instead of random (text: "K p q" then K*p G values, K*q E values)
+//             --pbad-start <x>    target pBad for the starting temperature (Ran: 0.98). With --init use e.g. 0.1-0.4,
+//                                 so the start is not scrambled ("start colder"); the moves' step size also starts at this value.
+//   resume:   if <out>_state.txt exists (written at every checkpoint) the run continues from it, so a job that is
+//             stopped (e.g. a Slurm time limit) can simply be resubmitted.
 // Writes: <out>_log.txt (progress), <out>_pred.csv (train + test predictions; rewritten at every checkpoint),
-//         <out>_temps.txt (warm-up temperatures). Safe to stop at any time: the last checkpoint is kept.
+//         <out>_temps.txt (temperatures), <out>_state.txt (everything needed to resume).
+// Without --init / --pbad-start the run is exactly Ran's procedure (random start, warm-up to pBad 0.98).
 #include <cstdio>
 #include <cstdlib>
 #include <cmath>
@@ -14,6 +20,8 @@
 #include <string>
 #include <fstream>
 #include <chrono>
+#include <sstream>
+#include <cstring>
 using namespace std;
 typedef vector<double> V;
 static mt19937_64 rng;
@@ -105,30 +113,62 @@ static double getpbad(State& s, const V& X, const V& Y, const V& gr, const V& w,
   return bad == 0 ? 1.0 : pBad;
 }
 int main(int argc, char** argv) {
-  if (argc < 6) { fprintf(stderr, "usage: ran_sa fold.bin traits iter_per_cycle seed out_prefix [status_every] [checkpoint_every]\n"); return 1; }
+  if (argc < 6) { fprintf(stderr, "usage: ran_sa fold.bin traits iter_per_cycle seed out_prefix [status_every] [checkpoint_every] [--init file] [--pbad-start x]\n"); return 1; }
   Data d = load(argv[1]); int K = atoi(argv[2]); long Iter = atol(argv[3]); rng.seed(atol(argv[4])); string out = argv[5];
   long status_every = argc > 6 ? atol(argv[6]) : 500000; long ckpt_every = argc > 7 ? atol(argv[7]) : 5000000;
+  string init_file; double pbad_start = 0.98;
+  for (int a = 8; a + 1 < argc; a += 2) { if (!strcmp(argv[a], "--init")) init_file = argv[a + 1]; else if (!strcmp(argv[a], "--pbad-start")) pbad_start = atof(argv[a + 1]); }
   V w = getweight(d.gtr);
   State s; s.K = K; s.p = d.p; s.q = d.q; s.n = d.ntr; s.G.resize((size_t)K * d.p); s.E.resize((size_t)K * d.q);
-  for (auto& g : s.G) g = rnorm(); for (auto& e : s.E) e = rnorm(); s.init_T(d.Xtr, d.Ytr);
-  FILE* lg = fopen((out + "_log.txt").c_str(), "w");
   auto t0 = chrono::steady_clock::now();
-  // Temperature warm-up (Main_new_C_par.R)
-  double th = 0.98, Ti = 1; while (getpbad(s, d.Xtr, d.Ytr, d.gtr, w, Ti) < th) Ti *= 10; Ti /= 2; while (getpbad(s, d.Xtr, d.Ytr, d.gtr, w, Ti) > th) Ti /= 2;
-  double Tf = Ti / 10; th = 1e-6; while (getpbad(s, d.Xtr, d.Ytr, d.gtr, w, Tf) > th) Tf /= 10; Tf *= 2; while (getpbad(s, d.Xtr, d.Ytr, d.gtr, w, Tf) < th) Tf *= 2;
-  { FILE* tf = fopen((out + "_temps.txt").c_str(), "w"); fprintf(tf, "Tinit %g\nTfinal %g\n", Ti, Tf); fclose(tf); }
-  fprintf(lg, "warm-up done: Tinit %g Tfinal %g (%.0f s)\n", Ti, Tf, chrono::duration<double>(chrono::steady_clock::now() - t0).count()); fflush(lg);
+  string statef = out + "_state.txt";
+  double Ti = 0, Tf = 0; int cycle0 = 1; long it0 = 0, total = 0;
+  // saved per-cycle state (for resume)
+  long r_freedom = -1; double r_obj = 1e30, r_sumc = 0; long r_ic = 0; vector<double> r_circ;
+  bool resumed = false;
+  { ifstream sf(statef); if (sf.good()) {
+      string tag; sf >> tag;
+      if (tag == "DONE") { printf("already finished: %s (delete it to rerun)\n", statef.c_str()); return 0; }
+      if (tag == "STATE1") {
+        sf >> cycle0 >> it0 >> total >> Ti >> Tf >> r_freedom >> r_obj >> r_ic >> r_sumc; r_circ.resize(1000); for (auto& c : r_circ) sf >> c;
+        for (auto& g : s.G) sf >> g; for (auto& e : s.E) sf >> e; sf >> rng; resumed = !sf.fail(); } } }
+  FILE* lg = fopen((out + "_log.txt").c_str(), resumed ? "a" : "w");
+  if (resumed) { s.init_T(d.Xtr, d.Ytr); fprintf(lg, "resumed at cycle %d move %ld (Tinit %g Tfinal %g)\n", cycle0, it0, Ti, Tf); fflush(lg); }
+  else {
+    bool have_init = !init_file.empty();
+    if (have_init) { ifstream fi(init_file); int k2, p2, q2; fi >> k2 >> p2 >> q2; if (k2 != K || p2 != d.p || q2 != d.q) { fprintf(stderr, "init file shape mismatch\n"); return 2; }
+                     for (auto& g : s.G) fi >> g; for (auto& e : s.E) fi >> e; if (fi.fail()) { fprintf(stderr, "init file read error\n"); return 2; } }
+    else { for (auto& g : s.G) g = rnorm(); for (auto& e : s.E) e = rnorm(); }
+    s.init_T(d.Xtr, d.Ytr);
+    // Temperature warm-up (Main_new_C_par.R). Ran's version lets the probing moves change the weights; with --init we probe on a
+    // copy instead, so the starting weights are not scrambled before training begins.
+    auto probe = [&](double T) { if (!have_init) return getpbad(s, d.Xtr, d.Ytr, d.gtr, w, T); State c = s; return getpbad(c, d.Xtr, d.Ytr, d.gtr, w, T); };
+    double th = pbad_start; Ti = 1; while (probe(Ti) < th) Ti *= 10; Ti /= 2; while (probe(Ti) > th) Ti /= 2;
+    Tf = Ti / 10; th = 1e-6; while (probe(Tf) > th) Tf /= 10; Tf *= 2; while (probe(Tf) < th) Tf *= 2;
+    fprintf(lg, "warm-up done: start %s, pBad target %.3g, Tinit %g Tfinal %g (%.0f s)\n", have_init ? init_file.c_str() : "random", pbad_start, Ti, Tf,
+            chrono::duration<double>(chrono::steady_clock::now() - t0).count()); fflush(lg);
+  }
+  { FILE* tf = fopen((out + "_temps.txt").c_str(), "w"); fprintf(tf, "Tinit %g\nTfinal %g\npbad_start %g\ninit %s\n", Ti, Tf, pbad_start, init_file.empty() ? "random" : init_file.c_str()); fclose(tf); }
   auto dump = [&](const char* tag) {
     V ptr = predict(s.G, s.E, K, d.p, d.q, d.Xtr, d.Ytr, d.ntr), pva = predict(s.G, s.E, K, d.p, d.q, d.Xva, d.Yva, d.nva);
-    ofstream f(out + "_pred.csv"); f << "row,set,actual,predicted,stage\n";
+    ofstream f(out + "_pred.csv.tmp"); f << "row,set,actual,predicted,stage\n";
     for (int i = 0; i < d.ntr; i++) f << d.idtr[i] << ",train," << d.gtr[i] << "," << ptr[i] << "," << tag << "\n";
     for (int i = 0; i < d.nva; i++) f << d.idva[i] << ",test," << d.gva[i] << "," << pva[i] << "," << tag << "\n";
+    f.close(); rename((out + "_pred.csv.tmp").c_str(), (out + "_pred.csv").c_str());
   };
   // Train_SA_C: cycle 1 (Iter moves), then cycle 2 restarting the schedule from the current G and E; returns current G, E
-  double lambda = -log(Tf / Ti); long total = 0;
-  for (int cycle = 1; cycle <= 2; cycle++) {
-    Mover mv(s, d.Xtr, d.Ytr, d.gtr, w); double obj = 1e30; vector<double> circ(1000, 1.0); double sumc = 1000, pBad = 1; long ic = 0;
-    for (long it = 0; it < Iter; it++) {
+  double lambda = -log(Tf / Ti);
+  for (int cycle = cycle0; cycle <= 2; cycle++) {
+    Mover mv(s, d.Xtr, d.Ytr, d.gtr, w); double obj = 1e30; double p0 = init_file.empty() ? 1.0 : pbad_start;
+    vector<double> circ(1000, p0); double sumc = 1000 * p0, pBad = p0; long ic = 0; long itstart = 0;
+    if (resumed && cycle == cycle0) { mv.freedomusing = r_freedom; obj = r_obj; ic = r_ic; sumc = r_sumc; circ = r_circ; pBad = max(0.0, sumc / 1000); itstart = it0; }
+    auto save_state = [&](long next_it) {
+      ofstream f(statef + ".tmp"); f.precision(17);
+      f << "STATE1 " << cycle << " " << next_it << " " << total << " " << Ti << " " << Tf << " " << mv.freedomusing << " " << obj << " " << ic << " " << sumc << "\n";
+      for (double c : circ) f << c << " "; f << "\n"; for (double g : s.G) f << g << " "; f << "\n"; for (double e : s.E) f << e << " "; f << "\n" << rng << "\n";
+      f.close(); rename((statef + ".tmp").c_str(), statef.c_str());
+    };
+    for (long it = itstart; it < Iter; it++) {
       double T = Ti * exp(-lambda * ((double)it / Iter)); double pAcc;
       if (!mv.step(obj, T, pBad, pAcc)) { ic++; sumc -= circ[ic % 1000]; circ[ic % 1000] = pAcc; sumc += pAcc;
         if (ic % 1000 == 0) { sumc = 0; for (double c : circ) sumc += c; }   // exact re-sum (Ran recomputes sum(circBuf) every time)
@@ -136,11 +176,13 @@ int main(int argc, char** argv) {
       total++;
       if ((it + 1) % status_every == 0) { fprintf(lg, "cycle %d iter %ld T %.3g obj %.5f pBad %.3g nonzero %ld elapsed %.0fs\n", cycle, it + 1, T, obj, pBad, mv.freedomusing,
                                            chrono::duration<double>(chrono::steady_clock::now() - t0).count()); fflush(lg); }
-      if ((it + 1) % ckpt_every == 0) dump("checkpoint");
+      if ((it + 1) % ckpt_every == 0) { dump("checkpoint"); save_state(it + 1); }
       if (cycle == 2 && it == Iter - 2) break;  // Ran's code returns at SA_iter == Iter - 1 in cycle 2
     }
+    if (cycle == 1) { it0 = 0; }
   }
   dump("final");
+  { ofstream f(statef + ".tmp"); f << "DONE\n"; f.close(); rename((statef + ".tmp").c_str(), statef.c_str()); }
   fprintf(lg, "done: %ld moves, %.0f s\n", total, chrono::duration<double>(chrono::steady_clock::now() - t0).count()); fclose(lg);
   return 0;
 }

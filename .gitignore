@@ -11,3 +11,5 @@ ran_sa/runs/*/fold*.bin
 ran_sa/original/work_*/data.csv
 ran_sa/original/work_*/*/*.cpp
 ran_sa/original/work_*/*/*.R
+# Slurm output logs (OpenLab)
+slurm_logs/
