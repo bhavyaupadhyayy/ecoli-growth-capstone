@@ -1,0 +1,33 @@
+baumstark: 255 samples, 4189 genes, 60 conditions (no constant, as in Ran's par pipeline), 10 folds
+fold 0 done
+fold 1 done
+fold 2 done
+fold 3 done
+fold 4 done
+fold 5 done
+fold 6 done
+fold 7 done
+fold 8 done
+fold 9 done
+{
+ "folds_reporting": 10,
+ "stages": [
+  "final"
+ ],
+ "test": {
+  "n": 255,
+  "r": 0.098,
+  "outliers": 90,
+  "negative_predictions": 0,
+  "pred_min": 0.104,
+  "pred_max": 0.565
+ },
+ "train": {
+  "n": 2295,
+  "r": 0.453,
+  "outliers": 460,
+  "negative_predictions": 0,
+  "pred_min": 0.093,
+  "pred_max": 0.555
+ }
+}

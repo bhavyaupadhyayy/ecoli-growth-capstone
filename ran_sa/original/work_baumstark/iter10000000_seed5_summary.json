@@ -1,0 +1,10 @@
+{
+ "train_r": 0.302,
+ "folds_done": 10,
+ "n": 255,
+ "r": -0.1,
+ "outliers": 95,
+ "negative": 0,
+ "pred_min": 0.206,
+ "pred_max": 0.423
+}

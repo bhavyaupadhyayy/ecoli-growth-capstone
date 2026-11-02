@@ -1,0 +1,22 @@
+{
+ "folds_reporting": 10,
+ "stages": [
+  "final"
+ ],
+ "test": {
+  "n": 255,
+  "r": 0.018,
+  "outliers": 154,
+  "negative_predictions": 0,
+  "pred_min": 0.071,
+  "pred_max": 0.338
+ },
+ "train": {
+  "n": 2295,
+  "r": 0.005,
+  "outliers": 1375,
+  "negative_predictions": 0,
+  "pred_min": 0.07,
+  "pred_max": 0.34
+ }
+}

@@ -1,0 +1,7 @@
+variant,r,R2,slow,middle,fast,total
+"Ran's model, refit (current)",0.799,0.63,54,31,16,101
++ Ran's rarity weighting,0.54,-2.722,33,227,21,281
++ half-strength weighting,0.767,0.462,45,134,19,198
+Train without the 29 suspect rows,0.792,0.611,53,32,23,108
+"Lab's usual rate only, no genes",0.816,0.656,54,10,8,72
+Lab's usual rate + Ran's model for the difference,0.815,0.654,53,8,8,69

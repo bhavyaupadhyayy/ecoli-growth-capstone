@@ -1,0 +1,446 @@
+{
+ "experiment|environment only": [
+  {
+   "alpha": 100
+  },
+  {
+   "alpha": 100
+  },
+  {
+   "alpha": 100
+  },
+  {
+   "alpha": 1000
+  },
+  {
+   "alpha": 100
+  },
+  {
+   "alpha": 100
+  },
+  {
+   "alpha": 1000
+  },
+  {
+   "alpha": 1000
+  },
+  {
+   "alpha": 1000
+  },
+  {
+   "alpha": 100
+  }
+ ],
+ "experiment|genes only": [
+  {
+   "alpha": 1000
+  },
+  {
+   "alpha": 1000
+  },
+  {
+   "alpha": 1000
+  },
+  {
+   "alpha": 1000
+  },
+  {
+   "alpha": 1000
+  },
+  {
+   "alpha": 1000
+  },
+  {
+   "alpha": 1000
+  },
+  {
+   "alpha": 1000
+  },
+  {
+   "alpha": 100
+  },
+  {
+   "alpha": 1000
+  }
+ ],
+ "experiment|genes + environment": [
+  {
+   "alpha": 1000
+  },
+  {
+   "alpha": 1000
+  },
+  {
+   "alpha": 1000
+  },
+  {
+   "alpha": 1000
+  },
+  {
+   "alpha": 1000
+  },
+  {
+   "alpha": 1000
+  },
+  {
+   "alpha": 1000
+  },
+  {
+   "alpha": 1000
+  },
+  {
+   "alpha": 100
+  },
+  {
+   "alpha": 1000
+  }
+ ],
+ "experiment|Ran model (traits chosen in CV)": [
+  {
+   "k": 3,
+   "lam_g": 10,
+   "lam_e": 0.1
+  },
+  {
+   "k": 3,
+   "lam_g": 10,
+   "lam_e": 1
+  },
+  {
+   "k": 3,
+   "lam_g": 10,
+   "lam_e": 1
+  },
+  {
+   "k": 3,
+   "lam_g": 10,
+   "lam_e": 0.1
+  },
+  {
+   "k": 3,
+   "lam_g": 10,
+   "lam_e": 0.1
+  },
+  {
+   "k": 3,
+   "lam_g": 10,
+   "lam_e": 0.1
+  },
+  {
+   "k": 2,
+   "lam_g": 10,
+   "lam_e": 1
+  },
+  {
+   "k": 3,
+   "lam_g": 10,
+   "lam_e": 0.1
+  },
+  {
+   "k": 3,
+   "lam_g": 10,
+   "lam_e": 0.1
+  },
+  {
+   "k": 3,
+   "lam_g": 10,
+   "lam_e": 0.1
+  }
+ ],
+ "study|environment only": [
+  {
+   "alpha": 100
+  },
+  {
+   "alpha": 100
+  },
+  {
+   "alpha": 100
+  },
+  {
+   "alpha": 1000
+  },
+  {
+   "alpha": 100
+  },
+  {
+   "alpha": 1000
+  },
+  {
+   "alpha": 100
+  },
+  {
+   "alpha": 100
+  },
+  {
+   "alpha": 1000
+  },
+  {
+   "alpha": 100
+  }
+ ],
+ "study|genes only": [
+  {
+   "alpha": 0.1
+  },
+  {
+   "alpha": 1000
+  },
+  {
+   "alpha": 1000
+  },
+  {
+   "alpha": 1000
+  },
+  {
+   "alpha": 1000
+  },
+  {
+   "alpha": 1000
+  },
+  {
+   "alpha": 1000
+  },
+  {
+   "alpha": 1000
+  },
+  {
+   "alpha": 1000
+  },
+  {
+   "alpha": 1000
+  }
+ ],
+ "study|genes + environment": [
+  {
+   "alpha": 0.1
+  },
+  {
+   "alpha": 1000
+  },
+  {
+   "alpha": 1000
+  },
+  {
+   "alpha": 1000
+  },
+  {
+   "alpha": 1000
+  },
+  {
+   "alpha": 1000
+  },
+  {
+   "alpha": 1000
+  },
+  {
+   "alpha": 1000
+  },
+  {
+   "alpha": 1000
+  },
+  {
+   "alpha": 1000
+  }
+ ],
+ "study|Ran model (traits chosen in CV)": [
+  {
+   "k": 2,
+   "lam_g": 10,
+   "lam_e": 1
+  },
+  {
+   "k": 3,
+   "lam_g": 10,
+   "lam_e": 1
+  },
+  {
+   "k": 3,
+   "lam_g": 10,
+   "lam_e": 1
+  },
+  {
+   "k": 2,
+   "lam_g": 10,
+   "lam_e": 0.1
+  },
+  {
+   "k": 1,
+   "lam_g": 10,
+   "lam_e": 1
+  },
+  {
+   "k": 3,
+   "lam_g": 10,
+   "lam_e": 0.1
+  },
+  {
+   "k": 3,
+   "lam_g": 10,
+   "lam_e": 1
+  },
+  {
+   "k": 2,
+   "lam_g": 10,
+   "lam_e": 1
+  },
+  {
+   "k": 3,
+   "lam_g": 10,
+   "lam_e": 0.1
+  },
+  {
+   "k": 3,
+   "lam_g": 10,
+   "lam_e": 1
+  }
+ ],
+ "study_centered|environment only": [
+  {
+   "alpha": 100
+  },
+  {
+   "alpha": 100
+  },
+  {
+   "alpha": 100
+  },
+  {
+   "alpha": 1000
+  },
+  {
+   "alpha": 100
+  },
+  {
+   "alpha": 1000
+  },
+  {
+   "alpha": 100
+  },
+  {
+   "alpha": 100
+  },
+  {
+   "alpha": 1000
+  },
+  {
+   "alpha": 100
+  }
+ ],
+ "study_centered|genes only": [
+  {
+   "alpha": 10000.0
+  },
+  {
+   "alpha": 10000.0
+  },
+  {
+   "alpha": 10000.0
+  },
+  {
+   "alpha": 10000.0
+  },
+  {
+   "alpha": 10000.0
+  },
+  {
+   "alpha": 10000.0
+  },
+  {
+   "alpha": 10000.0
+  },
+  {
+   "alpha": 10000.0
+  },
+  {
+   "alpha": 10000.0
+  },
+  {
+   "alpha": 10000.0
+  }
+ ],
+ "study_centered|genes + environment": [
+  {
+   "alpha": 10000.0
+  },
+  {
+   "alpha": 10000.0
+  },
+  {
+   "alpha": 10000.0
+  },
+  {
+   "alpha": 10000.0
+  },
+  {
+   "alpha": 10000.0
+  },
+  {
+   "alpha": 10000.0
+  },
+  {
+   "alpha": 10000.0
+  },
+  {
+   "alpha": 10000.0
+  },
+  {
+   "alpha": 10000.0
+  },
+  {
+   "alpha": 10000.0
+  }
+ ],
+ "study_centered|Ran model (traits chosen in CV)": [
+  {
+   "k": 3,
+   "lam_g": 100,
+   "lam_e": 0.1
+  },
+  {
+   "k": 1,
+   "lam_g": 10,
+   "lam_e": 1
+  },
+  {
+   "k": 2,
+   "lam_g": 1000,
+   "lam_e": 1
+  },
+  {
+   "k": 1,
+   "lam_g": 100,
+   "lam_e": 1
+  },
+  {
+   "k": 2,
+   "lam_g": 1000,
+   "lam_e": 1
+  },
+  {
+   "k": 1,
+   "lam_g": 1000,
+   "lam_e": 1
+  },
+  {
+   "k": 1,
+   "lam_g": 100,
+   "lam_e": 0.1
+  },
+  {
+   "k": 1,
+   "lam_g": 100,
+   "lam_e": 0.1
+  },
+  {
+   "k": 3,
+   "lam_g": 1000,
+   "lam_e": 1
+  },
+  {
+   "k": 1,
+   "lam_g": 10,
+   "lam_e": 1
+  }
+ ]
+}

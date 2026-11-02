@@ -1,0 +1,14 @@
+model,r,r_log,outliers,within_lab_r
+lab's usual rate (no genes),0.892,0.658,52,-0.44
+"ridge, all 4,189 genes",0.85,0.613,68,0.089
+"Ran's model, all genes",0.883,0.648,58,0.007
+"ridge, 2 components",0.387,0.362,80,-0.214
+"Ran's model, 2 components",0.858,0.613,67,-0.128
+"ridge, 5 components",0.372,0.335,83,-0.226
+"Ran's model, 5 components",0.855,0.611,67,-0.136
+"ridge, 10 components",0.68,0.471,97,-0.079
+"Ran's model, 10 components",0.854,0.611,64,-0.052
+"ridge, 20 components",0.829,0.603,68,0.003
+"Ran's model, 20 components",0.859,0.621,64,0.065
+"ridge, 50 components",0.823,0.598,68,0.032
+"Ran's model, 50 components",0.837,0.598,76,0.024
