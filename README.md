@@ -120,6 +120,7 @@ inner 3-fold grouped CV on training data only. "Outlier" = prediction off by mor
 |---|---|---|
 | `python scripts/pca_components.py` | ~10-15 min | Ravi's PCA idea: genes compressed to 2-50 components, same 10-fold test; writes `results/pca/` and `figures/pca_components.png` |
 | `python scripts/penalty_check.py` | seconds | Baumstark: weaker penalty fits training up to r 1.00, unseen strains stay ~0.05 (`results/week5/penalty_check.json`) |
+| `python scripts/split_80_20.py` | ~10 sec | Baumstark: 20 random 80/20 splits by experiment vs by sample; repeats leaking into the test set inflate the score (`results/week5/split_80_20.json`, `figures/week5_split_80_20.png`) |
 
 Deck figures are in `figures/class2/`.
 
