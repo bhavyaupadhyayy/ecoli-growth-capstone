@@ -9,6 +9,7 @@
 #SBATCH --cpus-per-task=1
 #SBATCH --mem=2G
 #SBATCH --time=2-00:00:00
+#SBATCH --exclude=vulcan
 #SBATCH --output=slurm_logs/%x_%A_%a.out
 set -euo pipefail
 cd "${SLURM_SUBMIT_DIR:-.}"
