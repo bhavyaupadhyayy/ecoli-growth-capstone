@@ -1,0 +1,26 @@
+{
+  "dataset": "/Users/gort/Desktop/ecoli-growth-capstone/data/Merged_Data_5.csv",
+  "n_baumstark_samples": 255,
+  "n_experiments": 85,
+  "n_gene_columns": 4189,
+  "fold_source": "data/baumstark_group_splits.csv",
+  "n_folds": 10,
+  "models": [
+    "full",
+    "top"
+  ],
+  "gene_selection": "abs(Pearson(training gene, training growth)); per fold",
+  "missing_handling": "zero",
+  "model": "src/model.py::BilinearALS",
+  "environment": "genes only; Y shape=(n,0)",
+  "lam_g": 10.0,
+  "lam_e": 1.0,
+  "traits": 1,
+  "iterations": 100,
+  "seed": 0,
+  "top_n": 50,
+  "slow_threshold": 0.25,
+  "aden_gene_list": null,
+  "aden_caution": "Aden list may have target leakage if derived from these same held-out experiments. Exploratory unless independently sourced.",
+  "default_full_gene_missing": "zero (matches existing model.load); median option is training-only"
+}
