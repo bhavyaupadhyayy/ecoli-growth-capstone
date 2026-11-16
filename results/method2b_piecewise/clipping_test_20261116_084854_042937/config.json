@@ -1,0 +1,14 @@
+{
+  "dataset": "mg1655",
+  "max_labs": 10,
+  "holdout_lab": "GSE33147",
+  "genes": 25,
+  "regions": [
+    1,
+    3
+  ],
+  "iterations": 50,
+  "out": "/Users/gort/Desktop/ecoli-growth-capstone/results/method2b_piecewise/clipping_test_20261116_084854_042937",
+  "method": "Same fitted model for raw and clipped; only held-out gene expression changes; train min/max only",
+  "warning": "Exploratory intervention; piecewise scaling and regularization still not matched across region counts."
+}

@@ -1,0 +1,26 @@
+{
+  "dataset": "mg1655",
+  "gene_counts": [
+    25
+  ],
+  "regions": [
+    1,
+    3
+  ],
+  "validation": "leave-one-lab-out",
+  "holdout_lab": "Baumstark",
+  "max_folds": 1,
+  "traits": 1,
+  "lam_g": 10.0,
+  "lam_e": 1.0,
+  "iterations": 50,
+  "seed": 0,
+  "slow_threshold": 0.25,
+  "out": "/Users/gort/Desktop/ecoli-growth-capstone/results/method2b_piecewise/run_20261116_080847_132784",
+  "dataset_n_samples": 507,
+  "dataset_n_experiments": 179,
+  "heldout_labels": [
+    "Baumstark"
+  ],
+  "note": "Exploratory fixed hyperparameters; no nested tuning; piecewise basis dimensionality changes ALS regularization."
+}

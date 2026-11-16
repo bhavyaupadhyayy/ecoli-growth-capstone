@@ -1,0 +1,21 @@
+{
+  "dataset": "baumstark",
+  "scheme": "group10",
+  "n_rows": 255,
+  "n_experiments": 85,
+  "gene_counts": [
+    10,
+    25
+  ],
+  "models": [
+    "ridge",
+    "ebm",
+    "als"
+  ],
+  "max_folds": null,
+  "seed": 42,
+  "feature_selection": "training-fold absolute Pearson correlation with log growth",
+  "target": "train log(growth); evaluate exp(prediction) in 1/h",
+  "ebm_settings": "main effects, 32 bins, 300 rounds, no internal validation",
+  "notes": "Exploratory fixed-hyperparameter benchmarks; no inner tuning; no EBM gene-environment interaction."
+}

@@ -1,0 +1,19 @@
+{
+  "dataset": "synthetic",
+  "scheme": "group10",
+  "n_rows": 60,
+  "n_experiments": 20,
+  "gene_counts": [
+    10
+  ],
+  "models": [
+    "ridge",
+    "ebm"
+  ],
+  "max_folds": 2,
+  "seed": 42,
+  "feature_selection": "training-fold absolute Pearson correlation with log growth",
+  "target": "train log(growth); evaluate exp(prediction) in 1/h",
+  "ebm_settings": "main effects, 32 bins, 300 rounds, no internal validation",
+  "notes": "Exploratory fixed-hyperparameter benchmarks; no inner tuning; no EBM gene-environment interaction."
+}

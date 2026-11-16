@@ -1,0 +1,26 @@
+{
+  "dataset": "baumstark",
+  "gene_counts": [
+    25,
+    50
+  ],
+  "regions": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "gene_source": "correlation",
+  "aden_genes": null,
+  "max_folds": 10,
+  "traits": 1,
+  "lam_g": 10.0,
+  "lam_e": 1.0,
+  "iterations": 50,
+  "seed": 0,
+  "slow_threshold": 0.25,
+  "out": "/Users/gort/Desktop/ecoli-growth-capstone/results/method2b_piecewise/run_20261116_073807_965430",
+  "dataset_n_samples": 255,
+  "dataset_n_experiments": 85,
+  "note": "Exploratory fixed hyperparameters; no nested tuning. Aiden list must be external to test outcomes, else leakage possible."
+}
