@@ -1,0 +1,13 @@
+Baumstark: 255 samples, 85 strains, 4189 genes, growth 0.09-0.59/h, 21 slow-grower samples (< 0.25/h)
+real r per setting: {'ridge, 10 genes': 0.132, 'ridge, 25 genes': 0.175, 'ridge, 50 genes': 0.127, 'ridge, 100 genes': 0.11, 'ALS, 10 genes': 0.138, 'ALS, 25 genes': 0.154, 'ALS, 50 genes': 0.138, 'ALS, 100 genes': 0.107} best: 0.175
+10 shuffles done
+20 shuffles done
+30 shuffles done
+40 shuffles done
+50 shuffles done
+60 shuffles done
+70 shuffles done
+80 shuffles done
+90 shuffles done
+100 shuffles done
+best real r 0.175; best-of-menu by chance: mean 0.007, 95th pct 0.168; p = 0.040

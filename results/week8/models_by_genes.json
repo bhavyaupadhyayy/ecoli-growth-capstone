@@ -1,0 +1,152 @@
+{
+ "baseline": {
+  "r": -0.215,
+  "mae": 0.0964,
+  "slow_mae": 0.2455,
+  "within_1_5x": 0.871,
+  "bias": -0.0227,
+  "pred_min": 0.39,
+  "pred_max": 0.403,
+  "slow_pred_mean": 0.4
+ },
+ "ridge, 10 genes": {
+  "r": 0.132,
+  "mae": 0.0993,
+  "slow_mae": 0.2529,
+  "within_1_5x": 0.812,
+  "bias": -0.0201,
+  "pred_min": 0.202,
+  "pred_max": 0.601,
+  "slow_pred_mean": 0.407
+ },
+ "ridge, 25 genes": {
+  "r": 0.175,
+  "mae": 0.0989,
+  "slow_mae": 0.2509,
+  "within_1_5x": 0.812,
+  "bias": -0.0188,
+  "pred_min": 0.22,
+  "pred_max": 0.62,
+  "slow_pred_mean": 0.405
+ },
+ "ridge, 50 genes": {
+  "r": 0.127,
+  "mae": 0.1043,
+  "slow_mae": 0.245,
+  "within_1_5x": 0.816,
+  "bias": -0.0184,
+  "pred_min": 0.207,
+  "pred_max": 0.558,
+  "slow_pred_mean": 0.399
+ },
+ "ridge, 100 genes": {
+  "r": 0.11,
+  "mae": 0.104,
+  "slow_mae": 0.247,
+  "within_1_5x": 0.792,
+  "bias": -0.0178,
+  "pred_min": 0.225,
+  "pred_max": 0.662,
+  "slow_pred_mean": 0.401
+ },
+ "ridge, all genes": {
+  "r": 0.006,
+  "mae": 0.1009,
+  "slow_mae": 0.2543,
+  "within_1_5x": 0.863,
+  "bias": -0.0227,
+  "pred_min": 0.277,
+  "pred_max": 0.5,
+  "slow_pred_mean": 0.409
+ },
+ "ALS, 10 genes": {
+  "r": 0.138,
+  "mae": 0.101,
+  "slow_mae": 0.2526,
+  "within_1_5x": 0.8,
+  "bias": -0.0197,
+  "pred_min": 0.187,
+  "pred_max": 0.623,
+  "slow_pred_mean": 0.407
+ },
+ "ALS, 25 genes": {
+  "r": 0.154,
+  "mae": 0.1009,
+  "slow_mae": 0.2538,
+  "within_1_5x": 0.812,
+  "bias": -0.0184,
+  "pred_min": 0.21,
+  "pred_max": 0.629,
+  "slow_pred_mean": 0.408
+ },
+ "ALS, 50 genes": {
+  "r": 0.138,
+  "mae": 0.1018,
+  "slow_mae": 0.2491,
+  "within_1_5x": 0.824,
+  "bias": -0.0191,
+  "pred_min": 0.2,
+  "pred_max": 0.594,
+  "slow_pred_mean": 0.403
+ },
+ "ALS, 100 genes": {
+  "r": 0.107,
+  "mae": 0.1018,
+  "slow_mae": 0.2526,
+  "within_1_5x": 0.827,
+  "bias": -0.0196,
+  "pred_min": 0.214,
+  "pred_max": 0.556,
+  "slow_pred_mean": 0.407
+ },
+ "ALS, all genes": {
+  "r": 0.011,
+  "mae": 0.1,
+  "slow_mae": 0.2547,
+  "within_1_5x": 0.871,
+  "bias": -0.0226,
+  "pred_min": 0.276,
+  "pred_max": 0.487,
+  "slow_pred_mean": 0.409
+ },
+ "EBM, 10 genes": {
+  "r": 0.07,
+  "mae": 0.1019,
+  "slow_mae": 0.2531,
+  "within_1_5x": 0.812,
+  "bias": -0.0224,
+  "pred_min": 0.208,
+  "pred_max": 0.512,
+  "slow_pred_mean": 0.407
+ },
+ "EBM, 25 genes": {
+  "r": 0.072,
+  "mae": 0.1027,
+  "slow_mae": 0.254,
+  "within_1_5x": 0.824,
+  "bias": -0.0222,
+  "pred_min": 0.236,
+  "pred_max": 0.514,
+  "slow_pred_mean": 0.408
+ },
+ "EBM, 50 genes": {
+  "r": 0.077,
+  "mae": 0.1045,
+  "slow_mae": 0.2497,
+  "within_1_5x": 0.816,
+  "bias": -0.0202,
+  "pred_min": 0.249,
+  "pred_max": 0.522,
+  "slow_pred_mean": 0.404
+ },
+ "EBM, 100 genes": {
+  "r": 0.113,
+  "mae": 0.1042,
+  "slow_mae": 0.2392,
+  "within_1_5x": 0.812,
+  "bias": -0.0191,
+  "pred_min": 0.26,
+  "pred_max": 0.568,
+  "slow_pred_mean": 0.393
+ }
+}
