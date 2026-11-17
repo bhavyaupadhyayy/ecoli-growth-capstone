@@ -210,8 +210,8 @@ def train_and_test(
         standardize_gr=standardize_gr,
         )
 
-    model_class = model_class_from_name(model_name, **model_inputs)
-    model = model_class(num_traits=num_traits, seed=0, loss_metric=loss_metric)
+    model_class = model_class_from_name(model_name)
+    model = model_class(num_traits=num_traits, seed=0, loss_metric=loss_metric, **model_inputs)
     model, train_results = train(
         model=model,
         X_gene_tr=split.X_gene_tr,
