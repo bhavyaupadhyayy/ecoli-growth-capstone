@@ -21,7 +21,8 @@ class BiEncoderGD(nn.Module):
             gene_hidden_layer_sizes: list | float = [0.5, 0.3],
             env_hidden_layer_sizes: list | float = [0.3],
             activation:str = "relu",
-            loss_metric:str = "mse"
+            loss_metric:str = "mse",
+            print_msgs=True,
         ):
         super().__init__()
         assert loss_metric.lower() in ("mse", "mape"), "loss_type must be 'mse' or 'mape'."
@@ -68,6 +69,8 @@ class BiEncoderGD(nn.Module):
         # Trait values for plotting
         self.trait_values = None
 
+        self.print_msgs = print_msgs
+
     def _get_activation(self):
         """Return the requested activation function."""
         activations = {
@@ -99,17 +102,19 @@ class BiEncoderGD(nn.Module):
         The output layer is the traits vector."""
         layers = []
         prev_size = input_size
-
-        print("Encoder dimensions:", end="\n\t")
-        print(f"{input_size} -> ", end="")
+        if self.print_msgs:
+            print("Encoder dimensions:", end="\n\t")
+            print(f"{input_size} -> ", end="")
         for proportion in hidden_sizes:
             hidden_size = max(1, int(prev_size * proportion))
-            print(f"{hidden_size} -> ", end="")
+            if self.print_msgs:
+                print(f"{hidden_size} -> ", end="")
             layers.append(nn.Linear(prev_size, hidden_size))
             layers.append(self._get_activation())
             prev_size = hidden_size
 
-        print(self.num_traits)
+        if self.print_msgs:
+            print(self.num_traits)
         # final layer should not include an activation function
         layers.append(nn.Linear(prev_size, self.num_traits))
 
@@ -160,7 +165,7 @@ class BiEncoderGD(nn.Module):
             torch.sum(param ** 2)
             for param in self.env_encoder.parameters()
         )
-        if print_now:
+        if print_now and self.print_msgs:
             print(f"prediction_loss: {prediction_loss.item():.4f}, gene_penalty: {gene_penalty:.4f}, env_penalty: {env_penalty:.4f}", end  = " | ")
         return prediction_loss + gene_penalty + env_penalty
 
@@ -187,7 +192,7 @@ class BiEncoderGD(nn.Module):
                 (self.num_epochs < 5_000 and epoch % 100 == 0)
                 or epoch % 500 == 0
                 or epoch == self.num_epochs
-            )
+            ) and self.print_msgs
             predictions = self.forward(X_gene_tensor, X_env_tensor, save_traits=False)
             loss = self._loss(predictions, target, print_now=print_now)
             optimizer.zero_grad()

@@ -28,6 +28,7 @@ from typing import get_args
 from plot import (plots_for_2_traits, usual_plots)
 from preprocess import Subset, load_data, split_and_preprocess
 from models.model_list import ModelName, model_class_from_name
+from preprocess import Data
 
 
 def main():
@@ -189,19 +190,35 @@ def train_and_test(
         standardize_gr:bool=False,
         top_genes:int|None=None,
         model_inputs:dict={},
-        specification_path:str|None = None,
+        specification_path:str|None=None,
+        loaded_data:Data|None=None,
+        seed:int=0,
+        print_msgs:bool=False,
     ):
     """Train and test a model. Output predictions are saved to ./outputs under the relevant directory
     specification_path is just for use in run_many.py
     """
-    specification = specification_path or f"{model_name}/{num_traits}_traits/{subset}/"
+    specification = specification_path or f"{model_name}/{num_traits}_traits/{subset}/loss_metric"
     output_dir = f"./outputs/{specification}"
     plot_dir = f"./plots/{specification}"
     os.makedirs(output_dir, exist_ok=True)
     os.makedirs(plot_dir, exist_ok=True)
+
+    # handle if num_traits, seed, loss_metric were also passed in as model_inputs 
+    for param, value in {"num_traits":num_traits, "seed":seed, "loss_metric":loss_metric}.items():
+        if param in model_inputs:
+            if model_inputs[param] != value:
+                raise ValueError(
+                    f"{param} ({value}) does not match model_inputs['{param}'] ({model_inputs['param']})")
+            else:
+                del model_inputs[param]
     
     # TODO: handle multiple splitting (group10) with baumstark_only
-    data = load_data(subset)
+    data = None
+    if loaded_data is None:
+        data = load_data(subset)
+    else:
+        data = loaded_data
     split = split_and_preprocess(
         data=data,
         split_scheme="split80",  # TODO: Choose this based on subset (split80 usually, group10 for baumstark)
@@ -233,15 +250,11 @@ def train_and_test(
     test_results["lab"] = test_df["lab"]
     test_results.insert(0, "sample_index", split.test)
 
-    print("Training Metrics:", metrics(
-        train_results["actual"],
-        train_results["predicted"]
-    ))
-
-    print("Testing Metrics:", metrics(
-        test_results["actual"],
-        test_results["predicted"]
-    ))
+    train_metrics = metrics(train_results["actual"],train_results["predicted"])
+    test_metrics = metrics(test_results["actual"],test_results["predicted"])
+    if print_msgs:
+        print("Training Metrics:",train_metrics)
+        print("Testing Metrics:", test_metrics)
 
     train_results.to_csv(f"{output_dir}/train_predictions.csv")
     test_results.to_csv(f"{output_dir}/test_predictions.csv")
@@ -265,6 +278,7 @@ def train_and_test(
         #     show_plots=show_plots,
         #     plot_dir=plot_dir
         # )
+    return train_metrics, test_metrics
 
 
 if __name__ == "__main__":

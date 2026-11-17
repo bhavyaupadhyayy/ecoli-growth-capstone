@@ -9,7 +9,7 @@ import plotly.graph_objects as go
 
 from helpers.plot_traits_vs_gr import plot_traits_vs_gr, plot_traits_vs_pred_gr, plot_traits_vs_gr_3d
 # from .helpers.standard_plots import (
-#     plot_test_scatter, plot_train_scatter, plot_both_scatter, plot_labs_scatter
+#     plot_log_scatter, plot_normal_scatter, plot_labs_scatter,
 # )
 
 # TODO: figure out what to do with standardized/unstandardied data

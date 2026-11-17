@@ -91,7 +91,7 @@ DATA_DIR:Path = data_dir
 
 
 def load_data(subset:Subset, og_csv_path=f"{DATA_DIR}/Merged_Data_5.csv",
-              drop_constant_cols:bool = True) -> Data:
+              drop_constant_cols:bool = True, print_msgs:bool = True) -> Data:
     """Load the original dataset and extract raw gene, environment, and target data."""
     _validate_subset(subset)
     if not Path(og_csv_path).exists():
@@ -124,20 +124,20 @@ def load_data(subset:Subset, og_csv_path=f"{DATA_DIR}/Merged_Data_5.csv",
     for env_col in env_columns:
         if df[env_col].nunique() == 1:
             drop_env_cols[env_col] = df[env_col].iloc[0]
-    if drop_env_cols:
+    if drop_env_cols and print_msgs:
         print("Dropping Useless Environment columns:")
         for col, val in drop_env_cols.items():
             print(f"\t{col}: all {val}")
     for gene_col in gene_columns:
         if df[gene_col].nunique() == 1:
             drop_gene_cols[gene_col] = df[gene_col].iloc[0]
-    if drop_gene_cols:
+    if drop_gene_cols and print_msgs:
         print("Dropping Useless Environment columns:")
         for col, val in drop_gene_cols.items():
             print(f"\t{col}: all {val}")
     drop_cols = list(drop_gene_cols.keys()) + list(drop_env_cols.keys())
     for key in drop_cols:
-        if key not in df.columns:
+        if (key not in df.columns) and print_msgs:
             print(key, "not in columns")
     df = df.drop(columns=drop_cols)
     # update gene and env columns
