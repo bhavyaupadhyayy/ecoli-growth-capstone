@@ -1,0 +1,112 @@
+======================================================================
+ADVANCED EDA & DIAGNOSTIC MODELING PIPELINE
+======================================================================
+
+[1] GROUND TRUTH VERIFICATION (Flag.growth Inspection)
+Flag.growth distribution:
+Flag.growth
+1    589
+Flag.growth cross-tabulation saved to output_advanced_eda/flag_growth_by_lab.csv
+--> Filtering dataset to real experimental measurements (Flag.growth == 1).
+Usable samples with valid target values: 589
+
+[2] STRAIN-LEVEL CHARACTERISTICS & CROSS-LAB OVERLAP
+Top strains by sample count:
+           n      mean  median       std   min    max
+Strain                                               
+MG1655   507  0.490022   0.465  0.236810  0.09  1.483
+BW25113   28  1.050357   1.050  0.507802  0.10  1.670
+W3110     19  0.794421   0.901  0.410278  0.10  1.248
+DH51      12  0.400000   0.300  0.147710  0.30  0.600
+P4X        6  0.650000   0.650  0.000000  0.65  0.650
+EMG2       5  0.680000   0.680  0.000000  0.68  0.680
+EDL933     4  0.700000   0.700  0.000000  0.70  0.700
+P4XB2      3  0.650000   0.650  0.000000  0.65  0.650
+BW13711    2  0.140000   0.140  0.000000  0.14  0.140
+EHEC       2  1.430000   1.430  0.000000  1.43  1.430
+
+Strains evaluated in >1 lab (3 found):
+  - MG1655: tested in 10 labs
+  - BW25113: tested in 8 labs
+  - W3110: tested in 2 labs
+
+[3] TRANSCRIPTOMIC MATRIX & SAMPLE-LEVEL OUTLIER DETECTION
+Identified 4,189 gene columns.
+Multivariate transcriptomic outliers detected (connectivity < 2.5 SD): 0
+
+[3.5] BAUMSTARK INTERNAL GENE EXPRESSION VARIABILITY
+Baumstark samples: 255 | Non-Baumstark samples: 334
+Baumstark gene SD range: 0.0202 to 1.9932
+Median gene SD within Baumstark: 0.4823
+Genes with near-zero variation in Baumstark (SD < 0.1): 22
+Genes with high variation in Baumstark (SD > 1.0): 222
+
+Top 10 most variable genes in Baumstark:
+gene  baumstark_mean  baumstark_std  baumstark_dynamic_range
+pheM        8.097437       1.993222                  7.64553
+rplB        9.831152       1.985987                  6.35111
+rpsN       10.367446       1.931459                  6.42351
+rplD       10.362958       1.893162                  6.28876
+ sra       11.821168       1.868343                  7.10088
+rpmC       10.489864       1.849947                  6.83528
+astC       10.214884       1.838584                  5.80558
+ fis        9.454489       1.836103                  7.10578
+rplF       10.845154       1.835264                  6.20575
+ihfB       11.406552       1.834067                  7.38296
+Comparing Baumstark individually against top 3 external labs: ['GSE33147', 'GSE35371', 'GSE1121']
+
+[4] MULTIVARIATE PREDICTIVE POWER (Ridge, Lasso, RF Baselines)
+Genes Only (Ridge 5-fold CV): R² = 0.743, Pearson r = 0.862, RMSE = 0.150
+Genes Only (Random Forest 5-fold CV): R² = 0.641, Pearson r = 0.808
+
+[5] GENE IMPORTANCE: MULTIVARIATE SELECTION
+Genes retained by Lasso (non-zero coefficients): 263 of 4189
+Top 15 most powerful predictors via Lasso:
+gene  lasso_coef  rf_importance  univariate_pearson_r
+lysU    0.044768   2.669648e-03              0.117018
+grxB    0.038581   1.403932e-08             -0.123667
+csgF   -0.036461   1.313400e-04             -0.025122
+srlR   -0.032496   5.120583e-05             -0.031646
+ dcm    0.030467   2.213303e-04              0.005915
+yejE   -0.030188   9.396670e-05             -0.044385
+alaT    0.028256   7.322032e-04              0.342178
+soxS   -0.027996   7.520294e-04             -0.352921
+aceA   -0.027250   8.934442e-04             -0.195734
+betB    0.025383   1.317224e-05              0.280708
+fdoH    0.024490   2.824581e-05              0.270496
+ykgH    0.023998   3.127826e-06             -0.015055
+gcvA    0.023691   1.289247e-06              0.202234
+pheM   -0.023262   9.542855e-04             -0.194626
+ptrA    0.022988   3.618870e-05              0.355706
+
+[6] RESIDUAL ANALYSIS: SYSTEMATIC FAILURE MODES
+Prediction performance partitioned by growth regime:
+                      n  mean_actual  mean_pred  mean_residual  median_abs_error      rmse
+Regime                                                                                    
+Fast (> 0.8)         57     1.328105   1.195672      -0.132434          0.112284  0.284879
+Middle (0.3 - 0.8)  472     0.480706   0.474572      -0.006134          0.043106  0.093038
+Slow (< 0.3)         60     0.194833   0.395036       0.200203          0.158786  0.275164
+
+Worst predicted labs (min 10 samples):
+             n  mean_actual  mean_pred  mean_residual  median_abs_error      rmse
+Clean_Lab                                                                        
+GSE9923     10     1.204000   1.207475       0.003475          0.161509  0.188780
+GSE7398     24     1.414000   1.340756      -0.073244          0.097924  0.142607
+GSE29440    12     0.400000   0.390135      -0.009865          0.072525  0.126581
+Baumstark  255     0.419255   0.420856       0.001601          0.074321  0.106546
+GSE33147    96     0.507396   0.518543       0.011147          0.046890  0.077765
+
+Prediction performance across strains:
+           n  mean_actual  mean_pred  mean_residual  median_abs_error      rmse
+Strain                                                                         
+MG1655   507     0.490022   0.494241       0.004219          0.047912  0.107448
+BW25113   28     1.050357   1.023576      -0.026781          0.273800  0.482898
+W3110     19     0.794421   0.835284       0.040863          0.054124  0.118995
+DH51      12     0.400000   0.390135      -0.009865          0.072525  0.126581
+P4X        6     0.650000   0.640421      -0.009579          0.067594  0.066724
+EMG2       5     0.680000   0.684307       0.004307          0.071631  0.067237
+EDL933     4     0.700000   0.772295       0.072295          0.074507  0.073887
+P4XB2      3     0.650000   0.626870      -0.023130          0.022445  0.027700
+BW13711    2     0.140000   0.251100       0.111100          0.111100  0.112228
+EHEC       2     1.430000   1.043698      -0.386302          0.386302  0.386788
+O157:H7    1     1.350000   1.237716      -0.112284          0.112284  0.112284

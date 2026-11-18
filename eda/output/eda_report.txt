@@ -1,0 +1,159 @@
+E. coli merged dataset: exploratory data analysis
+==========================================================
+Input: /Users/tylercrosbie/Documents/Irvine_Q5/Capstone/Untitled/ecoli-growth-capstone/data/Merged_Data_5.csv
+Shape: 589 rows x 4,280 columns
+Lab/author column: GEO.accession
+Strain column: Strain
+Growth-rate column: Growth.rate..1.h.
+Gene columns detected between Gene_Start and Gene_End: 4,189
+
+DATA QUALITY
+Exact duplicate rows: 0
+Rows with duplicate CEL.file.name (if present): 0
+Columns with >50% missing: 41
+Constant columns (including all-missing): 32
+Highest-missing columns:
+                                            dtype  non_missing  missing  missing_pct  n_unique_including_missing
+Gene_End                                  float64            0      589        100.0                           1
+Strain_End                                float64            0      589        100.0                           1
+Medium_End                                float64            0      589        100.0                           1
+Treatment_Start                           float64            0      589        100.0                           1
+Treatment_magnetic.sinusoidal_continuous  float64            0      589        100.0                           1
+Treatment_azlocillin                      float64            0      589        100.0                           1
+Treatment_nalidixic                       float64            0      589        100.0                           1
+Treatment_5.fluorouracil                  float64            0      589        100.0                           1
+Treatment_isatin                          float64            0      589        100.0                           1
+Treatment_hydroxyindole                   float64            0      589        100.0                           1
+Treatment_norepinephrine                  float64            0      589        100.0                           1
+Treatment_epinephrine                     float64            0      589        100.0                           1
+Treatment_tannin.extract                  float64            0      589        100.0                           1
+Treatment_succinate                       float64            0      589        100.0                           1
+Treatment_gly                             float64            0      589        100.0                           1
+
+GROWTH RATE
+Non-missing values: 589; missing: 0
+Range: 0.09 to 1.67 h^-1
+Mean=0.53359; median=0.47; SD=0.29588
+IQR outlier fences: [0.16, 0.8]
+IQR outlier rows: 74
+
+GROWTH BY LAB/AUTHOR
+                                            n      mean  median       std    min    max
+GEO.accession                                                                          
+Baumstark et al., 2013 â in submission  255  0.419255   0.450  0.115099  0.090  0.590
+GSE33147                                   96  0.507396   0.550  0.107029  0.220  0.590
+GSE35371                                   60  0.400000   0.400  0.000000  0.400  0.400
+GSE1121                                    43  0.546465   0.485  0.131098  0.301  0.724
+GSE7398                                    24  1.414000   1.414  0.070484  1.345  1.483
+GSE4556                                    15  0.979600   0.901  0.204705  0.762  1.248
+GSE29440                                   12  0.400000   0.300  0.147710  0.300  0.600
+GSE15500                                   12  0.335000   0.370  0.063317  0.230  0.370
+GSE29486                                   11  0.500000   0.500  0.000000  0.500  0.500
+GSE9923                                    10  1.204000   1.050  0.204516  1.030  1.460
+GSE4724                                     9  0.650000   0.650  0.000000  0.650  0.650
+GSE4562                                     7  0.450000   0.450  0.000000  0.450  0.450
+ASAP-AffyData1                              5  0.680000   0.680  0.000000  0.680  0.680
+GSE22285                                    4  0.700000   0.700  0.000000  0.700  0.700
+GSE12006                                    4  0.100000   0.100  0.000000  0.100  0.100
+GSE8706                                     4  0.175000   0.175  0.086603  0.100  0.250
+GSE29439                                    3  0.300000   0.300  0.000000  0.300  0.300
+GSE3514                                     2  1.580000   1.580  0.127279  1.490  1.670
+GSE14472                                    2  1.535000   1.535  0.190919  1.400  1.670
+GSE12750                                    2  1.660000   1.660  0.000000  1.660  1.660
+GSE5904                                     2  1.430000   1.430  0.014142  1.420  1.440
+GSE6195                                     2  1.430000   1.430  0.000000  1.430  1.430
+GSE9755                                     2  0.140000   0.140  0.000000  0.140  0.140
+GSE23359                                    1  1.460000   1.460       NaN  1.460  1.460
+GSE21652                                    1  0.617000   0.617       NaN  0.617  0.617
+GSE5552                                     1  1.350000   1.350       NaN  1.350  1.350
+
+Condition-related columns inventoried: 48
+
+GENES MOST CORRELATED WITH GROWTH RATE (univariate association; not causal)
+  gene   n  pearson_r  spearman_r  abs_pearson_r
+   cdd 589   0.587768    0.287596       0.587768
+   udp 589   0.552752    0.288783       0.552752
+  gltI 589  -0.541340   -0.374578       0.541340
+  nhaA 589   0.521620    0.333477       0.521620
+  tppB 589   0.517185    0.436112       0.517185
+   kbl 589   0.515759    0.399362       0.515759
+  melA 589   0.510612    0.322008       0.510612
+  nlpA 589  -0.505819   -0.272362       0.505819
+  purL 589  -0.504952   -0.344413       0.504952
+  ycdZ 589   0.491769    0.334082       0.491769
+   add 589   0.484977    0.351247       0.484977
+  nadB 589  -0.484267   -0.447970       0.484267
+  nadA 589  -0.479248   -0.289819       0.479248
+  xanP 589  -0.477558   -0.310090       0.477558
+  sstT 589  -0.473820   -0.381746       0.473820
+  pstS 589  -0.469603   -0.371187       0.469603
+  yhjE 589  -0.466790   -0.282138       0.466790
+  cspG 589   0.462722    0.330375       0.462722
+  argH 589  -0.457880   -0.348236       0.457880
+   eco 589   0.453672    0.277756       0.453672
+  aroP 589  -0.451132   -0.180833       0.451132
+  tnaC 589   0.450988    0.250488       0.450988
+  rhtB 589  -0.450244   -0.206235       0.450244
+   iap 589  -0.449723   -0.432822       0.449723
+  tamB 589   0.448570    0.344502       0.448570
+  pstB 589  -0.442521   -0.404845       0.442521
+  yjiC 589   0.441560    0.388322       0.441560
+  yqfA 589   0.434560    0.225809       0.434560
+molR_1 589  -0.432881   -0.439666       0.432881
+  entD 589  -0.432866   -0.413047       0.432866
+Gene expression numeric values: 2,467,321 non-missing cells across 4,189 genes.
+Gene value range: 3.3498 to 14.892
+Median=9.0788; 1st/99th percentiles=5.0214/13.142
+
+MESSY DATA FLAGS
+                                    column                                issue                               detail
+                              Strain_Start                   all values missing      Likely unused indicator column.
+                             Strain_MG1653                   constant indicator       Unique non-missing values: [0]
+                             Strain_MG1652                   constant indicator       Unique non-missing values: [0]
+                             Strain_MG1651                   constant indicator       Unique non-missing values: [0]
+                             Strain_MG1650                   constant indicator       Unique non-missing values: [0]
+                             Strain_MG1649                   constant indicator       Unique non-missing values: [0]
+                             Strain_MG1648                   constant indicator       Unique non-missing values: [0]
+                             Strain_MG1647                   constant indicator       Unique non-missing values: [0]
+                             Strain_MG1646                   constant indicator       Unique non-missing values: [0]
+                             Strain_MG1645                   constant indicator       Unique non-missing values: [0]
+                             Strain_MG1644                   constant indicator       Unique non-missing values: [0]
+                             Strain_MG1643                   constant indicator       Unique non-missing values: [0]
+                                Strain_End                   all values missing      Likely unused indicator column.
+                              Medium_Start                   all values missing      Likely unused indicator column.
+                                Medium_End                   all values missing      Likely unused indicator column.
+                           Treatment_Start                   all values missing      Likely unused indicator column.
+                            Treatment_H2O2                   constant indicator     Unique non-missing values: [1.0]
+ Treatment_magnetic.powerline_intermittent                   constant indicator     Unique non-missing values: [1.0]
+Treatment_magnetic.sinusoidal_intermittent                   constant indicator     Unique non-missing values: [1.0]
+  Treatment_magnetic.sinusoidal_continuous                   all values missing      Likely unused indicator column.
+                      Treatment_azlocillin                   all values missing      Likely unused indicator column.
+                       Treatment_nalidixic                   all values missing      Likely unused indicator column.
+                  Treatment_5.fluorouracil                   all values missing      Likely unused indicator column.
+                              Treatment_Cm                   all values missing      Likely unused indicator column.
+                     Treatment_temperature                   constant indicator     Unique non-missing values: [1.0]
+                          Treatment_isatin                   all values missing      Likely unused indicator column.
+                   Treatment_hydroxyindole                   all values missing      Likely unused indicator column.
+                  Treatment_norepinephrine                   all values missing      Likely unused indicator column.
+                     Treatment_epinephrine                   all values missing      Likely unused indicator column.
+                             Treatment_DMF                   constant indicator     Unique non-missing values: [1.0]
+                        Treatment_arginine                   constant indicator   Unique non-missing values: [100.0]
+                    Treatment_L.methionine                   constant indicator   Unique non-missing values: [100.0]
+                        Treatment_glycerol                   constant indicator     Unique non-missing values: [2.0]
+                         Treatment_lactate                   constant indicator     Unique non-missing values: [2.0]
+                  Treatment_tannin.extract                   all values missing      Likely unused indicator column.
+                       Treatment_Na2S.9H2O                   constant indicator Unique non-missing values: [0.00025]
+                  Treatment_L.cysteine.HCl                   constant indicator Unique non-missing values: [0.00025]
+                         Treatment_biofilm                   constant indicator     Unique non-missing values: [1.0]
+                             Treatment_KCl                   constant indicator    Unique non-missing values: [7.45]
+                       Treatment_succinate                   all values missing      Likely unused indicator column.
+                             Treatment_gly                   all values missing      Likely unused indicator column.
+                       Treatment_anaerobic                   constant indicator     Unique non-missing values: [1.0]
+                         Treatment_aerobic                   constant indicator     Unique non-missing values: [1.0]
+                             Treatment_End                   all values missing      Likely unused indicator column.
+                                         X possible imported index / identifier              Review before dropping.
+                                       X.1 possible imported index / identifier              Review before dropping.
+                                       X.2 possible imported index / identifier              Review before dropping.
+                  ï..Column.array..EcoMAC. possible imported index / identifier              Review before dropping.
+                                      Date                numeric date encoding                        Check values.
+

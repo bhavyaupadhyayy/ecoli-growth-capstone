@@ -1,0 +1,50 @@
+column,issue,detail
+Strain_Start,all values missing,Likely unused indicator column.
+Strain_MG1653,constant indicator,Unique non-missing values: [0]
+Strain_MG1652,constant indicator,Unique non-missing values: [0]
+Strain_MG1651,constant indicator,Unique non-missing values: [0]
+Strain_MG1650,constant indicator,Unique non-missing values: [0]
+Strain_MG1649,constant indicator,Unique non-missing values: [0]
+Strain_MG1648,constant indicator,Unique non-missing values: [0]
+Strain_MG1647,constant indicator,Unique non-missing values: [0]
+Strain_MG1646,constant indicator,Unique non-missing values: [0]
+Strain_MG1645,constant indicator,Unique non-missing values: [0]
+Strain_MG1644,constant indicator,Unique non-missing values: [0]
+Strain_MG1643,constant indicator,Unique non-missing values: [0]
+Strain_End,all values missing,Likely unused indicator column.
+Medium_Start,all values missing,Likely unused indicator column.
+Medium_End,all values missing,Likely unused indicator column.
+Treatment_Start,all values missing,Likely unused indicator column.
+Treatment_H2O2,constant indicator,Unique non-missing values: [1.0]
+Treatment_magnetic.powerline_intermittent,constant indicator,Unique non-missing values: [1.0]
+Treatment_magnetic.sinusoidal_intermittent,constant indicator,Unique non-missing values: [1.0]
+Treatment_magnetic.sinusoidal_continuous,all values missing,Likely unused indicator column.
+Treatment_azlocillin,all values missing,Likely unused indicator column.
+Treatment_nalidixic,all values missing,Likely unused indicator column.
+Treatment_5.fluorouracil,all values missing,Likely unused indicator column.
+Treatment_Cm,all values missing,Likely unused indicator column.
+Treatment_temperature,constant indicator,Unique non-missing values: [1.0]
+Treatment_isatin,all values missing,Likely unused indicator column.
+Treatment_hydroxyindole,all values missing,Likely unused indicator column.
+Treatment_norepinephrine,all values missing,Likely unused indicator column.
+Treatment_epinephrine,all values missing,Likely unused indicator column.
+Treatment_DMF,constant indicator,Unique non-missing values: [1.0]
+Treatment_arginine,constant indicator,Unique non-missing values: [100.0]
+Treatment_L.methionine,constant indicator,Unique non-missing values: [100.0]
+Treatment_glycerol,constant indicator,Unique non-missing values: [2.0]
+Treatment_lactate,constant indicator,Unique non-missing values: [2.0]
+Treatment_tannin.extract,all values missing,Likely unused indicator column.
+Treatment_Na2S.9H2O,constant indicator,Unique non-missing values: [0.00025]
+Treatment_L.cysteine.HCl,constant indicator,Unique non-missing values: [0.00025]
+Treatment_biofilm,constant indicator,Unique non-missing values: [1.0]
+Treatment_KCl,constant indicator,Unique non-missing values: [7.45]
+Treatment_succinate,all values missing,Likely unused indicator column.
+Treatment_gly,all values missing,Likely unused indicator column.
+Treatment_anaerobic,constant indicator,Unique non-missing values: [1.0]
+Treatment_aerobic,constant indicator,Unique non-missing values: [1.0]
+Treatment_End,all values missing,Likely unused indicator column.
+X,possible imported index / identifier,Review before dropping.
+X.1,possible imported index / identifier,Review before dropping.
+X.2,possible imported index / identifier,Review before dropping.
+ï..Column.array..EcoMAC.,possible imported index / identifier,Review before dropping.
+Date,numeric date encoding,Check values.

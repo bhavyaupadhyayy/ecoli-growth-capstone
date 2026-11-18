@@ -1,0 +1,31 @@
+{
+  "dataset": "Baumstark only (255 samples, 85 experiments)",
+  "split": "StratifiedGroupKFold(5) on Experiment",
+  "stage1_balanced_accuracy": {
+    "rf": 0.5,
+    "mlp": 0.475
+  },
+  "models": {
+    "Baseline ALS": {
+      "r": -0.087,
+      "rmse": 0.118,
+      "within_1_5x": 0.878,
+      "low_rmse": 0.21,
+      "normal_rmse": 0.095
+    },
+    "MoE (Random Forest Router)": {
+      "r": -0.01,
+      "rmse": 0.122,
+      "within_1_5x": 0.847,
+      "low_rmse": 0.228,
+      "normal_rmse": 0.094
+    },
+    "MoE (4-Layer NN Router)": {
+      "r": -0.058,
+      "rmse": 0.133,
+      "within_1_5x": 0.792,
+      "low_rmse": 0.246,
+      "normal_rmse": 0.102
+    }
+  }
+}
