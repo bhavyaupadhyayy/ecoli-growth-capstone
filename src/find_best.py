@@ -9,7 +9,7 @@ ap.add_argument(
     "-f", "--folder", type=str, required=True,
     help="Name of the experiment folder to analyze. should be something like 'experiment_0'")
 ap.add_argument(
-    "-r", "--re-find", type=bool, action="store_true", default=True,
+    "-r", "--re-find", action="store_true", default=True,
     help="Whether to refind the best ones or use the stored best")
 args = ap.parse_args()
 
