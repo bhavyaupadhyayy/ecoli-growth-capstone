@@ -26,9 +26,11 @@ from typing import Literal, get_args
 
 import numpy as np
 import pandas as pd
+from sklearn.linear_model import LassoCV
 from sklearn.model_selection import GroupKFold, GroupShuffleSplit, train_test_split
 
 # Type Definitions
+GeneMethod = Literal["correlation", "lasso"]
 Subset = Literal[
      # no preprocessing (standardization & scaling)
     "unprocessed",
@@ -44,6 +46,7 @@ SplitScheme = Literal["group10", "split80"]
 # Global Variables
 SUBSETS = get_args(Subset)
 SCHEMES = get_args(SplitScheme)
+GENE_METHODS = get_args(GeneMethod)
 N_GROUPS = 10
 TEST_SIZE = 0.2
 SEED = 0
@@ -184,9 +187,14 @@ def split_and_preprocess(
     top_genes: int | None = None,
     zero_fill_genes: bool = False,
     standardize_gr: bool = True,
+    gene_method: GeneMethod = "correlation",
+    lasso_inner_folds: int = 5,
 ) -> Split:
     """Create a train/test split and preprocess using training-set statistics only.
-    if top_genes is an int, uses only the top N genes that correlate with growth rate.
+    if top_genes is an int, uses only the top N genes, picked on the training rows only:
+      gene_method="correlation" (default): largest |correlation| with log growth.
+      gene_method="lasso": nonzero LassoCV coefficients (inner GroupKFold by experiment), capped at N;
+          can return fewer than N genes. See _top_genes.
     """
     _validate_scheme(split_scheme)
     if data.subset == "unprocessed":
@@ -226,12 +234,16 @@ def split_and_preprocess(
 
     # Filter top genes (done before standardization/scaling)
     genes = data.genes
+    selection_info = None
     if top_genes is not None:
         assert top_genes > 0, f"top_genes ({top_genes}) must be greater than 0 or None."
         if top_genes < len(genes):
             X_gene_tr_og = X_gene[train_indices]
             y_tr_og = y[train_indices]
-            genes = _top_genes(X_gene_tr_og, y_tr_og, genes, n=top_genes)
+            genes, selection_info = _select_genes(
+                X_gene_tr_og, y_tr_og, genes, top_genes, method=gene_method,
+                groups=groups[train_indices], inner_folds=lasso_inner_folds,
+            )
             # keep only top genes in X_gene
             gene_indices = [data.genes.index(gene) for gene in genes]
             X_gene = X_gene[:, gene_indices]
@@ -254,6 +266,7 @@ def split_and_preprocess(
         "gene_feature_columns": genes,
         "env_feature_columns": data.conditions,
         "top_genes": top_genes,
+        "gene_selection": selection_info,   # None when no gene picking; else method and, for lasso, alpha/survivors/fallback
         "target_column": "growth_rate",
         "gene_mean": None,
         "gene_std": None,
@@ -328,16 +341,68 @@ def _split_indices(data: Data, split_scheme: SplitScheme, groups: np.ndarray) ->
     raise ValueError(f"split_scheme must be one of {get_args(SplitScheme)}")
 
 
-def _top_genes(X_gene_tr_og: np.ndarray, y_tr_og: np.ndarray, genes:list, n: int = 50) -> list:
-    """Select the n genes most correlated with log growth, using training samples only.
-    NOTE: X and y should not be scaled or standardized
+def _top_genes(
+    X_gene_tr_og: np.ndarray,
+    y_tr_og: np.ndarray,
+    genes: list,
+    n: int = 50,
+    method: GeneMethod = "correlation",
+    groups: np.ndarray | None = None,
+    inner_folds: int = 5,
+) -> list:
+    """Select up to n genes using training samples only (this is called inside each fold).
+    NOTE: X and y should not be scaled or standardized, and must be the TRAINING rows only.
+
+    method="correlation" (default): the n genes with the largest |correlation| with log growth.
+    method="lasso": LassoCV on log growth with genes standardized on the training rows and an inner
+        GroupKFold over `groups` (the Experiment of each training row, required). Keeps genes with a
+        nonzero coefficient; if more than n survive, the n with the largest |coefficient|; if fewer,
+        only those that survive (so fewer than n genes can come back).
     """
-    X = X_gene_tr_og
-    t = np.log(y_tr_og)
+    return _select_genes(X_gene_tr_og, y_tr_og, genes, n, method, groups, inner_folds)[0]
+
+
+def _select_genes(X_gene_tr_og, y_tr_og, genes, n, method="correlation", groups=None, inner_folds=5):
+    """Same as _top_genes but also returns an info dict (how many genes lasso kept, whether it fell back)."""
+    if method not in GENE_METHODS:
+        raise ValueError(f"method must be one of {GENE_METHODS}, but was '{method}'.")
+    if method == "correlation":
+        return _correlation_genes(X_gene_tr_og, y_tr_og, genes, n), {"method": method}
+    return _lasso_genes(X_gene_tr_og, y_tr_og, genes, n, groups, inner_folds)
+
+
+def _correlation_genes(X, y, genes, n):
+    t = np.log(y)
     X_centered, t_centered = X - X.mean(0), t - t.mean()
     denominator = np.sqrt((X_centered ** 2).sum(0) * (t_centered ** 2).sum()) + 1e-12
     correlation = np.abs(X_centered.T @ t_centered) / denominator
     return [genes[i] for i in np.argsort(-correlation)[:n]]
+
+
+def _lasso_genes(X, y, genes, n, groups, inner_folds):
+    if groups is None:
+        raise ValueError("method='lasso' needs `groups` (the Experiment of each training row) for the inner CV.")
+    groups = np.asarray(groups)
+    n_groups = len(np.unique(groups))
+    if n_groups < 2:
+        raise ValueError("method='lasso' needs at least 2 distinct groups in the training rows.")
+    mu, sd = X.mean(0), X.std(0)
+    sd = np.where(sd > 1e-8, sd, 1.0)
+    Z = (X - mu) / sd
+    t = np.log(y)
+    inner = list(GroupKFold(min(inner_folds, n_groups)).split(Z, t, groups))
+    model = LassoCV(cv=inner, max_iter=5000, random_state=SEED).fit(Z, t)
+    coef = np.abs(model.coef_)
+    survivors = np.flatnonzero(coef > 0)
+    info = {"method": "lasso", "alpha": float(model.alpha_), "n_survivors": int(len(survivors)), "fallback": False}
+    if len(survivors) == 0:
+        # Lasso picked a penalty so large that every gene is zero (no signal found). Return the correlation
+        # picks instead so downstream code still gets genes, and flag it so results can report it.
+        print("Warning: lasso kept 0 genes in this training set -> falling back to correlation picks.")
+        info["fallback"] = True
+        return _correlation_genes(X, y, genes, n), info
+    keep = survivors[np.argsort(-coef[survivors])][:n]
+    return [genes[i] for i in keep], info
 
 def _validate_scheme(split_scheme: SplitScheme):
     err_msg = f"scheme ({split_scheme}) must be one of the following: {SCHEMES}"
