@@ -20,61 +20,60 @@ using_gpu = torch.cuda.is_available()
 subsets = (
     "all",
     "baumstark",
-    # "no_baumstark",
+    "no_baumstark",
     # "mg1655",
     # "mg1655_no_baumstark",
 )
 models = (
-    "bi_encoder",
+    "bi_encoder"
     # "bilinear_gd",
     # "bilinear_als",
     # "bilinear_annealing_us",
 ),
 traits = (
     2,
-    # 3,
-    # 4
+    3,
+    4
 )
 
 model_input_settings = {
     "bi_encoder":{
         "num_epochs": (
-            1,
-            # 500,
-            # 1000,
-            # 2000,
-            # 5000
+            100,
+            500,
+            1000,
+            5000,
         ),
         "gene_hidden_layer_sizes": (
             [0.5],
             [0.3],
             # [0.1],
-            # [0.5, 0.1],
-            # [0.5, 0.3],
-            # [0.8, 0.5, 0.3],
+            [0.5, 0.1],
+            [0.5, 0.3],
+            [0.8, 0.5, 0.3],
             # [0.5, 0.3, 0.1],
         ),
         "env_hidden_layer_sizes": (
-            [0.5],
-            # [0.3],
-            # [0.1],
-            # [0.5, 0.3],
-            # [0.3, 0.1],
+            # [0.5],
+            [0.3],
+            [0.1],
+            [0.5, 0.3],
+            [0.3, 0.1],
         ),
         "gene_regularization": (
             0.001,
-            # 0.0001,
+            0.0001,
             # 0.00001,
         ),
         "env_regularization": (
             0.1,
-            # 0.01,
-            # 0.001,
+            0.01,
+            0.001,
         ),
         "activation": (
             "relu",
-            # "tanh",
-            # "sigmoid",
+            "tanh",
+            "sigmoid",
         ),
         "loss_metric": (
             "mape",
@@ -136,7 +135,8 @@ def run_single(args):
     """run a single experiment"""
     model_name, num_traits, subset, model_inputs, experiment_dir, loaded_data = args
     loss_metric = model_inputs["loss_metric"]
-    specification = f"{model_name}/{num_traits}_traits/{subset}/{loss_metric}"
+    settings = "__".join([f"{key}_{value}" for key, value in model_inputs.items()])
+    specification = f"{model_name}/{num_traits}_traits/{subset}/{loss_metric}/{settings}"
     train_metrics, test_metrics = train_and_test(
         model_name=model_name,
         num_traits=num_traits,
