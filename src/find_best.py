@@ -9,7 +9,7 @@ ap.add_argument(
     "-f", "--folder", type=str, required=True,
     help="Name of the experiment folder to analyze. should be something like 'experiment_0'")
 ap.add_argument(
-    "-r", "--re-find", action="store_true", default=True,
+    "-r", "--re-find", action="store_true",
     help="Whether to refind the best ones or use the stored best")
 args = ap.parse_args()
 
@@ -70,15 +70,15 @@ if RE_FIND:
     top_5_test_r = all_metrics.nlargest(5, "test_r")
     top_5_test_mse = all_metrics.nsmallest(5, "test_mse")
     top_5_test_mape = all_metrics.nsmallest(5, "test_mape")
-    all_metrics.to_csv("experiment_metrics.csv", index=False)
-    top_5_test_r.to_csv("top_5_test_r.csv", index=False)
-    top_5_test_mse.to_csv("top_5_test_mse.csv", index=False)
-    top_5_test_mape.to_csv("top_5_test_mape.csv", index=False)
+    all_metrics.to_csv(f"{args.folder}/experiment_metrics.csv", index=False)
+    top_5_test_r.to_csv(f"{args.folder}/top_5_test_r.csv", index=False)
+    top_5_test_mse.to_csv(f"{args.folder}/top_5_test_mse.csv", index=False)
+    top_5_test_mape.to_csv(f"{args.folder}/top_5_test_mape.csv", index=False)
 else:
-    all_metrics = pd.read_csv("experiment_metrics.csv")
-    top_5_test_r = pd.read_csv("top_5_test_r.csv")
-    top_5_test_mse = pd.read_csv("top_5_test_mse.csv")
-    top_5_test_mape = pd.read_csv("top_5_test_mape.csv")
+    all_metrics = pd.read_csv(f"{args.folder}/experiment_metrics.csv")
+    top_5_test_r = pd.read_csv(f"{args.folder}/top_5_test_r.csv")
+    top_5_test_mse = pd.read_csv(f"{args.folder}/top_5_test_mse.csv")
+    top_5_test_mape = pd.read_csv(f"{args.folder}/top_5_test_mape.csv")
 
 
 # Select the best experiment for each metric
