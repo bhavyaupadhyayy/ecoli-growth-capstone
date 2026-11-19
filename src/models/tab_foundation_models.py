@@ -86,14 +86,14 @@ class _AutoGluonFoundationModel:
         time_limit: Optional[int] = None,
         path: Optional[str] = None,
         verbosity: int = 4,
-        **model_params: Any,
+        **model_params: Any, # unused, just here for API with train_and_test
     ):
         self.num_traits = num_traits
         self.seed = seed
         self.time_limit = time_limit
         self.path = path
         self.verbosity = verbosity
-        self.model_params = {**self.MODEL_PARAMS, **model_params}
+        self.model_params = {**self.MODEL_PARAMS}
         self.predictor = None
         self.problem_type_: Optional[str] = None
         self.feature_count_: Optional[int] = None
@@ -201,13 +201,12 @@ class TabPFNV2:
         seed: int = 0,
         n_estimators: Any = "auto",
         device: str = "auto",
-        **model_params: Any,
+        **model_params: Any, # unused, just here for API with train_and_test
     ):
         self.num_traits = num_traits
         self.seed = seed
         self.n_estimators = n_estimators
         self.device = device
-        self.model_params = model_params
         self.estimator = None
         self.problem_type_: Optional[str] = None
         self.feature_count_: Optional[int] = None
@@ -233,7 +232,6 @@ class TabPFNV2:
             n_estimators=self.n_estimators,
             random_state=self.seed,
             device=self.device,
-            **self.model_params,
         )
         self.estimator.fit(X, y)
         return self
