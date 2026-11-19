@@ -46,7 +46,7 @@ def main():
                     help="How many hidden traits the model should learn, e.g. 3")
     ap.add_argument("-d", "--dataset", type=str, required=True, choices=subsets,
                     help=f"Which dataset (subset) to use.")
-    ap.add_argument("--split-scheme", type=str, default="split80", choices=split_schemes,
+    ap.add_argument("--split-scheme", type=str, default=None, choices=split_schemes,
                     help="Train/test splitting scheme")
     ap.add_argument("-l", "--loss", type=str, default="mse", choices=loss_types,
                     help=f"Type of loss the model to use.")
@@ -197,7 +197,7 @@ def train_and_test(
         num_traits:int,
         subset:Subset,
         loss_metric:str,
-        split_scheme:SplitScheme = "split80",
+        split_scheme:SplitScheme|None = "split80",
         make_plots:bool=True,
         show_plots:bool=False,
         standardize_gr:bool=False,
@@ -211,6 +211,8 @@ def train_and_test(
     """Train and test a model. Output predictions are saved to ./outputs under the relevant directory
     specification_path is just for use in run_many.py
     """
+    if split_scheme is None:
+        split_scheme = "group10" if subset=="baumstark" else "split80"
     specification = specification_path or f"{model_name}/{num_traits}_traits/{subset}/{split_scheme}/{loss_metric}"
     output_dir = f"./outputs/{specification}"
     plot_dir = f"./plots/{specification}"
