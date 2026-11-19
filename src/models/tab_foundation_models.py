@@ -19,9 +19,9 @@ from typing import Any, Optional
 import numpy as np
 import pandas as pd
 from sklearn.utils.multiclass import type_of_target
-from tabpfn import TabPFNClassifier, TabPFNRegressor
-from tabpfn.constants import ModelVersion
-from autogluon.tabular import TabularPredictor
+# from tabpfn import TabPFNClassifier, TabPFNRegressor
+# from tabpfn.constants import ModelVersion
+# from autogluon.tabular import TabularPredictor
 
 
 def _join_features(X_gene: np.ndarray, X_env: np.ndarray) -> np.ndarray:
@@ -104,6 +104,7 @@ class _AutoGluonFoundationModel:
         X_env: np.ndarray,
         y: np.ndarray,
     ):
+        from autogluon.tabular import TabularPredictor
 
         X = _join_features(X_gene, X_env)
         y = _validate_training_data(X, y)
@@ -217,6 +218,8 @@ class TabPFNV2:
         X_env: np.ndarray,
         y: np.ndarray,
     ):
+        from tabpfn import TabPFNClassifier, TabPFNRegressor
+        from tabpfn.constants import ModelVersion
         X = _join_features(X_gene, X_env)
         y = _validate_training_data(X, y)
         self.problem_type_ = _infer_problem_type(y)
