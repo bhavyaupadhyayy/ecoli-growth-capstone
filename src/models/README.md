@@ -22,7 +22,7 @@ The new model class should have the following
     - The forward pass should be called in `self.fit()` and `self.predict()` when calculating values.
 3. `self.seed` member variable -- Use this before generating random starting matrices during fitting
 4. These function signatures:
-    - `def __init__(self, num_traits:int, seed=0, loss_type:str="mse", ...):` (replace '...' with any other parameters, e.g. `learning_rate`, `gene_regularization`, etc.)
+    - `def __init__(self, num_traits:int, seed=0, loss_metric:str="mse", ...):` (replace '...' with any other parameters, e.g. `learning_rate`, `gene_regularization`, etc.)
     - `def forward(self, X_gene, X_env):`
         - parameter names and types can differ since this is a private method.
         - You can include an optional parameter for efficiency:`save_traits:bool=True`.
