@@ -1,7 +1,10 @@
 from typing import Literal, get_args
+import torch
 from .bilinear_als import BilinearALS
 from .bilinear_gd import BilinearGD
 from .bi_encoder import BiEncoderGD
+from .predict_mean import MeanBaseline
+from .tab_foundation_models import TabDPT, TabPFNV2, MitraV2
 
 # type definition
 ModelName = Literal[
@@ -14,6 +17,12 @@ ModelName = Literal[
     "bilinear_als",
     "bilinear_sa_ran",
     "bilinear_sa_us",
+    # Baseline Models
+    "predict_mean",
+    # Tabular Foundation models
+    "tab_dpt",
+    "tab_pfn",
+    "mitra"
 ]
 
 def model_class_from_name(model_name:ModelName):
@@ -28,12 +37,21 @@ def model_class_from_name(model_name:ModelName):
         "bilinear_als":BilinearALS,
         "bilinear_sa_ran":None,
         "bilinear_sa_us":None,
+        # Baseline Models
+        "predict_mean":MeanBaseline,
+        # Tabular Foundation models
+        "tab_dpt":TabDPT,
+        "tab_pfn":TabPFNV2,
+        "mitra":MitraV2,
     }
     if not isinstance(model_name, str):
         raise TypeError(
             f"model_name argument must be a string, but was {type(model_name)}."
             f"\n\tmodel_name: {model_name}"
         )
+    gpu_needed_models = ("tab_dpt", "tab_pfn", "mitra")
+    if model_name in gpu_needed_models:
+        assert torch.cuda.is_available(), f"Model {model_name} needs a GPU, but no GPU available."
 
     model_names = get_args(ModelName)
     if model_name not in model_names:
