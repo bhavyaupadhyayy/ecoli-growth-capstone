@@ -199,7 +199,7 @@ class TabPFNV2:
         self,
         num_traits: int,
         seed: int = 0,
-        n_estimators: Any = "auto",
+        n_estimators: int = 4,
         device: str = "auto",
         **model_params: Any, # unused, just here for API with train_and_test
     ):
