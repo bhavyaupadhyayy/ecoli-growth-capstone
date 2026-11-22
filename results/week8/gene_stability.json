@@ -1,0 +1,70 @@
+{
+ "pairwise_shared_of_50_mean": 26.5,
+ "pairwise_min": 10,
+ "pairwise_max": 38,
+ "genes_in_all_10": 7,
+ "genes_in_5plus": 44,
+ "distinct_genes": 150,
+ "most_frequent": [
+  [
+   "dcm",
+   10
+  ],
+  [
+   "wcaD",
+   10
+  ],
+  [
+   "yjjJ",
+   10
+  ],
+  [
+   "dtpB",
+   10
+  ],
+  [
+   "pheM",
+   10
+  ],
+  [
+   "ydjO",
+   10
+  ],
+  [
+   "ydfI",
+   10
+  ],
+  [
+   "flhC",
+   9
+  ],
+  [
+   "flhD",
+   9
+  ],
+  [
+   "prpB",
+   9
+  ],
+  [
+   "glnP",
+   9
+  ],
+  [
+   "tbpA",
+   9
+  ],
+  [
+   "glpK",
+   9
+  ],
+  [
+   "yqgE",
+   8
+  ],
+  [
+   "slyX",
+   8
+  ]
+ ]
+}

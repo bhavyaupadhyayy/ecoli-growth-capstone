@@ -1,0 +1,72 @@
+{
+ "ALS start (Ran's form)": {
+  "heldout": {
+   "r": -0.104,
+   "within_1_5x": 0.859,
+   "outliers": 36,
+   "pred_min": 0.399,
+   "pred_max": 0.436,
+   "slow_growers": 21,
+   "slow_mean_real": 0.154,
+   "slow_mean_pred": 0.421,
+   "slow_within_1_5x": 0.0
+  },
+  "train_r": 0.232
+ },
+ "Annealing, random start (Ran's way)": {
+  "heldout": {
+   "r": -0.06,
+   "within_1_5x": 0.639,
+   "outliers": 92,
+   "pred_min": 0.199,
+   "pred_max": 0.43,
+   "slow_growers": 21,
+   "slow_mean_real": 0.154,
+   "slow_mean_pred": 0.359,
+   "slow_within_1_5x": 0.0
+  },
+  "train_r": 0.307
+ },
+ "Annealing from ALS, cool start (pBad 0.1)": {
+  "heldout": {
+   "r": -0.094,
+   "within_1_5x": 0.647,
+   "outliers": 90,
+   "pred_min": 0.209,
+   "pred_max": 0.405,
+   "slow_growers": 21,
+   "slow_mean_real": 0.154,
+   "slow_mean_pred": 0.359,
+   "slow_within_1_5x": 0.0
+  },
+  "train_r": 0.353
+ },
+ "Annealing from ALS, cool start (pBad 0.3)": {
+  "heldout": {
+   "r": -0.13,
+   "within_1_5x": 0.616,
+   "outliers": 98,
+   "pred_min": 0.203,
+   "pred_max": 0.442,
+   "slow_growers": 21,
+   "slow_mean_real": 0.154,
+   "slow_mean_pred": 0.373,
+   "slow_within_1_5x": 0.0
+  },
+  "train_r": 0.364
+ },
+ "Annealing from ALS, hot start (pBad 0.98)": {
+  "heldout": {
+   "r": -0.084,
+   "within_1_5x": 0.514,
+   "outliers": 124,
+   "pred_min": 0.084,
+   "pred_max": 0.36,
+   "slow_growers": 21,
+   "slow_mean_real": 0.154,
+   "slow_mean_pred": 0.336,
+   "slow_within_1_5x": 0.0
+  },
+  "train_r": 0.051
+ }
+}

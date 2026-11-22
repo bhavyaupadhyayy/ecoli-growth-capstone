@@ -1,5 +1,11 @@
 # Running Ran's annealing for days ("let it run for a few days of CPU" — Prof. Hayes, 10/27)
 
+**On OpenLab (Slurm), see `slurm/README.md`.** That is the main route for the 1 billion+ runs (Prof. Hayes, 11/2).
+
+New options (11/2): `--init als` starts the annealing from the ALS solution of Ran's exact form (`ran_sa/als_ran_form.py`);
+`--pbad-start 0.3` sets a cooler starting temperature (Ran's is 0.98); `--fold N` runs one group only (one Slurm task);
+a stopped run resumes from its last save when the same command is run again.
+
 There are two ways to run Ran Wei's simulated annealing (SA). Both use **the same 10 held-out-experiment folds** as our
 refit (ALS), so all results are directly comparable.
 
