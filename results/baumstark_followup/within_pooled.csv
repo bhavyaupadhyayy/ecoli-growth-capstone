@@ -1,0 +1,2 @@
+n_experiments,outside_fraction,outside_any_fraction,median_outside_count,rms_fraction_above_p95,rms_median_fold_ratio,pca_fraction_above_p95,pca_median_fold_ratio,cosine_fraction_above_p95,cosine_median_fold_ratio
+85,0.025180795641245278,0.9882352941176471,56.0,0.07058823529411765,0.9878929461616566,0.03529411764705882,0.8790793217817404,0.07058823529411765,0.9589578148948277

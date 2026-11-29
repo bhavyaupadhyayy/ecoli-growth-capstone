@@ -1,0 +1,8 @@
+{
+  "data": null,
+  "out": "results/baumstark_followup",
+  "repeats": 50,
+  "train_size": 94,
+  "seed": 0,
+  "pcs": 20
+}
