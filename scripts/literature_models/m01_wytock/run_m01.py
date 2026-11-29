@@ -35,7 +35,7 @@ def features(x, xt, y, groups, mode, n):
     if mode.startswith("selected"):
         frame = pd.DataFrame(a).assign(group=groups, target=np.log(y))
         agg = frame.groupby("group").mean()
-        ac = agg.iloc[:,:-1].to_numpy()
+        ac = agg.iloc[:,:-1].to_numpy(copy=True)
         ac -= ac.mean(0)
         t = agg.target.to_numpy().copy()
         t -= t.mean()
