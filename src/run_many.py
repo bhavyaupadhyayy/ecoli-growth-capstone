@@ -11,7 +11,6 @@ import torch
 import pandas as pd
 from main import train_and_test, load_data
 
-# TODO: add parallelized running of multiple training permutations
 using_gpu = torch.cuda.is_available()
 
 # =============================
@@ -25,11 +24,11 @@ subsets = (
     # "mg1655_no_baumstark",
 )
 models = (
-    "bi_encoder"
+    "bi_encoder",
     # "bilinear_gd",
     # "bilinear_als",
     # "bilinear_annealing_us",
-),
+)
 traits = (
     2,
     3,
@@ -93,6 +92,8 @@ def create_folders():
     """Create experiment outputs and plots folders and write an experiment.json file outlining experiment parameters"""
     specifications = []
     for model in models:
+        if isinstance(model, tuple):
+            model = model[0]
         for num_traits in traits:
             for subset in subsets:
                 spec = f"{model}/{num_traits}_traits/{subset}"
