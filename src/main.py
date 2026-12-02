@@ -197,7 +197,7 @@ def train_and_test(
         num_traits:int,
         subset:Subset,
         loss_metric:str,
-        split_scheme:SplitScheme|None = "split80",
+        split_scheme:SplitScheme|None = None,
         make_plots:bool=True,
         show_plots:bool=False,
         standardize_gr:bool=False,
@@ -235,7 +235,10 @@ def train_and_test(
             "The data must be loaded internally."
         )
     if split_scheme != "group10" and subset == "baumstark":
-        print(f"WARNING: baumstark subset should be run with split_scheme='group10', not '{split_scheme}'")
+        print(f"WARNING: baumstark subset should be run with split_scheme='group10', not '{split_scheme}'.")
+        answer = input("Would you like to change it to group10? (y/n)")
+        if answer.lower() not in ("n", "no"):
+            split_scheme = "group10"
 
     # Load data
     if loaded_data is None:
@@ -439,5 +442,3 @@ if __name__ == "__main__":
 #     print(f"MAPE: {results['mape']:.3f}")
 #     print(f"Within 1.5x: {results['within_1_5x']}")
 #     print(f"Slow-grower MAE: {slow_mae:.3f}")
-
-
