@@ -76,8 +76,8 @@ def main():
         if show_tr:
             ax.scatter(tr.actual, np.clip(tr.predicted, LIM[0], None), s=10, c="#1f77b4", alpha=.25, zorder=2,
                        label=f"Train (n={len(tr):,})")
-            ax.scatter(y, np.clip(p, LIM[0], None), s=18, c="#d62728", alpha=.85, zorder=3, label=f"Test (n={len(te)})")
-            ax.legend(fontsize=OTHER_SIZE, frameon=True, loc="lower right",)
+            ax.scatter(y, np.clip(p, LIM[0], None), s=18, c="#d62728", alpha=.45, zorder=3, label=f"Test (n={len(te)})")
+            ax.legend(fontsize=OTHER_SIZE, frameon=True,)
         else:
             ax.scatter(y, np.clip(p, LIM[0], None), s=14, c="#1f77b4", alpha=.7)
         ax.plot(LIM, LIM, "k-", lw=1)
