@@ -7,7 +7,7 @@ Rules (agreed 11/4):
       group10  the same 10 groups as every result in our decks (GroupKFold(10) over experiments)  -> final numbers
       split80  one fixed 80/20 split (GroupShuffleSplit, seed 0; = split #1 of scripts/split_80_20.py) -> quick tests
   * To get  Ran's inputs (raw expression, no scaling), for his annealing code:
-        * subset="unprocessed", zero_fill_genes=True, standardize_gr=False 
+        * subset="unprocessed", zero_fill_genes=True
     
 Preprocessing involves:
 - renaming metadata and target columns
@@ -16,7 +16,6 @@ Preprocessing involves:
     - make the following cols lowercase: Strain, Experiment
 - optional selecting a subset of the top N genes for use (based on untouched training statistics)
 - optional scaling & standardizing gene features (based only on training statistics)
-- optional standardizing growth rate (based only on training statistics)
 - creating a train/test split based on experiment
 """
 
@@ -73,8 +72,6 @@ class Split:
     X_env_te: np.ndarray
     y_tr: np.ndarray
     y_te: np.ndarray
-    y_tr_og: np.ndarray     # unstandardized versions (for gene selection + evaluation)
-    y_te_og: np.ndarray     # unstandardized versions (for gene selection + evaluation)
     genes: list
     preprocessing_info: dict
 
@@ -100,7 +97,7 @@ def load_data(subset:Subset, og_csv_path=f"{DATA_DIR}/Merged_Data_5.csv",
     if not Path(og_csv_path).exists():
         raise RuntimeError(f"Could not find original dataset: {og_csv_path}")
     df = pd.read_csv(og_csv_path, low_memory=False)
-    # Standardize metadata & Target column names
+    # Harmonize metadata & Target column names
     rename_dict = {
         "GEO.accession": "lab",
         "Growth.rate..1.h.": "growth_rate",
@@ -186,7 +183,6 @@ def split_and_preprocess(
     fold: int = 0,
     top_genes: int | None = None,
     zero_fill_genes: bool = False,
-    standardize_gr: bool = True,
     gene_method: GeneMethod = "correlation",
     lasso_inner_folds: int = 5,
 ) -> Split:
@@ -198,10 +194,6 @@ def split_and_preprocess(
     """
     _validate_scheme(split_scheme)
     if data.subset == "unprocessed":
-        if standardize_gr:
-            print("Warning: data.subset=='unprocessed' but standardize_gr=True",
-                  "-> setting standardize_gr=False")
-            standardize_gr = False
         if not zero_fill_genes:
             print("Warning: data.subset=='unprocessed' but zero_fill_genes=False",
                   "-> setting zero_fill_genes=True")
@@ -220,9 +212,8 @@ def split_and_preprocess(
         raise ValueError(f"fold {fold} is not available for split_scheme={split_scheme}.")
 
     train_indices, test_indices = splits[fold]
-    # Preserve unstandardized growth rates for gene selection and evaluation.
+    # Preserve growth rates for gene selection and evaluation.
     X_gene, X_env, y = data.X_gene.copy(), data.X_env.copy(), data.y.copy()
-    y_unstandardized = data.y.copy()
 
     # Fill missing gene values using the training mean, or zero if requested.
     if zero_fill_genes:
@@ -239,9 +230,9 @@ def split_and_preprocess(
         assert top_genes > 0, f"top_genes ({top_genes}) must be greater than 0 or None."
         if top_genes < len(genes):
             X_gene_tr_og = X_gene[train_indices]
-            y_tr_og = y[train_indices]
+            y_tr = y[train_indices]
             genes, selection_info = _select_genes(
-                X_gene_tr_og, y_tr_og, genes, top_genes, method=gene_method,
+                X_gene_tr_og, y_tr, genes, top_genes, method=gene_method,
                 groups=groups[train_indices], inner_folds=lasso_inner_folds,
             )
             # keep only top genes in X_gene
@@ -262,7 +253,6 @@ def split_and_preprocess(
         "test_size": TEST_SIZE if split_scheme == "split80" else None,
         "seed": SEED,
         "zero_fill_genes": zero_fill_genes,
-        "standardize_gr": standardize_gr,
         "gene_feature_columns": genes,
         "env_feature_columns": data.conditions,
         "top_genes": top_genes,
@@ -271,8 +261,6 @@ def split_and_preprocess(
         "gene_mean": None,
         "gene_std": None,
         "gene_scale": None,
-        "target_mean": None,
-        "target_std": None,
     }
 
     # Standardize and scale genes using training statistics only.
@@ -290,19 +278,6 @@ def split_and_preprocess(
             "gene_scale": float(gene_scale),
         })
 
-    # Standardize growth rate only when requested.
-    if standardize_gr:
-        target_mean = y[train_indices].mean()
-        target_std = y[train_indices].std()
-        if target_std < 1e-8:
-            target_std = 1.0
-        y = (y - target_mean) / target_std
-
-        preprocessing_info.update({
-            "target_mean": float(target_mean),
-            "target_std": float(target_std),
-        })
-
     split = Split(
         split_scheme=split_scheme,
         fold=fold,
@@ -314,8 +289,6 @@ def split_and_preprocess(
         X_env_te=X_env[test_indices],
         y_tr=y[train_indices],
         y_te=y[test_indices],
-        y_tr_og=y_unstandardized[train_indices],
-        y_te_og=y_unstandardized[test_indices],
         genes=genes,
         preprocessing_info=preprocessing_info
     )
@@ -343,7 +316,7 @@ def _split_indices(data: Data, split_scheme: SplitScheme, groups: np.ndarray) ->
 
 def _top_genes(
     X_gene_tr_og: np.ndarray,
-    y_tr_og: np.ndarray,
+    y_tr: np.ndarray,
     genes: list,
     n: int = 50,
     method: GeneMethod = "correlation",
@@ -359,16 +332,18 @@ def _top_genes(
         nonzero coefficient; if more than n survive, the n with the largest |coefficient|; if fewer,
         only those that survive (so fewer than n genes can come back).
     """
-    return _select_genes(X_gene_tr_og, y_tr_og, genes, n, method, groups, inner_folds)[0]
+    return _select_genes(X_gene_tr_og, y_tr, genes, n, method, groups, inner_folds)[0]
 
 
-def _select_genes(X_gene_tr_og, y_tr_og, genes, n, method="correlation", groups=None, inner_folds=5):
-    """Same as _top_genes but also returns an info dict (how many genes lasso kept, whether it fell back)."""
+def _select_genes(X_gene_tr_og, y_tr, genes, n, method="correlation", groups=None, inner_folds=5):
+    """Same as _top_genes but also returns an info dict
+    (how many genes lasso kept, whether it fell back).
+    """
     if method not in GENE_METHODS:
         raise ValueError(f"method must be one of {GENE_METHODS}, but was '{method}'.")
     if method == "correlation":
-        return _correlation_genes(X_gene_tr_og, y_tr_og, genes, n), {"method": method}
-    return _lasso_genes(X_gene_tr_og, y_tr_og, genes, n, groups, inner_folds)
+        return _correlation_genes(X_gene_tr_og, y_tr, genes, n), {"method": method}
+    return _lasso_genes(X_gene_tr_og, y_tr, genes, n, groups, inner_folds)
 
 
 def _correlation_genes(X, y, genes, n):
