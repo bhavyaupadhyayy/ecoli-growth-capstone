@@ -1,5 +1,6 @@
 # Data: never commit. Get Merged_Data_5.csv from github.com/RanWei1987/E_coli_Evolution
 data/*
+.env
 !data/README.md
 venv/
 old/

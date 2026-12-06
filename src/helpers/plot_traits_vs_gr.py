@@ -7,7 +7,7 @@ import matplotlib.pyplot as plt
 import plotly.express as px
 import plotly.graph_objects as go
 
-# TODO: add show parameter to all of these
+
 def plot_traits_vs_gr(results_df:pd.DataFrame, split:str,
                       trait_type:str = "mixed", output_dir:str = "./plots",
                       show:bool = False,):
@@ -87,7 +87,7 @@ def plot_traits_vs_pred_gr(results_df:pd.DataFrame, split:str,
 def plot_traits_vs_gr_3d(
         results_df: pd.DataFrame, split:str, trait_type:str = "mixed",
         predicted:bool = True, actual:bool = True, output_dir:str = "./plots",
-        show:bool = False, show_mixed_trait_hyperplane=False):
+        show:bool = False,):
     split_options = ("test", "train", "all")
     trait_type_options = ("gene", "env", "mixed")
     assert split in split_options, f"split must be one of the following: {split_options}"
@@ -135,39 +135,6 @@ def plot_traits_vs_gr_3d(
             "experiment"
         ]
     )
-    # TODO: figure out how to make this work based on the data rather than the equation
-    # TODO: since it will be the unscaled/standardized data
-    if show_mixed_trait_hyperplane and both and trait_type == "mixed":
-        # Generate a full hyperplane of possible predictions
-        trait_1_range = np.arange(
-            df["mixed_trait_1"].min(),
-            df["mixed_trait_1"].max(),
-            0.1
-        )
-        trait_2_range = np.arange(
-            df["mixed_trait_2"].min(),
-            df["mixed_trait_2"].max(),
-            0.1
-        )
-
-        trait_1_grid, trait_2_grid = np.meshgrid(
-            trait_1_range,
-            trait_2_range
-        )
-
-        prediction_grid = trait_1_grid + trait_2_grid
-
-        fig.add_trace(
-            go.Surface(
-                x=trait_1_grid,
-                y=trait_2_grid,
-                z=prediction_grid,
-                colorscale="Viridis",
-                opacity=0.4,
-                name="Mixed Prediction Landscape",
-                showscale=False
-            )
-        )
     fig.update_layout(
         scene=dict(
             xaxis_title=f"{trait_type.title()} Trait 1",
@@ -184,62 +151,7 @@ def plot_traits_vs_gr_3d(
     )
     fig.write_html(path)
     if show:
-        fig.show()
-
-type FloatRange = tuple[int|float, int|float, int|float]
-def plot_mixed_traits_landscape_vs_gr_3d(
-    trait_1_range:FloatRange, trait_2_range:FloatRange,
-    output_dir:str = "./plots",
-):
-    """plot a 3D landscape of all possible growth rate predictions given the trait ranges
-    
-    NOTE: this will only be accurate if trait_type="mixed" because of how gr is calculated.
-    
-    Uses the formula growth rate = trait_1 + trait_2.
-    This is how gr is caluclated for mixed traits. mixed_trait_1 = gene_trait_1*env_trait_1.
-
-    Parameters:
-        trait_1_range: tuple of 3 ints or floats (start, stop, step) that represent the domain of trait_1 to plot.
-        trait_2_range: tuple of 3 ints or floats (start, stop, step) that represent the domain of trait_2 to plot.
-        output_dir: where to save the resulting plot
-    """
-    t1_range = np.arange(*trait_1_range)
-    t2_range = np.arange(*trait_2_range)
-    gr_values = t1_range + t2_range
-    df = pd.DataFrame({"mixed_trait_1":t1_range, "mixed_trait_2":t2_range, "growth_rate":gr_values})
-    fig = px.scatter_3d(
-        df,
-        x=f"mixed_trait_1",
-        y=f"mixed_trait_2",
-        z="growth_rate",
-        color=None,
-        opacity=0.8,
-        title=f"Possible Landscape: Mixed Traits vs Growth Rate",
-        labels={
-            "mixed_trait_1": "Mixed Trait 1",
-            "mixed_trait_2": "Mixed Trait 2",
-            "growth_rate": "Growth Rate",
-        },
-        # hover_data=[
-        #     "experiment"
-        # ]
-    )
-    fig.update_layout(
-        scene=dict(
-            xaxis_title="Mixed Trait 1",
-            yaxis_title="Mixed Trait 2",
-            zaxis_title="Growth Rate"
-        ),
-        width=1000,
-        height=800
-    )
-    path = os.path.join(
-        output_dir,
-        "3d_mixed_traits_landscape_vs_gr.html"
-    )
-    fig.write_html(path)
-    fig.show()
-    
+        fig.show()    
 
 def main():
     ap = argparse.ArgumentParser()
@@ -278,13 +190,6 @@ def main():
                     split=split, trait_type=trait_type,
                     predicted=pred, actual=act,
                     output_dir=out3)
-
-    # plot_traits_vs_gr_3d(
-    #     dfs["all"],
-    #     split="all", trait_type="mixed",
-    #     predicted=True, actual=True,
-    #     output_dir=out3,
-    #     mixed_landscape_predictions=True)
 
 
 if __name__ == "__main__":
