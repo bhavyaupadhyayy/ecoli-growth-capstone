@@ -28,6 +28,7 @@ from typing import get_args
 from plot import (plots_for_2_traits, usual_plots)
 from preprocess import Subset, load_data, split_and_preprocess
 from models.model_list import ModelName, model_class_from_name
+from models.literals import LossType
 from preprocess import Data, SplitScheme
 
 
@@ -35,40 +36,33 @@ def main():
     model_names = get_args(ModelName)
     subsets = get_args(Subset)
     split_schemes = get_args(SplitScheme)
-    loss_types = (
-        "mse", # mean squared error: (pred-true)^2
-        "mape" # mean absolute percent error: |pred-true|/true
-    )
+    loss_types = get_args(LossType)
     ap = argparse.ArgumentParser()
     ap.add_argument("-m", "--model", type=str, required=True, choices=model_names,
-                    help=f"Name of the model to use.")
+                    help="Name of the model to use.")
     ap.add_argument("-t", "--traits", type=int, required=True,
                     help="How many hidden traits the model should learn, e.g. 3")
     ap.add_argument("-d", "--dataset", type=str, required=True, choices=subsets,
-                    help=f"Which dataset (subset) to use.")
+                    help="Which dataset (subset) to use.")
     ap.add_argument("--split-scheme", type=str, default=None, choices=split_schemes,
                     help="Train/test splitting scheme")
     ap.add_argument("-l", "--loss", type=str, default="mse", choices=loss_types,
-                    help=f"Type of loss the model to use.")
+                    help="Type of loss the model should use during training.")
     ap.add_argument("-g", "--top-genes", type=int,
                     help="Only use the top N genes correlated with growth rate during training/evaluation")
-    ap.add_argument("--standardize-gr", action="store_true",
-                    help="whether to standardize the growth rate during preprocessing.")
     ap.add_argument("--no-plots", action="store_true",
                     help="If specified, will not create any plots")
     ap.add_argument("--show-plots", action="store_true",
                     help="whether to display plots. If specified, will show several plots.")
     args = ap.parse_args()
 
-    # Ensure valid inputs
-    models = get_args(ModelName)
-    subsets = get_args(Subset)
-    model_msg = f"model ({args.model}) must be one of the following: {models}"
-    dataset_msg = f"dataset ({args.dataset}) must be one of the following: {subsets}"
-    traits_msg = f"traits must be > 0 but was {args.traits}"
-    assert args.model in models, model_msg
-    assert args.dataset in subsets, dataset_msg
-    assert args.traits > 0, traits_msg
+    validate_inputs(
+        model_name=args.model,
+        num_traits=args.traits,
+        subset=args.dataset,
+        loss_metric=args.loss,
+        split_scheme=args.split_scheme,
+    )
 
     train_and_test(
         model_name=args.model,
@@ -78,10 +72,29 @@ def main():
         split_scheme=args.split_scheme,
         make_plots=not args.no_plots,
         show_plots=args.show_plots,
-        standardize_gr=args.standardize_gr,
         top_genes=args.top_genes,
     )
 
+def validate_inputs(
+        model_name,
+        num_traits,
+        subset,
+        loss_metric,
+        split_scheme):
+    models = get_args(ModelName)
+    subsets = get_args(Subset)
+    loss_metrics = get_args(LossType)
+    split_schemes = get_args(SplitScheme)
+    model_msg = f"model ({model_name}) must be one of the following: {models}"
+    dataset_msg = f"dataset ({subset}) must be one of the following: {subsets}"
+    loss_msg = f"loss_metric ({loss_metric}) must be one of the following: {loss_metrics}"
+    traits_msg = f"traits must be > 0 but was {num_traits}"
+    split_scheme_msg = f"split_scheme ({split_scheme}) must be None or one of the following: {split_schemes}"
+    assert model_name in models, model_msg
+    assert subset in subsets, dataset_msg
+    assert loss_metric in loss_metrics, loss_msg
+    assert (split_scheme is None) or (split_scheme in split_schemes), split_scheme_msg
+    assert num_traits > 0, traits_msg
 
 def metrics(y_true, y_pred, slow_grower_limit=0.25, round_digits=3):
     # TODO: handle if growth rate has been standardized
@@ -117,7 +130,6 @@ def metrics(y_true, y_pred, slow_grower_limit=0.25, round_digits=3):
         "mape": round(float(np.mean(np.abs(y_pred-y_true)/positive_truths)), round_digits),
         "mae": round(float(np.mean(np.abs(y_true - y_pred))),round_digits),
         "mae_slow_growers":mae_slow_growers
-
     }
 
 def train(
@@ -200,7 +212,6 @@ def train_and_test(
         split_scheme:SplitScheme|None = None,
         make_plots:bool=True,
         show_plots:bool=False,
-        standardize_gr:bool=False,
         top_genes:int|None=None,
         model_inputs:dict={},
         specification_path:str|None=None,
@@ -213,13 +224,20 @@ def train_and_test(
     """
     if split_scheme is None:
         split_scheme = "group10" if subset=="baumstark" else "split80"
+    validate_inputs(
+        model_name=model_name,
+        num_traits=num_traits,
+        subset=subset,
+        loss_metric=loss_metric,
+        split_scheme=split_scheme,
+    )
     specification = specification_path or f"{model_name}/{num_traits}_traits/{subset}/{split_scheme}/{loss_metric}"
     output_dir = f"./outputs/{specification}"
     plot_dir = f"./plots/{specification}"
     os.makedirs(output_dir, exist_ok=True)
     os.makedirs(plot_dir, exist_ok=True)
 
-    # handle if num_traits, seed, loss_metric were also passed in as model_inputs 
+    # handle if num_traits, seed, loss_metric were also passed in as model_inputs
     for param, value in {"num_traits":num_traits, "seed":seed, "loss_metric":loss_metric}.items():
         if param in model_inputs:
             if model_inputs[param] != value:
@@ -262,7 +280,6 @@ def train_and_test(
             split_scheme=split_scheme,
             fold=fold,
             top_genes=top_genes,
-            standardize_gr=standardize_gr,
         )
         # Create a new model for every fold
         model = model_class(
@@ -399,46 +416,3 @@ def train_and_test(
 
 if __name__ == "__main__":
     main()
-
-
-
-
-
-# def evaluate_lab_average(split, train_labs, test_labs):
-#     """Evaluate an oracle baseline using each lab's training-set mean."""
-
-#     y_train = np.asarray(split.y_tr).flatten()
-#     y_test = np.asarray(split.y_te).flatten()
-
-#     train_labs = np.asarray(train_labs)
-#     test_labs = np.asarray(test_labs)
-
-#     overall_mean = np.mean(y_train)
-
-#     lab_means = {
-#         lab: np.mean(y_train[train_labs == lab])
-#         for lab in np.unique(train_labs)
-#     }
-
-#     y_pred = np.array([
-#         lab_means.get(lab, overall_mean)
-#         for lab in test_labs
-#     ])
-
-#     results = metrics(y_test, y_pred)
-
-#     mae = np.mean(np.abs(y_test - y_pred))
-
-#     slow = y_test < 0.25
-#     slow_mae = (
-#         np.mean(np.abs(y_test[slow] - y_pred[slow]))
-#         if np.any(slow) else np.nan
-#     )
-
-#     print("\nLab-Average Oracle Baseline")
-#     print(f"R2: {results['R2']}")
-#     print(f"r: {results['r']}")
-#     print(f"MAE: {mae:.3f}")
-#     print(f"MAPE: {results['mape']:.3f}")
-#     print(f"Within 1.5x: {results['within_1_5x']}")
-#     print(f"Slow-grower MAE: {slow_mae:.3f}")
