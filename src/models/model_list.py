@@ -3,6 +3,7 @@ import torch
 from .bilinear_als import BilinearALS
 from .bilinear_gd import BilinearGD
 from .bi_encoder import BiEncoderGD
+from .bi_piecewise import BiPiecewise
 from .bilinear_piecewise import BilinearPiecewise
 from .predict_mean import MeanBaseline
 from .tab_foundation_models import TabDPT, TabPFNV2, MitraV2
@@ -29,7 +30,7 @@ def model_class_from_name(model_name:ModelName):
     model_class_dict = {
         # Bi-nonlinear models
         "bi_encoder":BiEncoderGD,
-        "bi_piecewise":None, # piecewise traits, connected by dot product
+        "bi_piecewise":BiPiecewise, # piecewise traits, connected by dot product
         "bilinear_piecewise":BilinearPiecewise, # linear traits, connected by piecewise functions
         # Bilinear Models
         "bilinear_gd":BilinearGD,
