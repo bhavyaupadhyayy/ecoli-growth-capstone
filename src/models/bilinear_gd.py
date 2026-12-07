@@ -1,24 +1,30 @@
 """Bilinear genes-traits-environment model, fit with full gradient descent
 """
+from typing import get_args
 import numpy as np
 import pandas as pd
 import torch
 from torch import nn
+from .literals import Connector, LossType
 
-# TODO: implement early stopping of some sort for training
 class BilinearGD(nn.Module):
     """Bilinear Model trained with Gradient Descent"""
     def __init__(
             self, num_traits:int, seed=0,
-            gene_regularization=10.0, env_regularization=1.0,
+            gene_regularization=0.001, env_regularization=0.01,
             learning_rate=1e-3, num_epochs=50_000,
+            loss_metric:LossType="mse", connector:Connector="dot",
         ):
+        assert loss_metric in get_args(LossType), f"loss_metric ({loss_metric}) should be one of: {get_args(LossType)}"
+        assert connector in get_args(Connector), f"connector ({connector}) must be one of: {get_args(connector)}"
         super().__init__()
         # model settings
         self.num_traits = num_traits
         self.gene_regularization = gene_regularization
         self.env_regularization = env_regularization
+        self.loss_metric = loss_metric
         self.learning_rate = learning_rate
+        self.connector = connector
 
         self.device = "cuda" if torch.cuda.is_available() else "cpu"
         # training settings/history
@@ -34,6 +40,47 @@ class BilinearGD(nn.Module):
         """Append a constant feature for the model bias."""
         return np.hstack([X, np.ones((X.shape[0], 1))])
 
+    def _connect(
+        self,
+        a: torch.Tensor,
+        b: torch.Tensor,
+    ) -> torch.Tensor:
+        """Apply the selected vector operation along the last dimension.
+
+        Supports arbitrary-dimensional vectors and batched inputs.
+        shape = num_samples, num_traits
+        """
+        dot = torch.sum(a * b, dim=-1)
+        if self.connector == "dot":
+            return dot
+
+        norm_a = torch.linalg.vector_norm(a, dim=-1)
+        norm_b = torch.linalg.vector_norm(b, dim=-1)
+        norm_product = norm_a * norm_b
+        norm_product_pos = norm_product.clamp_min(1e-12)
+
+        # Use signed connectors rather than dot^2 (unsigned)
+        dot_squared = dot * torch.abs(dot)
+
+        if self.connector == "one_minus_sin":
+            # Generalized cross-product magnitude (wedge product).
+            wedge_sq = torch.clamp(norm_product**2 - dot**2, min=0.0)
+
+            # Smooth square root to avoid infinite gradients at zero.
+            eps = 1e-6
+            smooth_eps = eps * (norm_product + 1.0)
+            wedge = torch.sqrt(wedge_sq + smooth_eps**2) - smooth_eps
+            # Equivalent to norm_product * (1 - sin(theta)).
+            # Signed version preserves the sign of the dot product.
+            return dot_squared / (norm_product_pos + wedge)
+
+        if self.connector == "cos_squared":
+            # Equivalent to norm_product * cos(theta)^2.
+            # Signed version preserves the sign of the dot product.
+            return dot_squared / norm_product_pos
+
+        raise NotImplementedError(f"Unknown connector: {self.connector}")
+
     def forward(self, X_gene_tensor:torch.Tensor, 
                  X_env_tensor:torch.Tensor, save_traits:bool=True) -> torch.Tensor:
         """Calculate bilinear predictions and store traits df.
@@ -42,7 +89,7 @@ class BilinearGD(nn.Module):
         assert self.G is not None and self.E is not None, "G and E must not be None"
         projected_genes = X_gene_tensor @ self.G.T
         projected_env = X_env_tensor @ self.E.T
-        predictions = (projected_genes * projected_env).sum(dim=1)
+        predictions = self._connect(projected_genes, projected_env)
         # storing trait values for plotting
         if save_traits:
             gene_traits = projected_genes.detach().cpu().numpy()
@@ -57,7 +104,15 @@ class BilinearGD(nn.Module):
     def _loss(self, predictions, targets):
         """Calculate prediction error and L2 regularization."""
         assert self.G is not None and self.E is not None, "G and E must not be None"
-        prediction_loss = torch.sum((predictions - targets)**2)
+        prediction_loss = None
+        if self.loss_metric == "mape":
+            epsilon = 1e-3
+            pos_targets = torch.clamp(torch.abs(targets), min=epsilon)
+            prediction_loss = torch.mean(torch.abs(predictions - targets) / pos_targets)
+        elif self.loss_metric == "mse":
+            prediction_loss = torch.mean((predictions - targets) ** 2)
+        else:
+            raise NotImplementedError(f"loss metric not implemented: {self.loss_metric}")
         gene_penalty = self.gene_regularization * torch.sum(self.G ** 2)
         env_penalty = self.env_regularization * torch.sum(self.E ** 2)
         return prediction_loss + gene_penalty + env_penalty
