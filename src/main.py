@@ -13,10 +13,9 @@ Arguments:
 --traits (-t): the number of hidden traits the model should learn, e.g. 3
 --dataset (-d): which dataset to train/test on. To see possible options, run `python3 main.py -h`
 --loss (-l): which loss metric to use (mse or mape)
---top-genes (-g): how many genes  
---standardize_gr: whether to standardize the growth rate for training/testing. 
-    * Metrics are still reported based on the plain growth rate by undoing the standardization before calculations.
+--top-genes (-g): how many genes to use during training (uses the top N genes best for prediction)
 --no-plots: don't create plots if --no-plots is specified
+--plot-traits: whether to make the trait-vs-gr plots. These are only plotted if --traits=2.
 --show-plots: display plots if --show-plots is specified (will not show anything if --no-plots)
 """
 import os
@@ -25,7 +24,7 @@ import numpy as np
 import pandas as pd
 from typing import get_args
 
-from plot import (plots_for_2_traits, usual_plots)
+from plot import plots_for_2_traits, plot_scatter
 from preprocess import Subset, load_data, split_and_preprocess
 from models.model_list import ModelName, model_class_from_name
 from models.literals import LossType
@@ -52,6 +51,8 @@ def main():
                     help="Only use the top N genes correlated with growth rate during training/evaluation")
     ap.add_argument("--no-plots", action="store_true",
                     help="If specified, will not create any plots")
+    ap.add_argument("--plot-traits", action="store_true",
+                    help="If specified (and --traits=2), creates plots of traits vs growth rate")
     ap.add_argument("--show-plots", action="store_true",
                     help="whether to display plots. If specified, will show several plots.")
     args = ap.parse_args()
@@ -71,6 +72,7 @@ def main():
         loss_metric=args.loss,
         split_scheme=args.split_scheme,
         make_plots=not args.no_plots,
+        plot_traits=args.plot_traits,
         show_plots=args.show_plots,
         top_genes=args.top_genes,
     )
@@ -97,7 +99,6 @@ def validate_inputs(
     assert num_traits > 0, traits_msg
 
 def metrics(y_true, y_pred, slow_grower_limit=0.25, round_digits=3):
-    # TODO: handle if growth rate has been standardized
     y_true = np.asarray(y_true, dtype=float).flatten()
     y_pred = np.asarray(y_pred, dtype=float).flatten()
 
@@ -211,6 +212,7 @@ def train_and_test(
         loss_metric:str,
         split_scheme:SplitScheme|None = None,
         make_plots:bool=True,
+        plot_traits:bool=False,
         show_plots:bool=False,
         top_genes:int|None=None,
         model_inputs:dict={},
@@ -366,20 +368,13 @@ def train_and_test(
 
         # Generate plots
         if make_plots:
-            if num_traits == 2 and hasattr(model, "trait_values"):
+            if num_traits == 2 and hasattr(model, "trait_values") and plot_traits:
                 plots_for_2_traits(
                     train_results=train_results,
                     test_results=test_results,
                     show=show_plots,
                     plot_dir=fold_plot_dir
                 )
-
-            usual_plots(
-                train_results=train_results,
-                test_results=test_results,
-                show=show_plots,
-                plot_dir=fold_plot_dir
-            )
     # Combine training and test predictions from all folds
     combined_train = pd.concat(all_train_results, ignore_index=True)
     combined_test = pd.concat(all_test_results, ignore_index=True)
@@ -410,6 +405,13 @@ def train_and_test(
         print("Mean Training Metrics:", train_metrics)
         print("Combined Held-out Metrics:", test_metrics)
         print("Total held-out predictions:", len(combined_test))
+    if make_plots:
+        model_words = (word.title() for word in model_name.split("_"))
+        model_title = " ".join(model_words)
+        plot_scatter(
+            combined_predictions=combined_predictions,
+            show=show_plots, plot_dir=fold_plot_dir,
+            title=f"{model_title} Predictions")
 
     return train_metrics, test_metrics
 
