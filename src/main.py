@@ -406,8 +406,7 @@ def train_and_test(
         print("Combined Held-out Metrics:", test_metrics)
         print("Total held-out predictions:", len(combined_test))
     if make_plots:
-        model_words = (word.title() for word in model_name.split("_"))
-        model_title = " ".join(model_words)
+        model_title = get_model_title(model_name)
         plot_scatter(
             combined_predictions=combined_predictions,
             show=show_plots, plot_dir=fold_plot_dir,
@@ -415,6 +414,33 @@ def train_and_test(
 
     return train_metrics, test_metrics
 
+def get_model_title(model_name:str):
+    model_titles = {
+        "bi_encoder":"Bi-Encoder",
+        "bi_piecewise":"Bi-Piecewise",
+        "bilinear_piecewise":"Bilinear Piecewise",
+        # Bilinear Models
+        "bilinear_gd":"Bilinear GD",
+        "bilinear_als": "Bilinear ALS",
+        # Baseline Models
+        "predict_mean": "Mean Baseline",
+        # Tabular Foundation models
+        "tab_dpt": "TabDPT",
+        "tab_pfn": "TabPFN",
+        "mitra": "Mitra"
+    }
+    if model_name in model_titles:
+        return model_titles[model_name]
+    # If model name is unknown, create its title manually
+    model_words = [word.title() for word in model_name.split("_")]
+    title = ""
+    if model_words[0] == "Bi" and len(model_words) > 1:
+        title = f"{model_words[0]}-{model_words[1]}"
+        if len(model_words) > 2:
+            title += " " + " ".join(model_words[2:])
+    else:
+        title = " ".join(model_words)
+    return title
 
 if __name__ == "__main__":
     main()
