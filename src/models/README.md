@@ -30,7 +30,7 @@ The new model class should have the following
     - `def predict(self, X_gene:np.ndarray, X_env:np.ndarray) -> np.ndarray:`
         - `predict` just calls `forward()`, except it does any changes to the inputs first (e.g. adding a bias column.)
     - `def _loss(self, predictions, targets):`
-        - In the function, use the self.loss_type ("mse" or "mape") to choose how to calculate the loss
+        - In the function, use the self.loss_metric ("mse" or "mape") to choose how to calculate the loss
 
 5. No standardization/scaling of inputs inside the class. This is already handled by preprocessing.
 

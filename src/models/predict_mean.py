@@ -11,9 +11,6 @@ class MeanBaseline:
         seed=0,
         loss_metric: str = "mse", # unused. Here for api
     ):
-        if loss_metric not in ("mse", "mape"):
-            raise ValueError("loss_metric must be 'mse' or 'mape'")
-
         self.num_traits = num_traits
         self.seed = seed
         self.loss_type = loss_metric

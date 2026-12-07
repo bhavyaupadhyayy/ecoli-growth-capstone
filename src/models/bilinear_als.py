@@ -10,6 +10,7 @@ p (genes) >> n (samples): K_ij = (x_i . x_j) * (a_i . a_j) with a_i = E y_i.
 """
 import numpy as np
 import pandas as pd
+from .literals import LossType
 
 
 class BilinearALS:
@@ -22,11 +23,13 @@ class BilinearALS:
         gene_regularization=10.0,
         env_regularization=1.0,
         num_iterations=50,
+        loss_metric:LossType="mse",
     ):
         # model settings
         self.num_traits = num_traits
         self.gene_regularization = gene_regularization
         self.env_regularization = env_regularization
+        self.loss_metric = loss_metric
 
         # training settings/history
         self.seed = seed
@@ -63,7 +66,17 @@ class BilinearALS:
         assert self.G is not None and self.E is not None, (
             "self.G and self.E must be initialized before forward()."
         )
-        prediction_loss = np.sum((predictions - targets)**2)
+        prediction_loss = None
+        if self.loss_metric == "mape":
+            epsilon = 1e-3
+            pos_targets = np.maximum(np.abs(targets), epsilon)
+            prediction_loss = np.mean(np.abs(predictions - targets) / pos_targets)
+        elif self.loss_metric == "mse":
+            prediction_loss = np.mean((predictions - targets) ** 2)
+        else:
+            raise NotImplementedError(
+                f"loss metric not implemented: {self.loss_metric}"
+            )
         gene_penalty = self.gene_regularization * np.sum(self.G ** 2)
         env_penalty = self.env_regularization * np.sum(self.E ** 2)
         return prediction_loss + gene_penalty + env_penalty

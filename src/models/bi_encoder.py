@@ -1,11 +1,11 @@
 
 """Bi-encoder genes-traits-environment model, fit with full gradient descent."""
-
+from typing import get_args
 import numpy as np
 import pandas as pd
 import torch
 from torch import nn
-
+from .literals import LossType, Connector
 
 class BiEncoderGD(nn.Module):
     """Bi-Encoder Model trained with Gradient Descent."""
@@ -17,17 +17,18 @@ class BiEncoderGD(nn.Module):
             gene_regularization=0.0001,
             env_regularization=0.001,
             learning_rate=1e-3,
-            num_epochs=500,
+            num_epochs=1000,
             gene_hidden_layer_sizes: list | float = [0.5, 0.3],
             env_hidden_layer_sizes: list | float = [0.3],
             activation:str = "relu",
-            loss_metric:str = "mse",
+            loss_metric:LossType = "mse",
+            connector:Connector = "dot",
             print_msgs=True,
         ):
         super().__init__()
-        assert loss_metric.lower() in ("mse", "mape"), "loss_type must be 'mse' or 'mape'."
-        self.loss_metric = loss_metric.lower()
-
+        assert loss_metric in get_args(LossType), f"loss_metric ({loss_metric}) should be one of: {get_args(LossType)}"
+        assert connector in get_args(Connector), f"connector ({Connector}) should be one of: {get_args(Connector)}"
+        self.loss_metric = loss_metric
         # Model settings
         self.num_traits = num_traits
         self.gene_regularization = gene_regularization
@@ -155,7 +156,7 @@ class BiEncoderGD(nn.Module):
         elif self.loss_metric == "mse":
             prediction_loss = torch.mean((predictions - targets) ** 2)
         else:
-            raise ValueError(f"unknown loss metric: {self.loss_metric}")
+            raise NotImplementedError(f"loss metric not implemented: {self.loss_metric}")
         # L2 regularization of encoder parameters
         gene_penalty = self.gene_regularization * sum(
             torch.sum(param ** 2)
