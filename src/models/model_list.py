@@ -3,6 +3,7 @@ import torch
 from .bilinear_als import BilinearALS
 from .bilinear_gd import BilinearGD
 from .bi_encoder import BiEncoderGD
+from .bilinear_piecewise import BilinearPiecewise
 from .predict_mean import MeanBaseline
 from .tab_foundation_models import TabDPT, TabPFNV2, MitraV2
 
@@ -15,8 +16,6 @@ ModelName = Literal[
     # Bilinear Models
     "bilinear_gd",
     "bilinear_als",
-    "bilinear_sa_ran",
-    "bilinear_sa_us",
     # Baseline Models
     "predict_mean",
     # Tabular Foundation models
@@ -31,12 +30,10 @@ def model_class_from_name(model_name:ModelName):
         # Bi-nonlinear models
         "bi_encoder":BiEncoderGD,
         "bi_piecewise":None, # piecewise traits, connected by dot product
-        "bilinear_piecewise":None, # linear traits, connected by piecewise functions
+        "bilinear_piecewise":BilinearPiecewise, # linear traits, connected by piecewise functions
         # Bilinear Models
         "bilinear_gd":BilinearGD,
         "bilinear_als":BilinearALS,
-        "bilinear_sa_ran":None,
-        "bilinear_sa_us":None,
         # Baseline Models
         "predict_mean":MeanBaseline,
         # Tabular Foundation models
