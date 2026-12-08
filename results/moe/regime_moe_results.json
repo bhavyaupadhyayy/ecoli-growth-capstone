@@ -1,0 +1,32 @@
+{
+  "stage1_balanced_accuracy": {
+    "random_forest_median": 0.657,
+    "four_layer_nn_median": 0.792
+  },
+  "models": {
+    "Baseline ALS": {
+      "r": 0.564,
+      "rmse": 0.247,
+      "within_1_5x": 0.805,
+      "low_rmse": 0.283,
+      "mid_rmse": 0.09,
+      "high_rmse": 0.7
+    },
+    "MoE (Random Forest Router)": {
+      "r": 0.789,
+      "rmse": 0.195,
+      "within_1_5x": 0.839,
+      "low_rmse": 0.265,
+      "mid_rmse": 0.089,
+      "high_rmse": 0.455
+    },
+    "MoE (4-Layer NN Router)": {
+      "r": 0.821,
+      "rmse": 0.181,
+      "within_1_5x": 0.864,
+      "low_rmse": 0.234,
+      "mid_rmse": 0.091,
+      "high_rmse": 0.39
+    }
+  }
+}

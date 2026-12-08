@@ -1,0 +1,21 @@
+{
+  "subset": "all",
+  "baseline": {
+    "r": 0.422,
+    "rmse": 0.272,
+    "within_1_5x": 0.781,
+    "outliers": 129,
+    "n": 589,
+    "pred_min": 0.355,
+    "pred_max": 1.301
+  },
+  "approach_2a": {
+    "r": 0.459,
+    "rmse": 0.279,
+    "within_1_5x": 0.677,
+    "outliers": 190,
+    "n": 589,
+    "pred_min": 0.217,
+    "pred_max": 1.358
+  }
+}

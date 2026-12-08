@@ -1,0 +1,33 @@
+{
+  "split": "StratifiedGroupKFold(5) on Experiment",
+  "stage1_balanced_accuracy": {
+    "rf": 0.639,
+    "mlp": 0.658
+  },
+  "models": {
+    "Baseline ALS": {
+      "r": 0.465,
+      "rmse": 0.265,
+      "within_1_5x": 0.776,
+      "low_rmse": 0.297,
+      "mid_rmse": 0.103,
+      "high_rmse": 0.74
+    },
+    "MoE (Random Forest Router)": {
+      "r": 0.599,
+      "rmse": 0.24,
+      "within_1_5x": 0.808,
+      "low_rmse": 0.303,
+      "mid_rmse": 0.105,
+      "high_rmse": 0.639
+    },
+    "MoE (4-Layer NN Router)": {
+      "r": 0.63,
+      "rmse": 0.231,
+      "within_1_5x": 0.801,
+      "low_rmse": 0.321,
+      "mid_rmse": 0.109,
+      "high_rmse": 0.587
+    }
+  }
+}

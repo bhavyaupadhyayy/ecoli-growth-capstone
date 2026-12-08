@@ -1,10 +1,21 @@
 # Data: never commit. Get Merged_Data_5.csv from github.com/RanWei1987/E_coli_Evolution
 data/*
+.env
 !data/README.md
+venv/
+old/
 __pycache__/
+src/__pycache__
+src/old
+eda/output
+eda/output_advanced_eda
+models/__pycache__
 .ipynb_checkpoints/
 *.pyc
 .DS_Store
+# outputs and plots
+src/outputs
+src/plots
 # Ran's annealing: compiled binary, fold binaries and data copies made for his original code
 ran_sa/ran_sa
 ran_sa/runs/*/fold*.bin
