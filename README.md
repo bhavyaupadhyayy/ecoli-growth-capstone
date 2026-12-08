@@ -45,6 +45,7 @@ python3 main.py --model bilinear_gd --traits 2 --dataset all
 | `src/models/` | Selection of models to choose from. Contains Ran's bilinear model with new training strategies plus new nonlinear models. Look at models/README.md for more info. |
 | `src/main.py` | Standard Train/Test pipeline. Choose the model and settings with command line arguments |
 | `src/run_many.py` | Programmatic Grid-search/test of model(s) and hyperparameters |
+| `src/model.py`, `src/splits.py` | Older path, still used by `scripts/demo.py`, `scripts/make_splits.py`, `scripts/als_train_vs_test.py` and the notebooks (Ran's model refit as `BilinearALS`). New work should use `src/main.py` and `src/preprocess.py`. |
 | `eda/` | Exploratory data analysis; in-depth look at the data |
 | `notebooks/` + `notebooks_html/` | 01 data and EDA, 02 baselines and model refit, 03 outliers (executed, with outputs) |
 | `scripts/` | Full nested evaluation and the outlier-fix experiments |
@@ -149,16 +150,17 @@ Every model should be tested on the same experiments. Splits are defined in `src
 | `split80` | One fixed 80/20 split by experiment (seed 0; = split #1 of `split_80_20.py`) | Quick tests (one split is noisy: −0.20 to 0.38 across 20 splits) |
 
 Rules built in: split by experiment (all 3 repeats of a strain on one side), gene scaling and any missing-value fill
-learned on the training part only, `data="unprocessed"` for Ran's unscaled inputs (his annealing). Genes have no missing values in
+learned on the training part only, `load_data("unprocessed")` for Ran's unscaled inputs (his annealing). Genes have no missing values in
 `Merged_Data_5.csv`; blanks in the 60 strain/medium/treatment columns mean "not this condition" and become 0.
 
 Training/testing can be done using `train_and_test()` in `src/main.py`.
 If splits need to be examined instead, use `split_and_preprocess()` in `src/preprocess.py`
 ```python
 import sys; sys.path.insert(0, "src")
-from preprocess import split_and_preprocess
+from preprocess import load_data, split_and_preprocess
+data = load_data("baumstark")   # or "mg1655", "mg1655_no_baumstark", "all"
 s = split_and_preprocess(
-    data="baumstark",       # or "mg1655", "mg1655_no_baumstark", "all"
+    data,
     split_scheme="group10", # or "split80" or None (for smart selection)
     fold=0,                 # or whichever fold is currently being done (if group10)
     top_genes=50,           # top 50 most informative genes, picked on this fold's training part only
@@ -166,7 +168,7 @@ s = split_and_preprocess(
 """
 Used for training and testing:
 s.X_gene_tr, s.X_gene_te    # gene inputs
-s.X_env_tr, s.X_gene_te     # environment inputs
+s.X_env_tr, s.X_env_te       # environment inputs
 s.y_tr, s.y_te              # outputs (growth rates)
 """
 ```
