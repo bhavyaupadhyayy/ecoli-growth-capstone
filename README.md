@@ -141,7 +141,7 @@ Numbers in `results/` were produced with the versions pinned in `requirements.tx
 
 ## Standard splits for the whole team (11/4)
 
-Every model should be tested on the same experiments. `src/splits.py` defines them; `scripts/make_splits.py` writes them out.
+Every model should be tested on the same experiments. Splits are defined in `src/preprocess.py`
 
 | Scheme | What | Use for |
 |---|---|---|
@@ -149,22 +149,27 @@ Every model should be tested on the same experiments. `src/splits.py` defines th
 | `split80` | One fixed 80/20 split by experiment (seed 0; = split #1 of `split_80_20.py`) | Quick tests (one split is noisy: −0.20 to 0.38 across 20 splits) |
 
 Rules built in: split by experiment (all 3 repeats of a strain on one side), gene scaling and any missing-value fill
-learned on the training part only, `raw=True` for Ran's unscaled inputs (his annealing). Genes have no missing values in
+learned on the training part only, `data="unprocessed"` for Ran's unscaled inputs (his annealing). Genes have no missing values in
 `Merged_Data_5.csv`; blanks in the 60 strain/medium/treatment columns mean "not this condition" and become 0.
 
+Training/testing can be done using `train_and_test()` in `src/main.py`.
+If splits need to be examined instead, use `split_and_preprocess()` in `src/preprocess.py`
 ```python
 import sys; sys.path.insert(0, "src")
-from splits import load_data, get_split, top_genes
-data = load_data("baumstark")                    # or "mg1655", "mg1655_no_baumstark", "all"
-s = get_split(data, "group10", fold=3)           # s.X_train, s.X_test, s.Y_train, s.Y_test, s.y_train, s.y_test
-keep = top_genes(s, 50)                          # top 50 genes, picked on this fold's training part only
-s50 = get_split(data, "group10", fold=3, genes=keep)
+from preprocess import split_and_preprocess
+s = split_and_preprocess(
+    data="baumstark",       # or "mg1655", "mg1655_no_baumstark", "all"
+    split_scheme="group10", # or "split80" or None (for smart selection)
+    fold=0,                 # or whichever fold is currently being done (if group10)
+    top_genes=50,           # top 50 most informative genes, picked on this fold's training part only
+)
+"""
+Used for training and testing:
+s.X_gene_tr, s.X_gene_te    # gene inputs
+s.X_env_tr, s.X_gene_te     # environment inputs
+s.y_tr, s.y_te              # outputs (growth rates)
+"""
 ```
 
-Gene subsets must be chosen inside each fold: the top 50 genes for fold 0 and fold 1 share only 25, so picking them
-once on all the data would leak the test set into the choice.
-
-| Command | Time | Writes |
-|---|---|---|
-| `python scripts/make_splits.py` | ~1.5 min | `results/splits/baumstark_assignments.csv` (which experiment is in which group; committed) and `data/splits/baumstark/<scheme>/foldNN/` (CSVs, scaled + `raw/`; gitignored) |
-| `python scripts/make_splits.py --subset mg1655 --assignments-only` | seconds | Just the assignment file for another subset |
+Gene subsets are chosen inside each fold: picking them once on all the 
+data would leak the test set into the choice when using multiple folds.
