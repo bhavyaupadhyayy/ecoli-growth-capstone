@@ -2,6 +2,9 @@
 
 All models in this directory are used by main.py when selecting models.
 
+To see the list of all available models, go to `model_list.py` and look at `ModelName`
+To use one of the models, go back to `src/` and run `main.py` or `run_many.py`
+
 ## Contributing
 To create a new model that is usable in the standardized training/testing, you must do the following.
 
@@ -10,7 +13,7 @@ To create a new model that is usable in the standardized training/testing, you m
 3. In `src/models/model_list.py`:
     - Import the newly created model class
     - Make sure that a snake_case version of the model name is in the `ModelName` type.
-    - in `model_class_from_name`, add the model class as a value to the dictionary, with the same key as specified in the `ModelName` type. 
+    - in `model_class_from_name()`, add a key-value pair to the dictionary, with the same key as specified in the `ModelName` Literal, and the model class as the value. 
 
 ### Class Requirements
 The new model class should have the following

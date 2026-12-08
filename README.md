@@ -28,11 +28,24 @@ No time to run anything? Open `notebooks_html/*.html` in a browser: same noteboo
 | `python scripts/mg1655_extra_checks.py` | 30–40 min | Footnote on slide 7: weaker penalty (58 to 62 outliers) and stretching (58 to 54) on MG1655 |
 | `python scripts/verify_full.py data/Merged_Data_5.csv mg1655` (and `all`) | ~40 min each | Everything in `results/` from scratch |
 
+### Training and testing a model of your choice
+```bash
+cd src
+python3 main.py --model {CHOSEN_MODEL} --traits {NUM_TRAITS} --dataset {DATASET}
+```
+Ex:
+```bash
+python3 main.py --model bilinear_gd --traits 2 --dataset all
+```
+
 ## What is where
 
 | Path | What |
 |---|---|
-| `src/model.py` | Ran's model (`BilinearALS`): growth = sum over traits of (gene score) × (condition score), fitted by alternating ridge least squares |
+| `src/models/` | Selection of models to choose from. Contains Ran's bilinear model with new training strategies plus new nonlinear models. Look at models/README.md for more info. |
+| `src/main.py` | Standard Train/Test pipeline. Choose the model and settings with command line arguments |
+| `src/run_many.py` | Programmatic Grid-search/test of model(s) and hyperparameters |
+| `eda/` | Exploratory data analysis; in-depth look at the data |
 | `notebooks/` + `notebooks_html/` | 01 data and EDA, 02 baselines and model refit, 03 outliers (executed, with outputs) |
 | `scripts/` | Full nested evaluation and the outlier-fix experiments |
 | `results/` | Saved outputs: metrics, per-sample predictions, chosen settings, logs, `outlier_fixes/` |
