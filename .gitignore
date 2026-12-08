@@ -2,6 +2,7 @@
 data/*
 .env
 !data/README.md
+eda/output/
 venv/
 old/
 __pycache__/
