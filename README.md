@@ -28,11 +28,25 @@ No time to run anything? Open `notebooks_html/*.html` in a browser: same noteboo
 | `python scripts/mg1655_extra_checks.py` | 30–40 min | Footnote on slide 7: weaker penalty (58 to 62 outliers) and stretching (58 to 54) on MG1655 |
 | `python scripts/verify_full.py data/Merged_Data_5.csv mg1655` (and `all`) | ~40 min each | Everything in `results/` from scratch |
 
+### Training and testing a model of your choice
+```bash
+cd src
+python3 main.py --model {CHOSEN_MODEL} --traits {NUM_TRAITS} --dataset {DATASET}
+```
+Ex:
+```bash
+python3 main.py --model bilinear_gd --traits 2 --dataset all
+```
+
 ## What is where
 
 | Path | What |
 |---|---|
-| `src/model.py` | Ran's model (`BilinearALS`): growth = sum over traits of (gene score) × (condition score), fitted by alternating ridge least squares |
+| `src/models/` | Selection of models to choose from. Contains Ran's bilinear model with new training strategies plus new nonlinear models. Look at models/README.md for more info. |
+| `src/main.py` | Standard Train/Test pipeline. Choose the model and settings with command line arguments |
+| `src/run_many.py` | Programmatic Grid-search/test of model(s) and hyperparameters |
+| `src/model.py`, `src/splits.py` | Older path, still used by `scripts/demo.py`, `scripts/make_splits.py`, `scripts/als_train_vs_test.py` and the notebooks (Ran's model refit as `BilinearALS`). New work should use `src/main.py` and `src/preprocess.py`. |
+| `eda/` | Exploratory data analysis; in-depth look at the data |
 | `notebooks/` + `notebooks_html/` | 01 data and EDA, 02 baselines and model refit, 03 outliers (executed, with outputs) |
 | `scripts/` | Full nested evaluation and the outlier-fix experiments |
 | `results/` | Saved outputs: metrics, per-sample predictions, chosen settings, logs, `outlier_fixes/` |
@@ -128,7 +142,7 @@ Numbers in `results/` were produced with the versions pinned in `requirements.tx
 
 ## Standard splits for the whole team (11/4)
 
-Every model should be tested on the same experiments. `src/splits.py` defines them; `scripts/make_splits.py` writes them out.
+Every model should be tested on the same experiments. Splits are defined in `src/preprocess.py`
 
 | Scheme | What | Use for |
 |---|---|---|
@@ -136,22 +150,28 @@ Every model should be tested on the same experiments. `src/splits.py` defines th
 | `split80` | One fixed 80/20 split by experiment (seed 0; = split #1 of `split_80_20.py`) | Quick tests (one split is noisy: −0.20 to 0.38 across 20 splits) |
 
 Rules built in: split by experiment (all 3 repeats of a strain on one side), gene scaling and any missing-value fill
-learned on the training part only, `raw=True` for Ran's unscaled inputs (his annealing). Genes have no missing values in
+learned on the training part only, `load_data("unprocessed")` for Ran's unscaled inputs (his annealing). Genes have no missing values in
 `Merged_Data_5.csv`; blanks in the 60 strain/medium/treatment columns mean "not this condition" and become 0.
 
+Training/testing can be done using `train_and_test()` in `src/main.py`.
+If splits need to be examined instead, use `split_and_preprocess()` in `src/preprocess.py`
 ```python
 import sys; sys.path.insert(0, "src")
-from splits import load_data, get_split, top_genes
-data = load_data("baumstark")                    # or "mg1655", "mg1655_no_baumstark", "all"
-s = get_split(data, "group10", fold=3)           # s.X_train, s.X_test, s.Y_train, s.Y_test, s.y_train, s.y_test
-keep = top_genes(s, 50)                          # top 50 genes, picked on this fold's training part only
-s50 = get_split(data, "group10", fold=3, genes=keep)
+from preprocess import load_data, split_and_preprocess
+data = load_data("baumstark")   # or "mg1655", "mg1655_no_baumstark", "all"
+s = split_and_preprocess(
+    data,
+    split_scheme="group10", # or "split80" or None (for smart selection)
+    fold=0,                 # or whichever fold is currently being done (if group10)
+    top_genes=50,           # top 50 most informative genes, picked on this fold's training part only
+)
+"""
+Used for training and testing:
+s.X_gene_tr, s.X_gene_te    # gene inputs
+s.X_env_tr, s.X_env_te       # environment inputs
+s.y_tr, s.y_te              # outputs (growth rates)
+"""
 ```
 
-Gene subsets must be chosen inside each fold: the top 50 genes for fold 0 and fold 1 share only 25, so picking them
-once on all the data would leak the test set into the choice.
-
-| Command | Time | Writes |
-|---|---|---|
-| `python scripts/make_splits.py` | ~1.5 min | `results/splits/baumstark_assignments.csv` (which experiment is in which group; committed) and `data/splits/baumstark/<scheme>/foldNN/` (CSVs, scaled + `raw/`; gitignored) |
-| `python scripts/make_splits.py --subset mg1655 --assignments-only` | seconds | Just the assignment file for another subset |
+Gene subsets are chosen inside each fold: picking them once on all the 
+data would leak the test set into the choice when using multiple folds.

@@ -1,4 +1,11 @@
 """Bilinear genes-traits-environment model, fit with full gradient descent
+
+There is an option to specify a 'connector'. The idea behind it is as follows:
+Dot product is analagous to cosine of 2 vectors; a•b = ||a||*||b||*cos(theta).
+Since the bilinear model struggles to predict small growth rates, 
+it was hypothesised that dot product was too unforgiving since only nearly-perpendicular 
+vectors produce values close to 0. Therefore, we tried out 1-sin(theta) and cos^2(theta),
+which stay close to 0 for more values of theta.
 """
 from typing import get_args
 import numpy as np
