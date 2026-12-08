@@ -1,0 +1,23 @@
+Baumstark: 255 samples, 85 strains, 4189 genes, growth 0.09-0.59/h, 21 slow-grower samples (< 0.25/h)
+ridge, 10 genes        r  0.132  MAE 0.0993  slow MAE 0.2529  within 1.5x 81%  (0s)
+ridge, 25 genes        r  0.175  MAE 0.0989  slow MAE 0.2509  within 1.5x 81%  (0s)
+ridge, 50 genes        r  0.127  MAE 0.1043  slow MAE 0.2450  within 1.5x 82%  (0s)
+ridge, 100 genes       r  0.110  MAE 0.1040  slow MAE 0.2470  within 1.5x 79%  (0s)
+ridge, all genes       r  0.006  MAE 0.1009  slow MAE 0.2543  within 1.5x 86%  (3s)
+ALS, 10 genes          r  0.138  MAE 0.1010  slow MAE 0.2526  within 1.5x 80%  (0s)
+ALS, 25 genes          r  0.154  MAE 0.1009  slow MAE 0.2538  within 1.5x 81%  (0s)
+ALS, 50 genes          r  0.138  MAE 0.1018  slow MAE 0.2491  within 1.5x 82%  (0s)
+ALS, 100 genes         r  0.107  MAE 0.1018  slow MAE 0.2526  within 1.5x 83%  (0s)
+ALS, all genes         r  0.011  MAE 0.1000  slow MAE 0.2547  within 1.5x 87%  (0s)
+EBM, 10 genes          r  0.070  MAE 0.1019  slow MAE 0.2531  within 1.5x 81%  (22s)
+EBM, 25 genes          r  0.072  MAE 0.1027  slow MAE 0.2540  within 1.5x 82%  (51s)
+EBM, 50 genes          r  0.077  MAE 0.1045  slow MAE 0.2497  within 1.5x 82%  (103s)
+EBM, 100 genes         r  0.113  MAE 0.1042  slow MAE 0.2392  within 1.5x 81%  (210s)
+baseline               r    —    MAE 0.0964  slow MAE 0.2455  within 1.5x 87%
+permutation ridge, 25 genes: real r 0.175, chance 95th pct 0.159, p = 0.050  (200 shuffles, 79s)
+permutation ALS, 50 genes: real r 0.138, chance 95th pct 0.150, p = 0.080  (200 shuffles, 16s)
+learning curve ridge, 25 genes: 25% -> r 0.022, MAE 0.1166, 50% -> r 0.046, MAE 0.1045, 75% -> r 0.096, MAE 0.1023, 100% -> r 0.175, MAE 0.0989
+learning curve ALS, 50 genes: 25% -> r 0.016, MAE 0.1089, 50% -> r 0.038, MAE 0.1048, 75% -> r 0.069, MAE 0.1025, 100% -> r 0.138, MAE 0.1018
+top-50 stability: two groups share 26.5 genes on average (10-38); 7 genes picked in all 10 groups; 150 distinct genes overall
+
+wrote results/week8/*.json and figures/week8_*.png

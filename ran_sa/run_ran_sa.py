@@ -9,6 +9,7 @@ experiment folds as our ALS refit, and summarize held-out predictions.
 predictions every --ckpt moves, so a long run can be stopped at any time and summarized.
 """
 import argparse, os, sys, json, struct, subprocess, time
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
 import numpy as np, pandas as pd
@@ -32,7 +33,7 @@ def write_fold(path, X, Y, g, tr, te):
 
 def summarize(run):
     run = Path(run); rows = []
-    for p in sorted(run.glob("fold*_pred.csv")):
+    for p in sorted(q for q in run.glob("fold*_pred.csv") if q.name.count("_") == 1):   # skip foldNN_als_pred.csv
         t = pd.read_csv(p); t["fold"] = p.name.split("_")[0]; rows.append(t)
     if not rows: print("no predictions yet"); return None
     t = pd.concat(rows); te = t[t.set == "test"]; tr = t[t.set == "train"]
@@ -42,6 +43,9 @@ def summarize(run):
         r = float(np.corrcoef(y, p)[0, 1]) if np.std(p) > 0 else 0.0
         return dict(n=int(len(y)), r=round(r, 3), outliers=int(out.sum()), negative_predictions=int((~ok).sum()), pred_min=round(float(p.min()), 3), pred_max=round(float(p.max()), 3))
     res = dict(folds_reporting=int(te.fold.nunique()), stages=sorted(te.stage.unique().tolist()), test=stats(te), train=stats(tr))
+    als = sorted(run.glob("fold*_als_pred.csv"))
+    if als:   # the ALS starting point on its own (before any annealing)
+        ta = pd.concat([pd.read_csv(q) for q in als]); res["als_start_test"] = stats(ta[ta.set == "test"]); res["als_start_train"] = stats(ta[ta.set == "train"])
     json.dump(res, open(run / "summary.json", "w"), indent=1); print(json.dumps(res, indent=1))
     te.to_csv(run / "test_predictions.csv", index=False)
     try:
@@ -64,6 +68,9 @@ def main():
     ap.add_argument("--seed", type=int, default=5); ap.add_argument("--jobs", type=int, default=os.cpu_count())
     ap.add_argument("--folds", default="10", help="'10' = 10-fold by experiment (same as our ALS); 'loo' = leave one experiment out (Ran's setup)")
     ap.add_argument("--ckpt", type=int, default=5_000_000); ap.add_argument("--name", default=None); ap.add_argument("--summarize", default=None)
+    ap.add_argument("--init", default="random", choices=["random", "als"], help="'als' = start the annealing from the ALS solution of Ran's exact form (Prof. Hayes, 11/2)")
+    ap.add_argument("--pbad-start", type=float, default=None, help="pBad target for the starting temperature (Ran: 0.98). With --init als use ~0.1-0.4")
+    ap.add_argument("--fold", type=int, default=None, help="run only this fold (0-based), e.g. one Slurm array task per fold; summarize later with --summarize")
     a = ap.parse_args()
     if a.summarize: summarize(a.summarize); return
     exe = HERE / "ran_sa"
@@ -78,15 +85,28 @@ def main():
     splitter = LeaveOneGroupOut() if a.folds == "loo" else GroupKFold(int(a.folds))
     folds = list(splitter.split(X.T, g, exp))
     name = a.name or f"{a.subset}_k{a.traits}_iter{a.iter}_seed{a.seed}"; run = HERE / "runs" / name; run.mkdir(parents=True, exist_ok=True)
-    json.dump(dict(subset=a.subset, traits=a.traits, iter=a.iter, seed=a.seed, folds=a.folds, samples=int(len(g)), genes=int(X.shape[0]), conditions=int(Y.shape[0]),
-                   started=time.strftime("%Y-%m-%d %H:%M")), open(run / "config.json", "w"), indent=1)
+    if not (run / "config.json").exists() or a.fold is None:
+        json.dump(dict(subset=a.subset, traits=a.traits, iter=a.iter, seed=a.seed, folds=a.folds, init=a.init, pbad_start=a.pbad_start, samples=int(len(g)), genes=int(X.shape[0]),
+                       conditions=int(Y.shape[0]), started=time.strftime("%Y-%m-%d %H:%M")), open(run / "config.json", "w"), indent=1)
     print(f"{a.subset}: {len(g)} samples, {X.shape[0]} genes, {Y.shape[0]} conditions (no constant, as in Ran's par pipeline), {len(folds)} folds -> {run}")
     def job(f):
         tr, te = folds[f]; fb = run / f"fold{f:02d}.bin"; write_fold(fb, X, Y, g, tr, te)
-        subprocess.run([str(exe), str(fb), str(a.traits), str(a.iter), str(a.seed * 1000 + f), str(run / f"fold{f:02d}"), str(max(a.iter // 20, 1000)), str(a.ckpt)], check=True)
+        extra = []
+        if a.init == "als":   # fit ALS (Ran's exact form) on this fold's training data only, then start the annealing from it
+            import als_ran_form as A
+            G, E, rel = A.fit_cv(X[:, tr].T, Y[:, tr].T, g[tr], exp[tr], K=a.traits)
+            ini = run / f"fold{f:02d}_als_init.txt"; A.write_init(ini, G, E)
+            with open(run / f"fold{f:02d}_als_pred.csv", "w") as fo:
+                fo.write("row,set,actual,predicted,stage\n")
+                for nm, ix in [("train", tr), ("test", te)]:
+                    for i, pv in zip(ix, A.predict(G, E, X[:, ix].T, Y[:, ix].T)): fo.write(f"{i},{nm},{g[i]},{pv},als\n")
+            extra += ["--init", str(ini)]
+        if a.pbad_start is not None: extra += ["--pbad-start", str(a.pbad_start)]
+        subprocess.run([str(exe), str(fb), str(a.traits), str(a.iter), str(a.seed * 1000 + f), str(run / f"fold{f:02d}"), str(max(a.iter // 20, 1000)), str(a.ckpt)] + extra, check=True)
         fb.unlink(); return f
+    todo = [a.fold] if a.fold is not None else range(len(folds))
     with ThreadPoolExecutor(a.jobs) as ex:
-        for f in ex.map(job, range(len(folds))): print(f"fold {f} done", flush=True)
-    summarize(run)
+        for f in ex.map(job, todo): print(f"fold {f} done", flush=True)
+    if a.fold is None: summarize(run)
 
 if __name__ == "__main__": main()
